@@ -14,6 +14,16 @@ from typing import Any, List, Literal, Union
 from typing_extensions import TypedDict
 
 
+Reference = Union[
+    Literal[
+        "live_app",
+        "screenshots",
+    ],
+    UnrecognizedStr,
+]
+r"""What the Snapshot was built from: live_app, the vendor's live web app through a login, or screenshots, those in its documents, of an app with no website. Set by the routes and the events stream of one Snapshot; null in lists and workspace events."""
+
+
 WebBoxSnapshotSource = Union[
     Literal[
         "catalog",
@@ -66,6 +76,8 @@ class WebBoxSnapshotTypedDict(TypedDict):
     r"""Snapshot name. The ID is its identity, and names need not be unique."""
     parent_id: Nullable[str]
     r"""The Snapshot an incremental build started from, or null for any other Snapshot or once that Snapshot is deleted."""
+    reference: Nullable[Reference]
+    r"""What the Snapshot was built from: live_app, the vendor's live web app through a login, or screenshots, those in its documents, of an app with no website. Set by the routes and the events stream of one Snapshot; null in lists and workspace events."""
     research: Nullable[BuildResearchTypedDict]
     r"""The build's research stage, or null when research did not run."""
     source: WebBoxSnapshotSource
@@ -119,6 +131,9 @@ class WebBoxSnapshot(BaseModel):
 
     parent_id: Nullable[str]
     r"""The Snapshot an incremental build started from, or null for any other Snapshot or once that Snapshot is deleted."""
+
+    reference: Nullable[Reference]
+    r"""What the Snapshot was built from: live_app, the vendor's live web app through a login, or screenshots, those in its documents, of an app with no website. Set by the routes and the events stream of one Snapshot; null in lists and workspace events."""
 
     research: Nullable[BuildResearch]
     r"""The build's research stage, or null when research did not run."""

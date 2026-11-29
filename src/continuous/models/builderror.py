@@ -39,19 +39,21 @@ r"""Bounded failure reason for selecting recovery guidance, or null when unavail
 
 class BuildErrorTypedDict(TypedDict):
     agent_message: Nullable[str]
-    r"""Plain-text explanation from the build agent when it could not continue, or the problems the check of the build's index found. At most 4096 UTF-8 bytes."""
+    r"""Plain-text explanation from the build agent when it could not continue, or the problems the check of the build's index found, for debugging. At most 4096 UTF-8 bytes."""
     code: BuildErrorCode
     r"""Stable build error code. live_credential_rejected is a build that waited for its rejected live credentials and was not resumed within 7 days; live_rate_limited is one that waited for the live system's rate limit and was not resumed within 7 days."""
     detail: str
     r"""Safe human-readable error detail."""
     reason: Nullable[Reason]
     r"""Bounded failure reason for selecting recovery guidance, or null when unavailable."""
+    user_message: Nullable[str]
+    r"""One or two plain sentences for the requester on what stopped the build and what to do, when the build's agent or the platform wrote them. Null otherwise, such as for a build that failed before builds wrote them. At most 4096 UTF-8 bytes."""
     validation: Nullable[SpecificationValidationTypedDict]
 
 
 class BuildError(BaseModel):
     agent_message: Nullable[str]
-    r"""Plain-text explanation from the build agent when it could not continue, or the problems the check of the build's index found. At most 4096 UTF-8 bytes."""
+    r"""Plain-text explanation from the build agent when it could not continue, or the problems the check of the build's index found, for debugging. At most 4096 UTF-8 bytes."""
 
     code: BuildErrorCode
     r"""Stable build error code. live_credential_rejected is a build that waited for its rejected live credentials and was not resumed within 7 days; live_rate_limited is one that waited for the live system's rate limit and was not resumed within 7 days."""
@@ -61,6 +63,9 @@ class BuildError(BaseModel):
 
     reason: Nullable[Reason]
     r"""Bounded failure reason for selecting recovery guidance, or null when unavailable."""
+
+    user_message: Nullable[str]
+    r"""One or two plain sentences for the requester on what stopped the build and what to do, when the build's agent or the platform wrote them. Null otherwise, such as for a build that failed before builds wrote them. At most 4096 UTF-8 bytes."""
 
     validation: Nullable[SpecificationValidation]
 

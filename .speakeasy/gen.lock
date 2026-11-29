@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 6943685a-c58e-447d-864e-771144f9b720
 management:
-  docChecksum: 8c9620d5d737d6b7a77c6e98e2f95fea
+  docChecksum: e386c2fd1975aba1bf230a37576d063a
   docVersion: v1
   speakeasyVersion: 1.796.4
   generationVersion: 2.935.1
-  releaseVersion: 0.6.6
-  configChecksum: cb4cf127178929104f5fb13ebeb92350
+  releaseVersion: 0.6.7
+  configChecksum: 1c0d380c9ddc703687959b0543f7ff96
   repoURL: https://github.com/continuous-labs-ai/continuous-python.git
   installationURL: https://github.com/continuous-labs-ai/continuous-python.git
   published: true
 persistentEdits:
-  generation_id: 185ee49b-e925-43be-805b-5bb845223243
-  pristine_commit_hash: e7ee5681daa4f45e36bdc4ed7506fcf2c88ce6fa
-  pristine_tree_hash: b3795bce7583cf4eb46666d4ca366bbf9019035a
+  generation_id: 86ac95ce-64dd-47f2-b2b6-0e7eea6525bf
+  pristine_commit_hash: 254a67dcea46c918b63a8338201f1911e8700638
+  pristine_tree_hash: 5074ec21a6809766cfa69fbf8ba7a85649518691
 features:
   python:
     additionalDependencies: 1.1.0
@@ -74,8 +74,8 @@ trackedFiles:
     pristine_git_object: 15db094341aee50f0fce74c16c66e5668fa0da73
   docs/models/apiboxconnection.md:
     id: 5ace9022d536
-    last_write_checksum: sha1:5323c717099b2c9519750939938f6ed780ef9cbd
-    pristine_git_object: fef9c8282e5d9bfa7b4a0c63f7439750c9711b18
+    last_write_checksum: sha1:ecfac64addd62a99c89183083639bfed7b10a460
+    pristine_git_object: 84035de28d2c385edb688b722b484cf8f835167f
   docs/models/apiboxsnapshot.md:
     id: 6c4716b2a5a5
     last_write_checksum: sha1:76fb425e052abe867997313d166493236f8b0198
@@ -126,8 +126,8 @@ trackedFiles:
     pristine_git_object: b8109baf0fdb073bae64d63144d7ab2bdd19ef54
   docs/models/builderror.md:
     id: 7288bf311fac
-    last_write_checksum: sha1:edace9434d5fa878797378bbe5eacfcff2b75729
-    pristine_git_object: 6ba6046328fa4942795d389c8b0f4385d85b0bb8
+    last_write_checksum: sha1:c5f6cb2afed0072f0f87575661fcd0bf9136636b
+    pristine_git_object: dfcaaba397d25009262be8b8d5a6e6c3e632fed0
   docs/models/builderrorcode.md:
     id: c5b29589e829
     last_write_checksum: sha1:a158f8e2aee3cafd2cf5f8b8b248da5584112eac
@@ -142,8 +142,8 @@ trackedFiles:
     pristine_git_object: 0d3ee9c0da5ae963e0aad72073f4341f0522169c
   docs/models/buildprogress.md:
     id: 2c5e4f611faa
-    last_write_checksum: sha1:863f73905e74adda362445687bda6a907329d49b
-    pristine_git_object: 62430e2d7894e04ef91aea0cacdc876e1572e9c3
+    last_write_checksum: sha1:56dd112c6dd3db18bb648e7145ec74d4545a60ea
+    pristine_git_object: 0ea8af703af02a0d498c0044b5de396f69312990
   docs/models/buildprogressmodel.md:
     id: a190e2f077e4
     last_write_checksum: sha1:44d73efcdff866b682594d22e36d6d8539f284b9
@@ -158,12 +158,12 @@ trackedFiles:
     pristine_git_object: 56ff007ec164a18d722f6b652811d39322f1c94a
   docs/models/buildwaiting.md:
     id: 40f9c970167f
-    last_write_checksum: sha1:b598b46b05d835d7b312158fae17796fed1113aa
-    pristine_git_object: 5b1b45ae0ed93c4d8d315056656cdde9b9680a44
+    last_write_checksum: sha1:33733b8419f5333d7c71fa3c822404cc90a9cb4b
+    pristine_git_object: db6661057748bfb2d4c906692e7a537cf24f03f4
   docs/models/buildwebboxsnapshotrequest.md:
     id: 10bc3a541364
-    last_write_checksum: sha1:ab9e528b8a9754a82770818672b671e8591f503b
-    pristine_git_object: 5ca1932c0a2789415713a1f4de71dc619e65dc9b
+    last_write_checksum: sha1:edd0c9c44aa9d96931740e005978bd6222e89ea8
+    pristine_git_object: 5f47dea85926f3e91e1e03186736f3a89ad71d23
   docs/models/buildwebboxsnapshotrequestmodel.md:
     id: dfe38bb3ba66
     last_write_checksum: sha1:4facb9a8f32edccbce543f105b246137b2272ff9
@@ -282,8 +282,8 @@ trackedFiles:
     pristine_git_object: 2be3c9401ff84de3d7d8905a3952e85826cde42e
   docs/models/createwebboxsnapshotrequestbody.md:
     id: 4397ccd61a0f
-    last_write_checksum: sha1:0f5d63a0f55e6418bd340ffaf7affcf17ac55b31
-    pristine_git_object: 835eea7e9a6ebaf2e8848ff2667cde16f12c5cbf
+    last_write_checksum: sha1:8e7f511a29a6289b9c851fe0811ee607bd885eea
+    pristine_git_object: 2748aca05b7e86c2071d78504be0b76553d1932d
   docs/models/createwebboxsnapshotresponse.md:
     id: cda65758886b
     last_write_checksum: sha1:c4d3ca477cd6b378129303b6ad63db4339a1ae50
@@ -580,14 +580,18 @@ trackedFiles:
     id: 087688da6fd4
     last_write_checksum: sha1:b5e25f9ec4ee8958338ff10b6674af20a6350d44
     pristine_git_object: 6d8e786b7023e642fafb276d4e728fdafcff0e04
+  docs/models/reference.md:
+    id: e29a152ac594
+    last_write_checksum: sha1:d594f788ad8d7e13617a56880f4af118b9f0478f
+    pristine_git_object: e4bf1e4c4add3acb7d640b9a50d099a4fc6865f2
   docs/models/resumeapiboxsnapshotrequest.md:
     id: 340cc7fd568e
     last_write_checksum: sha1:2fd78c6356ece7425003ba8ba562b7324c6ea4d9
     pristine_git_object: 23cb70bf0a07025e07a4cfd790090274fafe0883
   docs/models/resumebuildrequest.md:
     id: 4c72810969ce
-    last_write_checksum: sha1:eeffee95ff19ff3df8454e5fb6624cda2627b0d8
-    pristine_git_object: 916cc6acfff5100767d8924b881a628866b92e44
+    last_write_checksum: sha1:ac481c2edc34107717e2e66bda58306a3d4e08c2
+    pristine_git_object: 7b2a835c65b98d5f6166e31899fbd3b225288bc2
   docs/models/resumemcpboxsnapshotrequest.md:
     id: cadbd1ede987
     last_write_checksum: sha1:b871362e7a8c75f667f4f0f8c8c3b8b52d009ebd
@@ -666,8 +670,8 @@ trackedFiles:
     pristine_git_object: b77c31b1aa11b4fff5f398e7641718f9a2b8c9e8
   docs/models/type.md:
     id: 98c32f09b2c8
-    last_write_checksum: sha1:30e52991e119b3b1d89317ec6bfd38e2c43e7c75
-    pristine_git_object: 4965ff13482d5ff09433a0c4000e150d9f4be5a6
+    last_write_checksum: sha1:5026ae9eae6bec86d998260e3e28ec7daff75757
+    pristine_git_object: 5a835d1b13bb0a413026b388a3c5857889a72e15
   docs/models/updateapiboxrequest.md:
     id: 513467b743ed
     last_write_checksum: sha1:a3738d55def81dbe02ad2f54a3a038739d5d6134
@@ -738,8 +742,8 @@ trackedFiles:
     pristine_git_object: e358c7e6fa2789acf3b8f406852e776e4c92e203
   docs/models/webboxsnapshot.md:
     id: 048a74c94c09
-    last_write_checksum: sha1:9a5d44137e41feb47e607eafd1423a761d570686
-    pristine_git_object: bd9d869ae975149c34d3b3d044157e6c0120c4b9
+    last_write_checksum: sha1:1017e5cea862ae6836d45c0836d88f983c261bb7
+    pristine_git_object: 05eb9709201b0fa7f7a299b0e3f724ac46bfc519
   docs/models/webboxsnapshotsource.md:
     id: db87d842d002
     last_write_checksum: sha1:dc5a65852c54dae5874c19747a29907eb199ca1c
@@ -758,8 +762,8 @@ trackedFiles:
     pristine_git_object: 4c07a2304c2373398b31173bed01b90927e38639
   docs/sdks/apiboxsnapshots/README.md:
     id: 1cdd53e655f6
-    last_write_checksum: sha1:9bcce170ad8b0589e69d10391442248ebe508153
-    pristine_git_object: f88b4b2ca428f8dacd74403e687ae18e7219a481
+    last_write_checksum: sha1:8798cd468be56309738be2f7d2dd6222a8ef77ed
+    pristine_git_object: 454bd7ded9e0cc3f46a33669c4390ef5a7fa0ce0
   docs/sdks/credentials/README.md:
     id: fb7e49751327
     last_write_checksum: sha1:954d7e49173c4951d355427e38af64c9ec790f8f
@@ -770,16 +774,16 @@ trackedFiles:
     pristine_git_object: 1790f422b782dd9ba396fe27916a4411fad10d4c
   docs/sdks/mcpboxsnapshots/README.md:
     id: 8dfd04ebf73d
-    last_write_checksum: sha1:55658d74014b399f1492ffb89fee0941f0b283d4
-    pristine_git_object: 96f8f0e7aae61a8281a4fb2b5c2393585ca04d1f
+    last_write_checksum: sha1:80bac608392feb75ec0c328011a8f85834b5a516
+    pristine_git_object: 7881325dea764c0c056cee75117f247f7f2f4619
   docs/sdks/webboxes/README.md:
     id: 40c97909b902
     last_write_checksum: sha1:f908ee2ba1c1c8750ad121d5d7f0510bbc500458
     pristine_git_object: f8bfec898e5a2faebb5e52e6a5cc00dac58a94f1
   docs/sdks/webboxsnapshots/README.md:
     id: fcfe151b7749
-    last_write_checksum: sha1:4c3185112d790793e11d238e64712b96df54d8ca
-    pristine_git_object: 0aeda43176b6eb80f60a0e9cad086ae59aaf5209
+    last_write_checksum: sha1:69330e4cfa0c735c061aff1912d515156f231e6f
+    pristine_git_object: 77f6c817b0099c33af2711235c2b1b5031b3e6d1
   py.typed:
     id: 258c3ed47ae4
     last_write_checksum: sha1:8efc425ffe830805ffcc0f3055871bdcdc542c60
@@ -790,8 +794,8 @@ trackedFiles:
     pristine_git_object: c00200cfd072e9febac5d6be783da1925d11dac0
   pyproject.toml:
     id: 5d07e7d72637
-    last_write_checksum: sha1:35c96912f4c2094323fd3f87c5d401fa48415621
-    pristine_git_object: 533855ec2375a4190d7ff1f62ef8142bcb7d2695
+    last_write_checksum: sha1:a13c7b5467c799015e99a1a17a5c3057a2f474ff
+    pristine_git_object: c62cb95d960b508bb9c73e4f5abec9d68b7a55cd
   scripts/prepare_readme.py:
     id: e0c5957a6035
     last_write_checksum: sha1:9340406eac785ac94864007bd24fce0a7e1bc32c
@@ -818,12 +822,12 @@ trackedFiles:
     pristine_git_object: b69410a276bda6430c0077b7c065cceda3278699
   src/continuous/_version.py:
     id: 17542278a0df
-    last_write_checksum: sha1:b4a898f3061dc8230487fc1c6b0f1bb2eb99a6d2
-    pristine_git_object: 2f5d082bf5a92f3bc2aaf25c74c1bfac3db7dec0
+    last_write_checksum: sha1:b900759c70d678b33f1c9bb546a965a0a9ddc73f
+    pristine_git_object: f2cf8ea74e5b2bbc826e3e94201ed2aee9bab79c
   src/continuous/apibox_snapshots.py:
     id: 22b1ffcf83df
-    last_write_checksum: sha1:98b688b95c4875d215898729e135ffac6271c8c1
-    pristine_git_object: fb14b394477ac626aaf5ad5d526eb50b6b2af17d
+    last_write_checksum: sha1:bc4ff8e69dd2526f128942f29e2b2b4d13d7e811
+    pristine_git_object: d0d14409aff47f20fccaae1c758dec0a75ab9699
   src/continuous/apiboxes.py:
     id: 4e4f37559164
     last_write_checksum: sha1:1d7e0b4c17ed99e6b3649e81a897ff693abf8456
@@ -866,16 +870,16 @@ trackedFiles:
     pristine_git_object: 89560b566073785535643e694c112bedbd3db13d
   src/continuous/mcpbox_snapshots.py:
     id: a5fcd673e720
-    last_write_checksum: sha1:289edeffd0e51cbe89bcd494dbe5f526b8d31524
-    pristine_git_object: db564deec506014caa2ab643194ab32fefc0555f
+    last_write_checksum: sha1:be86d621778c110d72d679a552daaf56760f5adf
+    pristine_git_object: 65af114115ee431d194ddaf5cf7361b10fdb3cdb
   src/continuous/mcpboxes.py:
     id: 285b6080103f
     last_write_checksum: sha1:648f07d88070c7a45d8f502e4b49d38426c8cb17
     pristine_git_object: e5944fd008b4fff0fa3cbe25c1776162a00f2034
   src/continuous/models/__init__.py:
     id: 53b8497bf08d
-    last_write_checksum: sha1:0f7f66325ad568db169ca0bafb0643c5220b4ef6
-    pristine_git_object: 93888c8fd79a76936c8dd8920b71743a9c819e3a
+    last_write_checksum: sha1:61adbf4e534f129b6fc9832d18eb8e5d7cdd42f3
+    pristine_git_object: 7c5e4408fbb316583d82afb623f3f8f02809dfd1
   src/continuous/models/actor.py:
     id: 4a91c2c63ec7
     last_write_checksum: sha1:08971be651f2ad5fdaf85beeee26334b5efb55f9
@@ -886,8 +890,8 @@ trackedFiles:
     pristine_git_object: 1dc3b3f61d05a3665c1e01017c846e1c1715f8d0
   src/continuous/models/apiboxconnection.py:
     id: cdbc1e3e7070
-    last_write_checksum: sha1:9f89057b1c589c421e90e49e92f656fdee89c822
-    pristine_git_object: bf8ed469961e37530c22b047fdc239e2061f74e7
+    last_write_checksum: sha1:e83a427f8cf62e2b38057010c785b93f187a3822
+    pristine_git_object: 37baa5b596526285d5ef92c8378010d4aabf067d
   src/continuous/models/apiboxsnapshot.py:
     id: f277a1f6d027
     last_write_checksum: sha1:8182563c0e1da0005696c97207767ce658059e4c
@@ -906,28 +910,28 @@ trackedFiles:
     pristine_git_object: a065091762696a84571d9e4144e7e55104f66f11
   src/continuous/models/builderror.py:
     id: c847ffba6969
-    last_write_checksum: sha1:30ee6810b6ddbc6a6395bbabdca92bf0e0e3d492
-    pristine_git_object: 4b7515606baf8e81698173bac34d6113b9f130a5
+    last_write_checksum: sha1:93c98776db69cd700b3fe9e39faf4051a39485bf
+    pristine_git_object: 0a54f204749746a74142590714d1206df2b5f47d
   src/continuous/models/buildmcpboxsnapshotrequest.py:
     id: e1b8d5b19db9
     last_write_checksum: sha1:1ee1d8536ffcd6f90eec35cddcfcbafaa4ef5950
     pristine_git_object: 61339f4e4edef7cc92292ecbbb61e9ac839e16cb
   src/continuous/models/buildprogress.py:
     id: 9186e3939d99
-    last_write_checksum: sha1:882ab8443efede32afa3e0111d77b9e51baa480f
-    pristine_git_object: 28060f59712af263f6ee9233db0e55ba281590e6
+    last_write_checksum: sha1:57f03a2f3ec785cb878a165ad655dd1ceceebaac
+    pristine_git_object: eb5b70a5393c299971082aea5730b7449c901b4a
   src/continuous/models/buildresearch.py:
     id: 38a44469461a
     last_write_checksum: sha1:dd99d7b11e4efd91fb7b6bbfd5230aae8b1a7cad
     pristine_git_object: f9b857f80274506dc547adbff24f2e325d031cd8
   src/continuous/models/buildwaiting.py:
     id: 3c9c3e294e74
-    last_write_checksum: sha1:5b38c49e56249ffef9fe8a456bac2115bb4beee7
-    pristine_git_object: b9c92e87f82068800da365ba6e63d393e9722968
+    last_write_checksum: sha1:fb96f8681c213ebbd81ec3137abd4dc729791315
+    pristine_git_object: 0acceaa95540a5dbdd9e0ae53b5d5ca775c6cc47
   src/continuous/models/buildwebboxsnapshotrequest.py:
     id: bb6017774d40
-    last_write_checksum: sha1:866be91009d88a856e26890edfd219b26d49cbe9
-    pristine_git_object: 71fb0c7041a21ac8306221642ea19151fd056cf2
+    last_write_checksum: sha1:566c385ff7ae0946ae04e5852b2338727b7664b5
+    pristine_git_object: 7340d7641a93b9aeda62d9639842feed340626f4
   src/continuous/models/cancel_apibox_snapshotop.py:
     id: ff04aa3e18ce
     last_write_checksum: sha1:009ecd888196b801f36908d1da26e2028ded62e2
@@ -978,8 +982,8 @@ trackedFiles:
     pristine_git_object: 041602a02a8fe09b21dceb82fc896e4071dfab03
   src/continuous/models/create_webbox_snapshotop.py:
     id: 14ab24d544fd
-    last_write_checksum: sha1:d5675c55d4e5f0f468747355f070315fefb46c36
-    pristine_git_object: e1e61a0d52cf6ee69024fe9e1fd882287a507228
+    last_write_checksum: sha1:57c2800ed7b6a0b3530dddf7434516a222906f63
+    pristine_git_object: b8767f51936e9e6d105bcb3031c664350e341d26
   src/continuous/models/create_webboxop.py:
     id: 785aa5101411
     last_write_checksum: sha1:686bb1c1cd4106f1cf14572f9e4e6cc96af7810a
@@ -1214,8 +1218,8 @@ trackedFiles:
     pristine_git_object: 9fae9c84bedf05639c3be20ae2028363712db230
   src/continuous/models/resumebuildrequest.py:
     id: 8382269ff7e2
-    last_write_checksum: sha1:9539eccf8285d43e08eec9e840801d2db0405085
-    pristine_git_object: 700cb9501e063aceb613acc751ba4008be311035
+    last_write_checksum: sha1:3770e08b8b660faa40121ecad6d91f0d821cac83
+    pristine_git_object: f188b6985e2368996f3351ad734419e563cf69b0
   src/continuous/models/save_apibox_snapshotop.py:
     id: 7f7f9832df78
     last_write_checksum: sha1:5de88e2dffe59f6b54feb71af26a366e61b51c4f
@@ -1342,8 +1346,8 @@ trackedFiles:
     pristine_git_object: eccb870153f9c7166a68bd314a3d6088504e4485
   src/continuous/models/webboxsnapshot.py:
     id: d938e963918f
-    last_write_checksum: sha1:36885342f19336f4675ca45a5f330da2bcf1c7ee
-    pristine_git_object: 6508801ff834255b66ea8eaf7fc497604956287e
+    last_write_checksum: sha1:826f1e29a32bee35588feb1b7a060f25c8548574
+    pristine_git_object: a53c4127484bcf6ba6d516c3f356eeaca2b22fde
   src/continuous/py.typed:
     id: ae9610f5e7ee
     last_write_checksum: sha1:8efc425ffe830805ffcc0f3055871bdcdc542c60
@@ -1442,8 +1446,8 @@ trackedFiles:
     pristine_git_object: ac217f473c5d52a454a2979b3eb35e66175d365c
   src/continuous/webbox_snapshots.py:
     id: e84779208b67
-    last_write_checksum: sha1:a12cadf6646a2847403a78e8d4e409b48cedeae0
-    pristine_git_object: 895666f7916ba5f9664dafa19b6dc5ea6eff6deb
+    last_write_checksum: sha1:5a0828ed5c562ade12016e04394cbaf74b11bba4
+    pristine_git_object: 45423230ae10694b9bdf7e42b4eed97e1777788f
   src/continuous/webboxes.py:
     id: 57e4cc4c4f8a
     last_write_checksum: sha1:fd4cc693ec195b0d5d44b9476c513e28b23d3a8d
@@ -1873,7 +1877,7 @@ examples:
         multipart/form-data: {"request": {"timeout_seconds": 43200}}
       responses:
         "202":
-          application/json: {"actors": [{"default": false, "entity": "<value>", "id": "<id>", "name": "<value>", "role": "<value>"}], "build": {"agent_state": "waiting_for_limit", "hidden_limitations": 848274, "last_activity_at": null, "last_submission": null, "last_tool": "<value>", "limitations": [{"location": "<value>", "message": "<value>", "operations": ["<value 1>", "<value 2>"], "reviewed": false}], "model": "claude-opus-5-5", "phase": "review", "review_round": 132479, "review_rounds": 275550, "stage": "derive", "submissions": 995961, "tool_calls": 180750, "waited_seconds": 121407, "waiting": {"credential_ids": ["<value 1>", "<value 2>"], "deadline": "2025-03-13T17:04:42.031Z", "reason": "<value>", "since": "2024-11-13T22:02:31.552Z", "type": "time_limit"}, "waiting_until": "2025-11-17T12:26:18.537Z", "warnings": []}, "composition": {"entities": 26097, "operations": 27093, "sample": false}, "created_at": "2026-01-02T09:15:33.916Z", "credential_ids": ["<value 1>"], "error": {"agent_message": "<value>", "code": "build_failed", "detail": "<value>", "reason": "time_limit", "validation": {"issues": []}}, "hidden_limitations": 67986, "id": "<id>", "instructions": "<value>", "limitations": [], "metadata": "<value>", "name": "<value>", "parent_id": null, "research": {"bytes": 504376, "pages": 407090, "status": "running"}, "source": "catalog", "source_box_id": "<id>", "source_snapshot_id": "<id>", "spec_kind": "graphql", "status": "pending"}
+          application/json: {"actors": [{"default": false, "entity": "<value>", "id": "<id>", "name": "<value>", "role": "<value>"}], "build": {"agent_state": "waiting_for_limit", "hidden_limitations": 848274, "last_activity_at": null, "last_submission": null, "last_tool": "<value>", "limitations": [{"location": "<value>", "message": "<value>", "operations": ["<value 1>", "<value 2>"], "reviewed": false}], "model": "claude-opus-5-5", "phase": "review", "review_round": 132479, "review_rounds": 275550, "stage": "derive", "submissions": 995961, "tool_calls": 180750, "waited_seconds": 121407, "waiting": {"credential_ids": ["<value 1>", "<value 2>"], "deadline": "2025-03-13T17:04:42.031Z", "reason": "<value>", "since": "2024-11-13T22:02:31.552Z", "type": "time_limit", "user_message": "<value>"}, "waiting_until": "2025-11-17T12:26:18.537Z", "warnings": []}, "composition": {"entities": 26097, "operations": 27093, "sample": false}, "created_at": "2026-01-02T09:15:33.916Z", "credential_ids": ["<value 1>"], "error": {"agent_message": "<value>", "code": "build_failed", "detail": "<value>", "reason": "time_limit", "user_message": "<value>", "validation": {"issues": []}}, "hidden_limitations": 67986, "id": "<id>", "instructions": "<value>", "limitations": [], "metadata": "<value>", "name": "<value>", "parent_id": null, "research": {"bytes": 504376, "pages": 407090, "status": "running"}, "source": "catalog", "source_box_id": "<id>", "source_snapshot_id": "<id>", "spec_kind": "graphql", "status": "pending"}
         "400":
           application/problem+json: {"code": "<value>", "detail": "<value>", "validation": {"issues": []}}
         "429":
@@ -1944,7 +1948,7 @@ examples:
           id: "<id>"
       responses:
         "200":
-          application/json: {"actors": [{"default": false, "entity": "<value>", "id": "<id>", "name": "<value>", "role": "<value>"}], "build": {"agent_state": "idle", "hidden_limitations": 572730, "last_activity_at": "2026-08-04T19:13:45.780Z", "last_submission": "rejected", "last_tool": "<value>", "limitations": [{"location": "<value>", "message": "<value>", "operations": ["<value 1>", "<value 2>", "<value 3>"], "reviewed": false}], "model": "combined", "phase": "qa", "review_round": 958108, "review_rounds": 954301, "stage": "derive", "submissions": 787879, "tool_calls": 313673, "waited_seconds": 24106, "waiting": {"credential_ids": ["<value 1>", "<value 2>"], "deadline": "2024-10-26T11:15:18.060Z", "reason": "<value>", "since": "2024-06-15T00:46:52.554Z", "type": "time_limit"}, "waiting_until": "2026-11-09T00:56:50.207Z", "warnings": [{"code": "spec.response_untyped", "location": "<value>", "message": "<value>", "operations": ["<value 1>", "<value 2>", "<value 3>"]}]}, "composition": {"entities": 378974, "operations": 318763, "sample": true}, "created_at": "2026-05-14T17:48:17.691Z", "credential_ids": ["<value 1>"], "error": {"agent_message": "<value>", "code": "build_canceled", "detail": "<value>", "reason": "service_unavailable", "validation": {"issues": []}}, "hidden_limitations": 386771, "id": "<id>", "instructions": "<value>", "limitations": [], "metadata": "<value>", "name": "<value>", "parent_id": "<id>", "research": {"bytes": 76014, "pages": 58309, "status": "provided"}, "source": "build", "source_box_id": "<id>", "source_snapshot_id": "<id>", "spec_kind": "wsdl", "status": "pending"}
+          application/json: {"actors": [{"default": false, "entity": "<value>", "id": "<id>", "name": "<value>", "role": "<value>"}], "build": {"agent_state": "idle", "hidden_limitations": 572730, "last_activity_at": "2026-08-04T19:13:45.780Z", "last_submission": "rejected", "last_tool": "<value>", "limitations": [{"location": "<value>", "message": "<value>", "operations": ["<value 1>", "<value 2>", "<value 3>"], "reviewed": false}], "model": "combined", "phase": "qa", "review_round": 958108, "review_rounds": 954301, "stage": "derive", "submissions": 787879, "tool_calls": 313673, "waited_seconds": 24106, "waiting": {"credential_ids": ["<value 1>", "<value 2>"], "deadline": "2024-10-26T11:15:18.060Z", "reason": "<value>", "since": "2024-06-15T00:46:52.554Z", "type": "time_limit", "user_message": "<value>"}, "waiting_until": "2026-11-09T00:56:50.207Z", "warnings": [{"code": "spec.response_untyped", "location": "<value>", "message": "<value>", "operations": ["<value 1>", "<value 2>", "<value 3>"]}]}, "composition": {"entities": 378974, "operations": 318763, "sample": true}, "created_at": "2026-05-14T17:48:17.691Z", "credential_ids": ["<value 1>"], "error": {"agent_message": "<value>", "code": "build_canceled", "detail": "<value>", "reason": "service_unavailable", "user_message": "<value>", "validation": {"issues": []}}, "hidden_limitations": 386771, "id": "<id>", "instructions": "<value>", "limitations": [], "metadata": "<value>", "name": "<value>", "parent_id": "<id>", "research": {"bytes": 76014, "pages": 58309, "status": "provided"}, "source": "build", "source_box_id": "<id>", "source_snapshot_id": "<id>", "spec_kind": "wsdl", "status": "pending"}
         "401":
           application/problem+json: {"code": "<value>", "detail": "<value>", "validation": {"issues": []}}
         "500":
@@ -1978,7 +1982,7 @@ examples:
         application/json: {}
       responses:
         "200":
-          application/json: {"actors": [{"default": false, "entity": "<value>", "id": "<id>", "name": "<value>", "role": "<value>"}], "build": {"agent_state": "waiting_for_limit", "hidden_limitations": 905406, "last_activity_at": "2024-01-29T16:35:58.973Z", "last_submission": "accepted", "last_tool": "<value>", "limitations": [{"location": "<value>", "message": "<value>", "operations": ["<value 1>", "<value 2>", "<value 3>"], "reviewed": true}], "model": "combined", "phase": "review", "review_round": 999719, "review_rounds": 991039, "stage": "derive", "submissions": 189402, "tool_calls": 430488, "waited_seconds": 68581, "waiting": {"credential_ids": ["<value 1>", "<value 2>"], "deadline": "2026-12-05T16:36:01.484Z", "reason": "<value>", "since": "2024-05-15T02:51:42.790Z", "type": "time_limit"}, "waiting_until": "2025-09-20T01:15:25.555Z", "warnings": [{"code": "spec.response_untyped", "location": "<value>", "message": "<value>", "operations": ["<value 1>"]}]}, "composition": {"entities": 376304, "operations": 26866, "sample": true}, "created_at": "2026-09-05T07:30:26.413Z", "credential_ids": [], "error": {"agent_message": "<value>", "code": "build_canceled", "detail": "<value>", "reason": "build_failed", "validation": {"issues": [{"code": "<value>", "kind": "invalid", "location": "<value>", "message": "<value>", "operation": "<value>", "suggestion": "<value>"}]}}, "hidden_limitations": 308705, "id": "<id>", "instructions": "<value>", "limitations": [], "metadata": "<value>", "name": "<value>", "parent_id": "<id>", "research": null, "source": "catalog", "source_box_id": null, "source_snapshot_id": "<id>", "spec_kind": "openapi", "status": "canceled"}
+          application/json: {"actors": [{"default": false, "entity": "<value>", "id": "<id>", "name": "<value>", "role": "<value>"}], "build": {"agent_state": "waiting_for_limit", "hidden_limitations": 905406, "last_activity_at": "2024-01-29T16:35:58.973Z", "last_submission": "accepted", "last_tool": "<value>", "limitations": [{"location": "<value>", "message": "<value>", "operations": ["<value 1>", "<value 2>", "<value 3>"], "reviewed": true}], "model": "combined", "phase": "review", "review_round": 999719, "review_rounds": 991039, "stage": "derive", "submissions": 189402, "tool_calls": 430488, "waited_seconds": 68581, "waiting": {"credential_ids": ["<value 1>", "<value 2>"], "deadline": "2026-12-05T16:36:01.484Z", "reason": "<value>", "since": "2024-05-15T02:51:42.790Z", "type": "time_limit", "user_message": "<value>"}, "waiting_until": "2025-09-20T01:15:25.555Z", "warnings": [{"code": "spec.response_untyped", "location": "<value>", "message": "<value>", "operations": ["<value 1>"]}]}, "composition": {"entities": 376304, "operations": 26866, "sample": true}, "created_at": "2026-09-05T07:30:26.413Z", "credential_ids": [], "error": {"agent_message": "<value>", "code": "build_canceled", "detail": "<value>", "reason": "build_failed", "user_message": "<value>", "validation": {"issues": [{"code": "<value>", "kind": "invalid", "location": "<value>", "message": "<value>", "operation": "<value>", "suggestion": "<value>"}]}}, "hidden_limitations": 308705, "id": "<id>", "instructions": "<value>", "limitations": [], "metadata": "<value>", "name": "<value>", "parent_id": "<id>", "research": null, "source": "catalog", "source_box_id": null, "source_snapshot_id": "<id>", "spec_kind": "openapi", "status": "canceled"}
         "400":
           application/problem+json: {"code": "<value>", "detail": "<value>", "validation": {"issues": [{"code": "<value>", "kind": "invalid", "location": "<value>", "message": "<value>", "operation": "<value>", "suggestion": "<value>"}]}}
         "500":
@@ -2008,7 +2012,7 @@ examples:
           id: "<id>"
       responses:
         "202":
-          application/json: {"actors": [], "build": {"agent_state": "waiting_for_limit", "hidden_limitations": 824912, "last_activity_at": "2024-06-28T18:32:53.310Z", "last_submission": "accepted", "last_tool": "<value>", "limitations": [], "model": "claude-opus-5-5", "phase": "build", "review_round": 772058, "review_rounds": 502781, "stage": "build", "submissions": 809825, "tool_calls": 672398, "waited_seconds": 866645, "waiting": {"credential_ids": ["<value 1>"], "deadline": "2024-12-27T22:26:00.508Z", "reason": "<value>", "since": "2025-08-01T18:15:03.714Z", "type": "live_credentials"}, "waiting_until": "2024-03-12T01:52:57.246Z", "warnings": []}, "composition": {"entities": 464177, "operations": 923035, "sample": false}, "created_at": "2024-10-31T11:17:28.722Z", "credential_ids": ["<value 1>", "<value 2>"], "error": {"agent_message": "<value>", "code": "live_credential_rejected", "detail": "<value>", "reason": "canceled", "validation": {"issues": []}}, "hidden_limitations": 83866, "id": "<id>", "instructions": "<value>", "limitations": [{"location": "<value>", "message": "<value>", "operations": ["<value 1>", "<value 2>", "<value 3>"], "reviewed": false}], "metadata": "<value>", "name": "<value>", "parent_id": "<id>", "research": {"bytes": 931596, "pages": 370110, "status": "pending"}, "source": "catalog", "source_box_id": "<id>", "source_snapshot_id": "<id>", "spec_kind": "openapi", "status": "failed"}
+          application/json: {"actors": [], "build": {"agent_state": "waiting_for_limit", "hidden_limitations": 824912, "last_activity_at": "2024-06-28T18:32:53.310Z", "last_submission": "accepted", "last_tool": "<value>", "limitations": [], "model": "claude-opus-5-5", "phase": "build", "review_round": 772058, "review_rounds": 502781, "stage": "build", "submissions": 809825, "tool_calls": 672398, "waited_seconds": 866645, "waiting": {"credential_ids": ["<value 1>"], "deadline": "2024-12-27T22:26:00.508Z", "reason": "<value>", "since": "2025-08-01T18:15:03.714Z", "type": "live_credentials", "user_message": "<value>"}, "waiting_until": "2024-03-12T01:52:57.246Z", "warnings": []}, "composition": {"entities": 464177, "operations": 923035, "sample": false}, "created_at": "2024-10-31T11:17:28.722Z", "credential_ids": ["<value 1>", "<value 2>"], "error": {"agent_message": "<value>", "code": "live_credential_rejected", "detail": "<value>", "reason": "canceled", "user_message": "<value>", "validation": {"issues": []}}, "hidden_limitations": 83866, "id": "<id>", "instructions": "<value>", "limitations": [{"location": "<value>", "message": "<value>", "operations": ["<value 1>", "<value 2>", "<value 3>"], "reviewed": false}], "metadata": "<value>", "name": "<value>", "parent_id": "<id>", "research": {"bytes": 931596, "pages": 370110, "status": "pending"}, "source": "catalog", "source_box_id": "<id>", "source_snapshot_id": "<id>", "spec_kind": "openapi", "status": "failed"}
         "401":
           application/problem+json: {"code": "<value>", "detail": "<value>", "validation": {"issues": []}}
         "500":
@@ -2047,7 +2051,7 @@ examples:
           id: "<id>"
       responses:
         "202":
-          application/json: {"actors": [], "build": {"agent_state": "working", "hidden_limitations": 113889, "last_activity_at": "2024-03-05T04:50:16.008Z", "last_submission": "accepted", "last_tool": "<value>", "limitations": [], "model": "combined", "phase": "review", "review_round": 426502, "review_rounds": 411846, "stage": "assemble", "submissions": 446666, "tool_calls": 736934, "waited_seconds": 792328, "waiting": {"credential_ids": ["<value 1>"], "deadline": "2024-05-07T10:25:12.502Z", "reason": "<value>", "since": "2024-02-01T02:02:24.052Z", "type": "live_credentials"}, "waiting_until": "2025-04-21T12:19:33.375Z", "warnings": []}, "composition": {"entities": 168714, "operations": 831426, "sample": true}, "created_at": "2025-06-10T15:19:06.250Z", "credential_ids": ["<value 1>", "<value 2>"], "error": {"agent_message": "<value>", "code": "live_credential_rejected", "detail": "<value>", "reason": null, "validation": {"issues": [{"code": "<value>", "kind": "limit", "location": "<value>", "message": "<value>", "operation": "<value>", "suggestion": "<value>"}]}}, "hidden_limitations": 442518, "id": "<id>", "instructions": "<value>", "limitations": [{"location": "<value>", "message": "<value>", "operations": ["<value 1>"], "reviewed": false}], "metadata": "<value>", "name": "<value>", "parent_id": "<id>", "research": {"bytes": 119915, "pages": 887729, "status": "provided"}, "source": "build", "source_box_id": "<id>", "source_snapshot_id": null, "spec_kind": "openapi", "status": "canceled"}
+          application/json: {"actors": [], "build": {"agent_state": "working", "hidden_limitations": 113889, "last_activity_at": "2024-03-05T04:50:16.008Z", "last_submission": "accepted", "last_tool": "<value>", "limitations": [], "model": "combined", "phase": "review", "review_round": 426502, "review_rounds": 411846, "stage": "assemble", "submissions": 446666, "tool_calls": 736934, "waited_seconds": 792328, "waiting": {"credential_ids": ["<value 1>"], "deadline": "2024-05-07T10:25:12.502Z", "reason": "<value>", "since": "2024-02-01T02:02:24.052Z", "type": "live_credentials", "user_message": "<value>"}, "waiting_until": "2025-04-21T12:19:33.375Z", "warnings": []}, "composition": {"entities": 168714, "operations": 831426, "sample": true}, "created_at": "2025-06-10T15:19:06.250Z", "credential_ids": ["<value 1>", "<value 2>"], "error": {"agent_message": "<value>", "code": "live_credential_rejected", "detail": "<value>", "reason": null, "user_message": "<value>", "validation": {"issues": [{"code": "<value>", "kind": "limit", "location": "<value>", "message": "<value>", "operation": "<value>", "suggestion": "<value>"}]}}, "hidden_limitations": 442518, "id": "<id>", "instructions": "<value>", "limitations": [{"location": "<value>", "message": "<value>", "operations": ["<value 1>"], "reviewed": false}], "metadata": "<value>", "name": "<value>", "parent_id": "<id>", "research": {"bytes": 119915, "pages": 887729, "status": "provided"}, "source": "build", "source_box_id": "<id>", "source_snapshot_id": null, "spec_kind": "openapi", "status": "canceled"}
         "401":
           application/problem+json: {"code": "<value>", "detail": "<value>", "validation": null}
         "500":
@@ -2330,7 +2334,7 @@ examples:
         multipart/form-data: {"request": {"timeout_seconds": 43200}}
       responses:
         "202":
-          application/json: {"actors": [{"default": false, "entity": "<value>", "id": "<id>", "name": "<value>", "role": "<value>"}], "apibox_snapshot_id": "<id>", "build": {"agent_state": "waiting_for_limit", "hidden_limitations": 741990, "last_activity_at": "2024-01-09T22:13:12.724Z", "last_submission": "accepted", "last_tool": "<value>", "limitations": [{"location": "<value>", "message": "<value>", "operations": ["<value 1>", "<value 2>"], "reviewed": true}], "model": "combined", "phase": "review", "review_round": 392293, "review_rounds": 958047, "stage": "build", "submissions": 475968, "tool_calls": 953993, "waited_seconds": 949523, "waiting": {"credential_ids": ["<value 1>", "<value 2>", "<value 3>"], "deadline": "2024-11-29T07:13:28.056Z", "reason": "<value>", "since": "2026-06-22T11:38:11.258Z", "type": "time_limit"}, "waiting_until": "2025-10-03T12:04:01.952Z", "warnings": [{"code": "spec.default_invalid", "location": "<value>", "message": "<value>", "operations": ["<value 1>"]}]}, "composition": {"entities": 718593, "operations": 8144, "sample": true}, "created_at": "2024-06-10T12:49:50.134Z", "credential_ids": ["<value 1>", "<value 2>", "<value 3>"], "error": {"agent_message": "<value>", "code": "specification_validation_failed", "detail": "<value>", "reason": "canceled", "validation": null}, "hidden_limitations": 585313, "id": "<id>", "instructions": "<value>", "limitations": [{"location": "<value>", "message": "<value>", "operations": ["<value 1>"], "reviewed": false}], "metadata": "<value>", "name": "<value>", "parent_id": "<id>", "research": {"bytes": 353810, "pages": 538370, "status": "running"}, "source": "build", "source_box_id": null, "source_snapshot_id": "<id>", "source_url": "https://sticky-harp.name/", "status": "ready"}
+          application/json: {"actors": [{"default": false, "entity": "<value>", "id": "<id>", "name": "<value>", "role": "<value>"}], "apibox_snapshot_id": "<id>", "build": {"agent_state": "waiting_for_limit", "hidden_limitations": 741990, "last_activity_at": "2024-01-09T22:13:12.724Z", "last_submission": "accepted", "last_tool": "<value>", "limitations": [{"location": "<value>", "message": "<value>", "operations": ["<value 1>", "<value 2>"], "reviewed": true}], "model": "combined", "phase": "review", "review_round": 392293, "review_rounds": 958047, "stage": "build", "submissions": 475968, "tool_calls": 953993, "waited_seconds": 949523, "waiting": {"credential_ids": ["<value 1>", "<value 2>", "<value 3>"], "deadline": "2024-11-29T07:13:28.056Z", "reason": "<value>", "since": "2026-06-22T11:38:11.258Z", "type": "time_limit", "user_message": "<value>"}, "waiting_until": "2025-10-03T12:04:01.952Z", "warnings": [{"code": "spec.default_invalid", "location": "<value>", "message": "<value>", "operations": ["<value 1>"]}]}, "composition": {"entities": 718593, "operations": 8144, "sample": true}, "created_at": "2024-06-10T12:49:50.134Z", "credential_ids": ["<value 1>", "<value 2>", "<value 3>"], "error": {"agent_message": "<value>", "code": "specification_validation_failed", "detail": "<value>", "reason": "canceled", "user_message": "<value>", "validation": null}, "hidden_limitations": 585313, "id": "<id>", "instructions": "<value>", "limitations": [{"location": "<value>", "message": "<value>", "operations": ["<value 1>"], "reviewed": false}], "metadata": "<value>", "name": "<value>", "parent_id": "<id>", "research": {"bytes": 353810, "pages": 538370, "status": "running"}, "source": "build", "source_box_id": null, "source_snapshot_id": "<id>", "source_url": "https://sticky-harp.name/", "status": "ready"}
         "400":
           application/problem+json: {"code": "<value>", "detail": "<value>", "validation": {"issues": []}}
         "429":
@@ -2401,7 +2405,7 @@ examples:
           id: "<id>"
       responses:
         "200":
-          application/json: {"actors": [{"default": false, "entity": "<value>", "id": "<id>", "name": "<value>", "role": "<value>"}], "apibox_snapshot_id": "<id>", "build": {"agent_state": "idle", "hidden_limitations": 655164, "last_activity_at": "2024-01-20T01:32:15.952Z", "last_submission": "accepted", "last_tool": null, "limitations": [], "model": "claude-opus-5-5", "phase": null, "review_round": 659172, "review_rounds": 330766, "stage": "build", "submissions": 501097, "tool_calls": 104558, "waited_seconds": 671426, "waiting": {"credential_ids": ["<value 1>", "<value 2>"], "deadline": "2024-10-25T06:16:06.956Z", "reason": "<value>", "since": "2024-11-25T02:00:36.387Z", "type": "time_limit"}, "waiting_until": null, "warnings": [{"code": "spec.example_null", "location": "<value>", "message": "<value>", "operations": ["<value 1>", "<value 2>", "<value 3>"]}]}, "composition": {"entities": 778551, "operations": 17394, "sample": true}, "created_at": "2024-07-12T17:21:14.400Z", "credential_ids": ["<value 1>", "<value 2>", "<value 3>"], "error": {"agent_message": "<value>", "code": "live_credential_rejected", "detail": "<value>", "reason": "specification_invalid", "validation": {"issues": [{"code": "<value>", "kind": "unknown", "location": "<value>", "message": "<value>", "operation": "<value>", "suggestion": "<value>"}]}}, "hidden_limitations": 335163, "id": "<id>", "instructions": "<value>", "limitations": [{"location": "<value>", "message": "<value>", "operations": [], "reviewed": false}], "metadata": "<value>", "name": "<value>", "parent_id": "<id>", "research": {"bytes": 427258, "pages": 809391, "status": "running"}, "source": "catalog", "source_box_id": null, "source_snapshot_id": null, "source_url": "https://cultivated-humor.com/", "status": "building"}
+          application/json: {"actors": [{"default": false, "entity": "<value>", "id": "<id>", "name": "<value>", "role": "<value>"}], "apibox_snapshot_id": "<id>", "build": {"agent_state": "idle", "hidden_limitations": 655164, "last_activity_at": "2024-01-20T01:32:15.952Z", "last_submission": "accepted", "last_tool": null, "limitations": [], "model": "claude-opus-5-5", "phase": null, "review_round": 659172, "review_rounds": 330766, "stage": "build", "submissions": 501097, "tool_calls": 104558, "waited_seconds": 671426, "waiting": {"credential_ids": ["<value 1>", "<value 2>"], "deadline": "2024-10-25T06:16:06.956Z", "reason": "<value>", "since": "2024-11-25T02:00:36.387Z", "type": "time_limit", "user_message": "<value>"}, "waiting_until": null, "warnings": [{"code": "spec.example_null", "location": "<value>", "message": "<value>", "operations": ["<value 1>", "<value 2>", "<value 3>"]}]}, "composition": {"entities": 778551, "operations": 17394, "sample": true}, "created_at": "2024-07-12T17:21:14.400Z", "credential_ids": ["<value 1>", "<value 2>", "<value 3>"], "error": {"agent_message": "<value>", "code": "live_credential_rejected", "detail": "<value>", "reason": "specification_invalid", "user_message": "<value>", "validation": {"issues": [{"code": "<value>", "kind": "unknown", "location": "<value>", "message": "<value>", "operation": "<value>", "suggestion": "<value>"}]}}, "hidden_limitations": 335163, "id": "<id>", "instructions": "<value>", "limitations": [{"location": "<value>", "message": "<value>", "operations": [], "reviewed": false}], "metadata": "<value>", "name": "<value>", "parent_id": "<id>", "research": {"bytes": 427258, "pages": 809391, "status": "running"}, "source": "catalog", "source_box_id": null, "source_snapshot_id": null, "source_url": "https://cultivated-humor.com/", "status": "building"}
         "401":
           application/problem+json: {"code": "<value>", "detail": "<value>", "validation": {"issues": [{"code": "<value>", "kind": "unknown", "location": "<value>", "message": "<value>", "operation": "<value>", "suggestion": "<value>"}]}}
         "500":
@@ -2435,7 +2439,7 @@ examples:
         application/json: {}
       responses:
         "200":
-          application/json: {"actors": [], "apibox_snapshot_id": "<id>", "build": {"agent_state": "working", "hidden_limitations": 46013, "last_activity_at": "2024-03-29T12:49:30.810Z", "last_submission": "accepted", "last_tool": "<value>", "limitations": [{"location": "<value>", "message": "<value>", "operations": ["<value 1>", "<value 2>"], "reviewed": false}], "model": "gpt-6.1-sol", "phase": null, "review_round": 633758, "review_rounds": 949957, "stage": "build", "submissions": 265086, "tool_calls": 429360, "waited_seconds": 490838, "waiting": {"credential_ids": [], "deadline": "2024-10-22T09:26:10.632Z", "reason": "<value>", "since": "2024-05-26T21:00:30.855Z", "type": "live_credentials"}, "waiting_until": "2025-12-07T09:15:39.066Z", "warnings": [{"code": "spec.response_untyped", "location": "<value>", "message": "<value>", "operations": ["<value 1>", "<value 2>", "<value 3>"]}]}, "composition": null, "created_at": "2026-06-18T11:02:14.504Z", "credential_ids": ["<value 1>", "<value 2>", "<value 3>"], "error": {"agent_message": "<value>", "code": "specification_validation_failed", "detail": "<value>", "reason": "specification_invalid", "validation": {"issues": []}}, "hidden_limitations": 284886, "id": "<id>", "instructions": "<value>", "limitations": [], "metadata": "<value>", "name": "<value>", "parent_id": null, "research": null, "source": "box", "source_box_id": "<id>", "source_snapshot_id": null, "source_url": "https://interesting-ceramic.info/", "status": "building"}
+          application/json: {"actors": [], "apibox_snapshot_id": "<id>", "build": {"agent_state": "working", "hidden_limitations": 46013, "last_activity_at": "2024-03-29T12:49:30.810Z", "last_submission": "accepted", "last_tool": "<value>", "limitations": [{"location": "<value>", "message": "<value>", "operations": ["<value 1>", "<value 2>"], "reviewed": false}], "model": "gpt-6.1-sol", "phase": null, "review_round": 633758, "review_rounds": 949957, "stage": "build", "submissions": 265086, "tool_calls": 429360, "waited_seconds": 490838, "waiting": {"credential_ids": [], "deadline": "2024-10-22T09:26:10.632Z", "reason": "<value>", "since": "2024-05-26T21:00:30.855Z", "type": "live_credentials", "user_message": "<value>"}, "waiting_until": "2025-12-07T09:15:39.066Z", "warnings": [{"code": "spec.response_untyped", "location": "<value>", "message": "<value>", "operations": ["<value 1>", "<value 2>", "<value 3>"]}]}, "composition": null, "created_at": "2026-06-18T11:02:14.504Z", "credential_ids": ["<value 1>", "<value 2>", "<value 3>"], "error": {"agent_message": "<value>", "code": "specification_validation_failed", "detail": "<value>", "reason": "specification_invalid", "user_message": null, "validation": {"issues": []}}, "hidden_limitations": 284886, "id": "<id>", "instructions": "<value>", "limitations": [], "metadata": "<value>", "name": "<value>", "parent_id": null, "research": null, "source": "box", "source_box_id": "<id>", "source_snapshot_id": null, "source_url": "https://interesting-ceramic.info/", "status": "building"}
         "400":
           application/problem+json: {"code": "<value>", "detail": "<value>", "validation": {"issues": []}}
         "500":
@@ -2465,7 +2469,7 @@ examples:
           id: "<id>"
       responses:
         "202":
-          application/json: {"actors": [{"default": false, "entity": "<value>", "id": "<id>", "name": "<value>", "role": "<value>"}], "apibox_snapshot_id": "<id>", "build": {"agent_state": "waiting_for_limit", "hidden_limitations": 754708, "last_activity_at": "2025-10-23T04:10:50.140Z", "last_submission": "rejected", "last_tool": "<value>", "limitations": [], "model": "combined", "phase": null, "review_round": 556321, "review_rounds": 153929, "stage": "assemble", "submissions": 687062, "tool_calls": 820610, "waited_seconds": 255190, "waiting": null, "waiting_until": "2025-03-24T20:10:27.705Z", "warnings": []}, "composition": {"entities": 754708, "operations": 886578, "sample": false}, "created_at": "2024-04-09T02:05:02.182Z", "credential_ids": ["<value 1>", "<value 2>", "<value 3>"], "error": {"agent_message": "<value>", "code": "build_canceled", "detail": "<value>", "reason": "specification_invalid", "validation": null}, "hidden_limitations": 976587, "id": "<id>", "instructions": "<value>", "limitations": [], "metadata": "<value>", "name": "<value>", "parent_id": "<id>", "research": {"bytes": 747569, "pages": 959600, "status": "pending"}, "source": "box", "source_box_id": "<id>", "source_snapshot_id": "<id>", "source_url": "https://lively-role.net/", "status": "canceled"}
+          application/json: {"actors": [{"default": false, "entity": "<value>", "id": "<id>", "name": "<value>", "role": "<value>"}], "apibox_snapshot_id": "<id>", "build": {"agent_state": "waiting_for_limit", "hidden_limitations": 754708, "last_activity_at": "2025-10-23T04:10:50.140Z", "last_submission": "rejected", "last_tool": "<value>", "limitations": [], "model": "combined", "phase": null, "review_round": 556321, "review_rounds": 153929, "stage": "assemble", "submissions": 687062, "tool_calls": 820610, "waited_seconds": 255190, "waiting": null, "waiting_until": "2025-03-24T20:10:27.705Z", "warnings": []}, "composition": {"entities": 754708, "operations": 886578, "sample": false}, "created_at": "2024-04-09T02:05:02.182Z", "credential_ids": ["<value 1>", "<value 2>", "<value 3>"], "error": {"agent_message": "<value>", "code": "build_canceled", "detail": "<value>", "reason": "specification_invalid", "user_message": "<value>", "validation": null}, "hidden_limitations": 976587, "id": "<id>", "instructions": "<value>", "limitations": [], "metadata": "<value>", "name": "<value>", "parent_id": "<id>", "research": {"bytes": 747569, "pages": 959600, "status": "pending"}, "source": "box", "source_box_id": "<id>", "source_snapshot_id": "<id>", "source_url": "https://lively-role.net/", "status": "canceled"}
         "401":
           application/problem+json: {"code": "<value>", "detail": "<value>", "validation": {"issues": []}}
         "500":
@@ -2504,7 +2508,7 @@ examples:
           id: "<id>"
       responses:
         "202":
-          application/json: {"actors": [{"default": true, "entity": "<value>", "id": "<id>", "name": "<value>", "role": "<value>"}], "apibox_snapshot_id": "<id>", "build": {"agent_state": "working", "hidden_limitations": 219389, "last_activity_at": "2025-03-14T21:12:30.204Z", "last_submission": "accepted", "last_tool": "<value>", "limitations": [], "model": "gpt-6-astra", "phase": "research", "review_round": 952336, "review_rounds": 49085, "stage": "assemble", "submissions": 807477, "tool_calls": 609485, "waited_seconds": 465729, "waiting": {"credential_ids": ["<value 1>"], "deadline": "2026-07-05T07:38:47.865Z", "reason": "<value>", "since": "2024-10-13T18:06:47.139Z", "type": "time_limit"}, "waiting_until": "2024-08-21T10:39:25.257Z", "warnings": [{"code": "spec.example_null", "location": "<value>", "message": "<value>", "operations": []}]}, "composition": {"entities": 271411, "operations": 400441, "sample": true}, "created_at": "2026-09-18T01:54:06.227Z", "credential_ids": ["<value 1>", "<value 2>"], "error": {"agent_message": "<value>", "code": "specification_validation_failed", "detail": "<value>", "reason": "service_unavailable", "validation": {"issues": [{"code": "<value>", "kind": "incomplete", "location": "<value>", "message": "<value>", "operation": "<value>", "suggestion": "<value>"}]}}, "hidden_limitations": 212996, "id": "<id>", "instructions": "<value>", "limitations": [], "metadata": "<value>", "name": "<value>", "parent_id": "<id>", "research": null, "source": "build", "source_box_id": "<id>", "source_snapshot_id": "<id>", "source_url": "https://authorized-shoulder.info/", "status": "pending"}
+          application/json: {"actors": [{"default": true, "entity": "<value>", "id": "<id>", "name": "<value>", "role": "<value>"}], "apibox_snapshot_id": "<id>", "build": {"agent_state": "working", "hidden_limitations": 219389, "last_activity_at": "2025-03-14T21:12:30.204Z", "last_submission": "accepted", "last_tool": "<value>", "limitations": [], "model": "gpt-6-astra", "phase": "research", "review_round": 952336, "review_rounds": 49085, "stage": "assemble", "submissions": 807477, "tool_calls": 609485, "waited_seconds": 465729, "waiting": {"credential_ids": ["<value 1>"], "deadline": "2026-07-05T07:38:47.865Z", "reason": "<value>", "since": "2024-10-13T18:06:47.139Z", "type": "time_limit", "user_message": "<value>"}, "waiting_until": "2024-08-21T10:39:25.257Z", "warnings": [{"code": "spec.example_null", "location": "<value>", "message": "<value>", "operations": []}]}, "composition": {"entities": 271411, "operations": 400441, "sample": true}, "created_at": "2026-09-18T01:54:06.227Z", "credential_ids": ["<value 1>", "<value 2>"], "error": {"agent_message": "<value>", "code": "specification_validation_failed", "detail": "<value>", "reason": "service_unavailable", "user_message": "<value>", "validation": {"issues": [{"code": "<value>", "kind": "incomplete", "location": "<value>", "message": "<value>", "operation": "<value>", "suggestion": "<value>"}]}}, "hidden_limitations": 212996, "id": "<id>", "instructions": "<value>", "limitations": [], "metadata": "<value>", "name": "<value>", "parent_id": "<id>", "research": null, "source": "build", "source_box_id": "<id>", "source_snapshot_id": "<id>", "source_url": "https://authorized-shoulder.info/", "status": "pending"}
         "401":
           application/problem+json: {"code": "<value>", "detail": "<value>", "validation": {"issues": [{"code": "<value>", "kind": "incomplete", "location": "<value>", "message": "<value>", "operation": "<value>", "suggestion": "<value>"}]}}
         "500":
@@ -2812,7 +2816,7 @@ examples:
         multipart/form-data: {"request": {"timeout_seconds": 43200}}
       responses:
         "202":
-          application/json: {"actors": [{"default": true, "entity": "<value>", "id": "<id>", "name": "<value>", "role": "<value>"}], "apibox_snapshot_id": "<id>", "build": null, "composition": {"entities": 612094, "operations": 173088, "sample": true}, "created_at": "2025-07-20T04:18:20.874Z", "credential_ids": [], "error": {"agent_message": "<value>", "code": "specification_validation_failed", "detail": "<value>", "reason": "time_limit", "validation": {"issues": [{"code": "<value>", "kind": "limit", "location": "<value>", "message": "<value>", "operation": "<value>", "suggestion": "<value>"}]}}, "hidden_limitations": 187300, "id": "<id>", "instructions": "<value>", "limitations": [{"location": "<value>", "message": "<value>", "operations": ["<value 1>"], "reviewed": false}], "metadata": "<value>", "name": "<value>", "parent_id": "<id>", "research": {"bytes": 859524, "pages": 193083, "status": "failed"}, "source": "catalog", "source_box_id": "<id>", "source_snapshot_id": "<id>", "status": "failed"}
+          application/json: {"actors": [{"default": true, "entity": "<value>", "id": "<id>", "name": "<value>", "role": "<value>"}], "apibox_snapshot_id": "<id>", "build": null, "composition": {"entities": 612094, "operations": 173088, "sample": true}, "created_at": "2025-07-20T04:18:20.874Z", "credential_ids": [], "error": {"agent_message": "<value>", "code": "specification_validation_failed", "detail": "<value>", "reason": "time_limit", "user_message": "<value>", "validation": {"issues": [{"code": "<value>", "kind": "limit", "location": "<value>", "message": "<value>", "operation": "<value>", "suggestion": "<value>"}]}}, "hidden_limitations": 187300, "id": "<id>", "instructions": "<value>", "limitations": [{"location": "<value>", "message": "<value>", "operations": ["<value 1>"], "reviewed": false}], "metadata": "<value>", "name": "<value>", "parent_id": "<id>", "reference": null, "research": {"bytes": 859524, "pages": 193083, "status": "failed"}, "source": "catalog", "source_box_id": "<id>", "source_snapshot_id": "<id>", "status": "failed"}
         "400":
           application/problem+json: {"code": "<value>", "detail": "<value>", "validation": {"issues": [{"code": "<value>", "kind": "limit", "location": "<value>", "message": "<value>", "operation": "<value>", "suggestion": "<value>"}]}}
         "429":
@@ -2883,7 +2887,7 @@ examples:
           id: "<id>"
       responses:
         "200":
-          application/json: {"actors": [{"default": true, "entity": "<value>", "id": "<id>", "name": "<value>", "role": "<value>"}], "apibox_snapshot_id": "<id>", "build": {"agent_state": "working", "hidden_limitations": 274990, "last_activity_at": "2024-06-09T23:43:19.228Z", "last_submission": "accepted", "last_tool": "<value>", "limitations": [], "model": "claude-fable-5-2", "phase": "qa", "review_round": 201325, "review_rounds": 376128, "stage": "build", "submissions": 555331, "tool_calls": 216313, "waited_seconds": 931441, "waiting": {"credential_ids": ["<value 1>", "<value 2>"], "deadline": "2024-01-24T06:18:51.778Z", "reason": "<value>", "since": "2026-10-12T23:14:16.042Z", "type": "time_limit"}, "waiting_until": "2024-08-17T12:39:02.008Z", "warnings": []}, "composition": {"entities": 913012, "operations": 905337, "sample": true}, "created_at": "2026-01-11T01:58:04.589Z", "credential_ids": ["<value 1>"], "error": {"agent_message": "<value>", "code": "build_canceled", "detail": "<value>", "reason": "service_unavailable", "validation": {"issues": [{"code": "<value>", "kind": "invalid", "location": "<value>", "message": "<value>", "operation": "<value>", "suggestion": "<value>"}]}}, "hidden_limitations": 43874, "id": "<id>", "instructions": "<value>", "limitations": [{"location": "<value>", "message": "<value>", "operations": ["<value 1>"], "reviewed": false}], "metadata": "<value>", "name": "<value>", "parent_id": "<id>", "research": {"bytes": 944345, "pages": 855128, "status": "provided"}, "source": "build", "source_box_id": "<id>", "source_snapshot_id": "<id>", "status": "building"}
+          application/json: {"actors": [{"default": true, "entity": "<value>", "id": "<id>", "name": "<value>", "role": "<value>"}], "apibox_snapshot_id": "<id>", "build": {"agent_state": "working", "hidden_limitations": 274990, "last_activity_at": "2024-06-09T23:43:19.228Z", "last_submission": "accepted", "last_tool": "<value>", "limitations": [], "model": "claude-fable-5-2", "phase": "qa", "review_round": 201325, "review_rounds": 376128, "stage": "build", "submissions": 555331, "tool_calls": 216313, "waited_seconds": 931441, "waiting": {"credential_ids": ["<value 1>", "<value 2>"], "deadline": "2024-01-24T06:18:51.778Z", "reason": "<value>", "since": "2026-10-12T23:14:16.042Z", "type": "time_limit", "user_message": "<value>"}, "waiting_until": "2024-08-17T12:39:02.008Z", "warnings": []}, "composition": {"entities": 913012, "operations": 905337, "sample": true}, "created_at": "2026-01-11T01:58:04.589Z", "credential_ids": ["<value 1>"], "error": {"agent_message": "<value>", "code": "build_canceled", "detail": "<value>", "reason": "service_unavailable", "user_message": "<value>", "validation": {"issues": [{"code": "<value>", "kind": "invalid", "location": "<value>", "message": "<value>", "operation": "<value>", "suggestion": "<value>"}]}}, "hidden_limitations": 43874, "id": "<id>", "instructions": "<value>", "limitations": [{"location": "<value>", "message": "<value>", "operations": ["<value 1>"], "reviewed": false}], "metadata": "<value>", "name": "<value>", "parent_id": "<id>", "reference": "live_app", "research": {"bytes": 944345, "pages": 855128, "status": "provided"}, "source": "build", "source_box_id": "<id>", "source_snapshot_id": "<id>", "status": "building"}
         "401":
           application/problem+json: {"code": "<value>", "detail": "<value>", "validation": {"issues": [{"code": "<value>", "kind": "invalid", "location": "<value>", "message": "<value>", "operation": "<value>", "suggestion": "<value>"}]}}
         "500":
@@ -2917,7 +2921,7 @@ examples:
         application/json: {}
       responses:
         "200":
-          application/json: {"actors": [], "apibox_snapshot_id": "<id>", "build": {"agent_state": "idle", "hidden_limitations": 505615, "last_activity_at": "2024-10-10T09:45:17.769Z", "last_submission": "accepted", "last_tool": "<value>", "limitations": [{"location": "<value>", "message": "<value>", "operations": ["<value 1>"], "reviewed": true}], "model": "gpt-6-astra", "phase": "review", "review_round": 528940, "review_rounds": 892022, "stage": "derive", "submissions": 630384, "tool_calls": 529798, "waited_seconds": 729072, "waiting": null, "waiting_until": "2026-05-20T19:43:02.884Z", "warnings": [{"code": "spec.default_invalid", "location": "<value>", "message": "<value>", "operations": ["<value 1>"]}]}, "composition": {"entities": 782736, "operations": 205545, "sample": false}, "created_at": "2025-10-06T09:27:11.733Z", "credential_ids": ["<value 1>", "<value 2>", "<value 3>"], "error": {"agent_message": "<value>", "code": "build_failed", "detail": "<value>", "reason": "time_limit", "validation": {"issues": [{"code": "<value>", "kind": "incomplete", "location": "<value>", "message": "<value>", "operation": "<value>", "suggestion": "<value>"}]}}, "hidden_limitations": 582869, "id": "<id>", "instructions": "<value>", "limitations": [{"location": "<value>", "message": "<value>", "operations": ["<value 1>"], "reviewed": true}], "metadata": "<value>", "name": "<value>", "parent_id": "<id>", "research": {"bytes": 573766, "pages": 554828, "status": "complete"}, "source": "catalog", "source_box_id": "<id>", "source_snapshot_id": "<id>", "status": "canceled"}
+          application/json: {"actors": [], "apibox_snapshot_id": "<id>", "build": {"agent_state": "idle", "hidden_limitations": 505615, "last_activity_at": "2024-10-10T09:45:17.769Z", "last_submission": "accepted", "last_tool": "<value>", "limitations": [{"location": "<value>", "message": "<value>", "operations": ["<value 1>"], "reviewed": true}], "model": "gpt-6-astra", "phase": "review", "review_round": 528940, "review_rounds": 892022, "stage": "derive", "submissions": 630384, "tool_calls": 529798, "waited_seconds": 729072, "waiting": null, "waiting_until": "2026-05-20T19:43:02.884Z", "warnings": [{"code": "spec.default_invalid", "location": "<value>", "message": "<value>", "operations": ["<value 1>"]}]}, "composition": {"entities": 782736, "operations": 205545, "sample": false}, "created_at": "2025-10-06T09:27:11.733Z", "credential_ids": ["<value 1>", "<value 2>", "<value 3>"], "error": {"agent_message": "<value>", "code": "build_failed", "detail": "<value>", "reason": "time_limit", "user_message": "<value>", "validation": {"issues": [{"code": "<value>", "kind": "incomplete", "location": "<value>", "message": "<value>", "operation": "<value>", "suggestion": "<value>"}]}}, "hidden_limitations": 582869, "id": "<id>", "instructions": "<value>", "limitations": [{"location": "<value>", "message": "<value>", "operations": ["<value 1>"], "reviewed": true}], "metadata": "<value>", "name": "<value>", "parent_id": "<id>", "reference": "screenshots", "research": {"bytes": 573766, "pages": 554828, "status": "complete"}, "source": "catalog", "source_box_id": "<id>", "source_snapshot_id": "<id>", "status": "canceled"}
         "400":
           application/problem+json: {"code": "<value>", "detail": "<value>", "validation": null}
         "500":
@@ -2947,7 +2951,7 @@ examples:
           id: "<id>"
       responses:
         "202":
-          application/json: {"actors": [{"default": false, "entity": "<value>", "id": "<id>", "name": "<value>", "role": "<value>"}], "apibox_snapshot_id": "<id>", "build": {"agent_state": "waiting_for_limit", "hidden_limitations": 701435, "last_activity_at": null, "last_submission": null, "last_tool": "<value>", "limitations": [{"location": "<value>", "message": "<value>", "operations": ["<value 1>", "<value 2>", "<value 3>"], "reviewed": true}], "model": "claude-opus-5-5", "phase": "review", "review_round": 783619, "review_rounds": 115693, "stage": "assemble", "submissions": 976451, "tool_calls": 192244, "waited_seconds": 878838, "waiting": null, "waiting_until": "2026-12-02T07:56:52.694Z", "warnings": [{"code": "spec.enum_duplicate", "location": "<value>", "message": "<value>", "operations": ["<value 1>", "<value 2>"]}]}, "composition": {"entities": 134882, "operations": 665100, "sample": false}, "created_at": "2024-07-27T05:47:37.047Z", "credential_ids": ["<value 1>", "<value 2>", "<value 3>"], "error": {"agent_message": null, "code": "specification_validation_failed", "detail": "<value>", "reason": "time_limit", "validation": {"issues": [{"code": "<value>", "kind": "limit", "location": "<value>", "message": "<value>", "operation": "<value>", "suggestion": "<value>"}]}}, "hidden_limitations": 816904, "id": "<id>", "instructions": "<value>", "limitations": [], "metadata": "<value>", "name": "<value>", "parent_id": null, "research": {"bytes": 487724, "pages": 384341, "status": "pending"}, "source": "build", "source_box_id": "<id>", "source_snapshot_id": "<id>", "status": "pending"}
+          application/json: {"actors": [{"default": false, "entity": "<value>", "id": "<id>", "name": "<value>", "role": "<value>"}], "apibox_snapshot_id": "<id>", "build": {"agent_state": "waiting_for_limit", "hidden_limitations": 701435, "last_activity_at": null, "last_submission": null, "last_tool": "<value>", "limitations": [{"location": "<value>", "message": "<value>", "operations": ["<value 1>", "<value 2>", "<value 3>"], "reviewed": true}], "model": "claude-opus-5-5", "phase": "review", "review_round": 783619, "review_rounds": 115693, "stage": "assemble", "submissions": 976451, "tool_calls": 192244, "waited_seconds": 878838, "waiting": null, "waiting_until": "2026-12-02T07:56:52.694Z", "warnings": [{"code": "spec.enum_duplicate", "location": "<value>", "message": "<value>", "operations": ["<value 1>", "<value 2>"]}]}, "composition": {"entities": 134882, "operations": 665100, "sample": false}, "created_at": "2024-07-27T05:47:37.047Z", "credential_ids": ["<value 1>", "<value 2>", "<value 3>"], "error": {"agent_message": null, "code": "specification_validation_failed", "detail": "<value>", "reason": "time_limit", "user_message": "<value>", "validation": {"issues": [{"code": "<value>", "kind": "limit", "location": "<value>", "message": "<value>", "operation": "<value>", "suggestion": "<value>"}]}}, "hidden_limitations": 816904, "id": "<id>", "instructions": "<value>", "limitations": [], "metadata": "<value>", "name": "<value>", "parent_id": null, "reference": "live_app", "research": {"bytes": 487724, "pages": 384341, "status": "pending"}, "source": "build", "source_box_id": "<id>", "source_snapshot_id": "<id>", "status": "pending"}
         "401":
           application/problem+json: {"code": "<value>", "detail": "<value>", "validation": {"issues": [{"code": "<value>", "kind": "limit", "location": "<value>", "message": "<value>", "operation": "<value>", "suggestion": "<value>"}]}}
         "500":
@@ -2986,7 +2990,7 @@ examples:
           id: "<id>"
       responses:
         "202":
-          application/json: {"actors": [{"default": false, "entity": "<value>", "id": "<id>", "name": "<value>", "role": "<value>"}], "apibox_snapshot_id": "<id>", "build": {"agent_state": "waiting_for_limit", "hidden_limitations": 752500, "last_activity_at": "2026-11-08T09:52:35.654Z", "last_submission": "rejected", "last_tool": "<value>", "limitations": [], "model": "gpt-6.1-sol", "phase": "research", "review_round": 557212, "review_rounds": 90708, "stage": "derive", "submissions": 336555, "tool_calls": 304990, "waited_seconds": 674324, "waiting": {"credential_ids": ["<value 1>", "<value 2>", "<value 3>"], "deadline": "2025-10-10T20:01:24.830Z", "reason": "<value>", "since": "2026-02-18T14:46:45.311Z", "type": "time_limit"}, "waiting_until": "2024-11-16T14:59:22.489Z", "warnings": [{"code": "spec.schema_limit", "location": "<value>", "message": "<value>", "operations": ["<value 1>"]}]}, "composition": {"entities": 332625, "operations": 931837, "sample": false}, "created_at": "2024-01-25T05:52:01.646Z", "credential_ids": ["<value 1>"], "error": {"agent_message": "<value>", "code": "live_credential_rejected", "detail": "<value>", "reason": "time_limit", "validation": {"issues": []}}, "hidden_limitations": 688621, "id": "<id>", "instructions": "<value>", "limitations": [{"location": "<value>", "message": "<value>", "operations": [], "reviewed": true}], "metadata": "<value>", "name": "<value>", "parent_id": "<id>", "research": {"bytes": 790931, "pages": 410596, "status": "complete"}, "source": "catalog", "source_box_id": "<id>", "source_snapshot_id": "<id>", "status": "building"}
+          application/json: {"actors": [{"default": false, "entity": "<value>", "id": "<id>", "name": "<value>", "role": "<value>"}], "apibox_snapshot_id": "<id>", "build": {"agent_state": "waiting_for_limit", "hidden_limitations": 752500, "last_activity_at": "2026-11-08T09:52:35.654Z", "last_submission": "rejected", "last_tool": "<value>", "limitations": [], "model": "gpt-6.1-sol", "phase": "research", "review_round": 557212, "review_rounds": 90708, "stage": "derive", "submissions": 336555, "tool_calls": 304990, "waited_seconds": 674324, "waiting": {"credential_ids": ["<value 1>", "<value 2>", "<value 3>"], "deadline": "2025-10-10T20:01:24.830Z", "reason": "<value>", "since": "2026-02-18T14:46:45.311Z", "type": "time_limit", "user_message": "<value>"}, "waiting_until": "2024-11-16T14:59:22.489Z", "warnings": [{"code": "spec.schema_limit", "location": "<value>", "message": "<value>", "operations": ["<value 1>"]}]}, "composition": {"entities": 332625, "operations": 931837, "sample": false}, "created_at": "2024-01-25T05:52:01.646Z", "credential_ids": ["<value 1>"], "error": {"agent_message": "<value>", "code": "live_credential_rejected", "detail": "<value>", "reason": "time_limit", "user_message": "<value>", "validation": {"issues": []}}, "hidden_limitations": 688621, "id": "<id>", "instructions": "<value>", "limitations": [{"location": "<value>", "message": "<value>", "operations": [], "reviewed": true}], "metadata": "<value>", "name": "<value>", "parent_id": "<id>", "reference": "screenshots", "research": {"bytes": 790931, "pages": 410596, "status": "complete"}, "source": "catalog", "source_box_id": "<id>", "source_snapshot_id": "<id>", "status": "building"}
         "401":
           application/problem+json: {"code": "<value>", "detail": "<value>", "validation": {"issues": []}}
         "500":
@@ -3027,7 +3031,7 @@ examples:
           id: "<id>"
       responses:
         "201":
-          application/json: {"actors": [{"default": false, "entity": "<value>", "id": "<id>", "name": "<value>", "role": "<value>"}], "build": {"agent_state": "waiting_for_limit", "hidden_limitations": 898674, "last_activity_at": "2024-12-01T23:50:47.270Z", "last_submission": "accepted", "last_tool": "<value>", "limitations": [{"location": "<value>", "message": "<value>", "operations": ["<value 1>", "<value 2>"], "reviewed": true}], "model": "gpt-6-astra", "phase": "repair", "review_round": 275836, "review_rounds": 158664, "stage": "build", "submissions": 672512, "tool_calls": 609689, "waited_seconds": 699591, "waiting": {"credential_ids": [], "deadline": "2024-11-03T06:09:14.813Z", "reason": "<value>", "since": "2025-04-28T18:16:32.373Z", "type": "time_limit"}, "waiting_until": "2026-07-14T02:49:22.222Z", "warnings": [{"code": "spec.operation_unservable", "location": "<value>", "message": "<value>", "operations": ["<value 1>"]}]}, "composition": {"entities": 634199, "operations": 828029, "sample": true}, "created_at": "2026-08-23T15:45:35.787Z", "credential_ids": ["<value 1>"], "error": {"agent_message": "<value>", "code": "specification_validation_failed", "detail": "<value>", "reason": "build_failed", "validation": {"issues": [{"code": "<value>", "kind": "incomplete", "location": "<value>", "message": "<value>", "operation": "<value>", "suggestion": "<value>"}]}}, "hidden_limitations": 282999, "id": "<id>", "instructions": "<value>", "limitations": [{"location": "<value>", "message": "<value>", "operations": ["<value 1>", "<value 2>"], "reviewed": true}], "metadata": "<value>", "name": "<value>", "parent_id": "<id>", "research": {"bytes": 382324, "pages": 170313, "status": "pending"}, "source": "build", "source_box_id": "<id>", "source_snapshot_id": "<id>", "spec_kind": "openapi", "status": "canceled"}
+          application/json: {"actors": [{"default": false, "entity": "<value>", "id": "<id>", "name": "<value>", "role": "<value>"}], "build": {"agent_state": "waiting_for_limit", "hidden_limitations": 898674, "last_activity_at": "2024-12-01T23:50:47.270Z", "last_submission": "accepted", "last_tool": "<value>", "limitations": [{"location": "<value>", "message": "<value>", "operations": ["<value 1>", "<value 2>"], "reviewed": true}], "model": "gpt-6-astra", "phase": "repair", "review_round": 275836, "review_rounds": 158664, "stage": "build", "submissions": 672512, "tool_calls": 609689, "waited_seconds": 699591, "waiting": {"credential_ids": [], "deadline": "2024-11-03T06:09:14.813Z", "reason": "<value>", "since": "2025-04-28T18:16:32.373Z", "type": "time_limit", "user_message": "<value>"}, "waiting_until": "2026-07-14T02:49:22.222Z", "warnings": [{"code": "spec.operation_unservable", "location": "<value>", "message": "<value>", "operations": ["<value 1>"]}]}, "composition": {"entities": 634199, "operations": 828029, "sample": true}, "created_at": "2026-08-23T15:45:35.787Z", "credential_ids": ["<value 1>"], "error": {"agent_message": "<value>", "code": "specification_validation_failed", "detail": "<value>", "reason": "build_failed", "user_message": "<value>", "validation": {"issues": [{"code": "<value>", "kind": "incomplete", "location": "<value>", "message": "<value>", "operation": "<value>", "suggestion": "<value>"}]}}, "hidden_limitations": 282999, "id": "<id>", "instructions": "<value>", "limitations": [{"location": "<value>", "message": "<value>", "operations": ["<value 1>", "<value 2>"], "reviewed": true}], "metadata": "<value>", "name": "<value>", "parent_id": "<id>", "research": {"bytes": 382324, "pages": 170313, "status": "pending"}, "source": "build", "source_box_id": "<id>", "source_snapshot_id": "<id>", "spec_kind": "openapi", "status": "canceled"}
         "400":
           application/problem+json: {"code": "<value>", "detail": "<value>", "validation": null}
         "500":
@@ -3048,7 +3052,7 @@ examples:
           id: "<id>"
       responses:
         "201":
-          application/json: {"actors": [], "apibox_snapshot_id": "<id>", "build": {"agent_state": "waiting_for_limit", "hidden_limitations": 676111, "last_activity_at": "2025-09-26T19:22:51.450Z", "last_submission": "rejected", "last_tool": "<value>", "limitations": [], "model": "gpt-6-astra", "phase": "build", "review_round": 257210, "review_rounds": 122778, "stage": "derive", "submissions": 156660, "tool_calls": 564194, "waited_seconds": 861641, "waiting": {"credential_ids": [], "deadline": "2025-02-10T20:41:03.871Z", "reason": "<value>", "since": "2025-08-17T09:56:19.309Z", "type": "live_credentials"}, "waiting_until": "2024-10-30T19:17:05.384Z", "warnings": []}, "composition": {"entities": 11609, "operations": 505464, "sample": true}, "created_at": "2025-02-13T11:24:27.062Z", "credential_ids": ["<value 1>", "<value 2>"], "error": {"agent_message": "<value>", "code": "live_credential_rejected", "detail": "<value>", "reason": "service_unavailable", "validation": {"issues": []}}, "hidden_limitations": 849934, "id": "<id>", "instructions": "<value>", "limitations": [], "metadata": "<value>", "name": "<value>", "parent_id": "<id>", "research": {"bytes": 781750, "pages": 235294, "status": "pending"}, "source": "box", "source_box_id": "<id>", "source_snapshot_id": "<id>", "source_url": "https://soggy-expansion.info", "status": "failed"}
+          application/json: {"actors": [], "apibox_snapshot_id": "<id>", "build": {"agent_state": "waiting_for_limit", "hidden_limitations": 676111, "last_activity_at": "2025-09-26T19:22:51.450Z", "last_submission": "rejected", "last_tool": "<value>", "limitations": [], "model": "gpt-6-astra", "phase": "build", "review_round": 257210, "review_rounds": 122778, "stage": "derive", "submissions": 156660, "tool_calls": 564194, "waited_seconds": 861641, "waiting": {"credential_ids": [], "deadline": "2025-02-10T20:41:03.871Z", "reason": "<value>", "since": "2025-08-17T09:56:19.309Z", "type": "live_credentials", "user_message": "<value>"}, "waiting_until": "2024-10-30T19:17:05.384Z", "warnings": []}, "composition": {"entities": 11609, "operations": 505464, "sample": true}, "created_at": "2025-02-13T11:24:27.062Z", "credential_ids": ["<value 1>", "<value 2>"], "error": {"agent_message": "<value>", "code": "live_credential_rejected", "detail": "<value>", "reason": "service_unavailable", "user_message": "<value>", "validation": {"issues": []}}, "hidden_limitations": 849934, "id": "<id>", "instructions": "<value>", "limitations": [], "metadata": "<value>", "name": "<value>", "parent_id": "<id>", "research": {"bytes": 781750, "pages": 235294, "status": "pending"}, "source": "box", "source_box_id": "<id>", "source_snapshot_id": "<id>", "source_url": "https://soggy-expansion.info", "status": "failed"}
         "400":
           application/problem+json: {"code": "<value>", "detail": "<value>", "validation": {"issues": []}}
         "500":
@@ -3069,7 +3073,7 @@ examples:
           id: "<id>"
       responses:
         "201":
-          application/json: {"actors": [], "apibox_snapshot_id": "<id>", "build": {"agent_state": "waiting_for_limit", "hidden_limitations": 673245, "last_activity_at": null, "last_submission": null, "last_tool": "<value>", "limitations": [{"location": "<value>", "message": "<value>", "operations": ["<value 1>", "<value 2>", "<value 3>"], "reviewed": true}], "model": "gpt-6.1-sol", "phase": "build", "review_round": 837291, "review_rounds": 833393, "stage": "build", "submissions": 616355, "tool_calls": 939890, "waited_seconds": 23234, "waiting": {"credential_ids": ["<value 1>"], "deadline": "2026-08-29T11:39:49.433Z", "reason": "<value>", "since": "2026-10-08T14:05:59.508Z", "type": "live_credentials"}, "waiting_until": "2026-05-20T09:08:56.817Z", "warnings": [{"code": "spec.path_parameter_optional", "location": "<value>", "message": "<value>", "operations": ["<value 1>"]}]}, "composition": {"entities": 106658, "operations": 560897, "sample": true}, "created_at": "2024-04-16T21:30:45.687Z", "credential_ids": ["<value 1>", "<value 2>"], "error": {"agent_message": "<value>", "code": "build_failed", "detail": "<value>", "reason": "build_failed", "validation": {"issues": [{"code": "<value>", "kind": "invalid", "location": "<value>", "message": "<value>", "operation": "<value>", "suggestion": "<value>"}]}}, "hidden_limitations": 293696, "id": "<id>", "instructions": "<value>", "limitations": [], "metadata": "<value>", "name": "<value>", "parent_id": "<id>", "research": {"bytes": 255994, "pages": 898749, "status": "failed"}, "source": "build", "source_box_id": null, "source_snapshot_id": "<id>", "status": "canceled"}
+          application/json: {"actors": [], "apibox_snapshot_id": "<id>", "build": {"agent_state": "waiting_for_limit", "hidden_limitations": 673245, "last_activity_at": null, "last_submission": null, "last_tool": "<value>", "limitations": [{"location": "<value>", "message": "<value>", "operations": ["<value 1>", "<value 2>", "<value 3>"], "reviewed": true}], "model": "gpt-6.1-sol", "phase": "build", "review_round": 837291, "review_rounds": 833393, "stage": "build", "submissions": 616355, "tool_calls": 939890, "waited_seconds": 23234, "waiting": {"credential_ids": ["<value 1>"], "deadline": "2026-08-29T11:39:49.433Z", "reason": "<value>", "since": "2026-10-08T14:05:59.508Z", "type": "live_credentials", "user_message": "<value>"}, "waiting_until": "2026-05-20T09:08:56.817Z", "warnings": [{"code": "spec.path_parameter_optional", "location": "<value>", "message": "<value>", "operations": ["<value 1>"]}]}, "composition": {"entities": 106658, "operations": 560897, "sample": true}, "created_at": "2024-04-16T21:30:45.687Z", "credential_ids": ["<value 1>", "<value 2>"], "error": {"agent_message": "<value>", "code": "build_failed", "detail": "<value>", "reason": "build_failed", "user_message": "<value>", "validation": {"issues": [{"code": "<value>", "kind": "invalid", "location": "<value>", "message": "<value>", "operation": "<value>", "suggestion": "<value>"}]}}, "hidden_limitations": 293696, "id": "<id>", "instructions": "<value>", "limitations": [], "metadata": "<value>", "name": "<value>", "parent_id": "<id>", "reference": null, "research": {"bytes": 255994, "pages": 898749, "status": "failed"}, "source": "build", "source_box_id": null, "source_snapshot_id": "<id>", "status": "canceled"}
         "400":
           application/problem+json: {"code": "<value>", "detail": "<value>", "validation": {"issues": [{"code": "<value>", "kind": "invalid", "location": "<value>", "message": "<value>", "operation": "<value>", "suggestion": "<value>"}]}}
         "500":
@@ -3105,7 +3109,7 @@ examples:
         application/json: {"target_workspace_id": "<id>"}
       responses:
         "201":
-          application/json: {"actors": [], "build": {"agent_state": "idle", "hidden_limitations": 462152, "last_activity_at": "2026-05-06T01:11:29.295Z", "last_submission": "accepted", "last_tool": "<value>", "limitations": [{"location": "<value>", "message": "<value>", "operations": ["<value 1>", "<value 2>"], "reviewed": false}], "model": "gpt-6.1-sol", "phase": "research", "review_round": 648980, "review_rounds": 256864, "stage": "build", "submissions": 894443, "tool_calls": 470439, "waited_seconds": 827010, "waiting": {"credential_ids": ["<value 1>", "<value 2>", "<value 3>"], "deadline": "2026-07-29T05:51:53.646Z", "reason": "<value>", "since": "2026-07-09T02:06:51.436Z", "type": "time_limit"}, "waiting_until": "2026-12-31T10:11:32.295Z", "warnings": [{"code": "spec.operation_unservable", "location": "<value>", "message": "<value>", "operations": ["<value 1>"]}]}, "composition": {"entities": 585217, "operations": 834758, "sample": true}, "created_at": "2025-05-25T18:00:10.053Z", "credential_ids": [], "error": null, "hidden_limitations": 987823, "id": "<id>", "instructions": "<value>", "limitations": [], "metadata": "<value>", "name": "<value>", "parent_id": null, "research": {"bytes": 679637, "pages": 774532, "status": "complete"}, "source": "build", "source_box_id": "<id>", "source_snapshot_id": "<id>", "spec_kind": null, "status": "pending"}
+          application/json: {"actors": [], "build": {"agent_state": "idle", "hidden_limitations": 462152, "last_activity_at": "2026-05-06T01:11:29.295Z", "last_submission": "accepted", "last_tool": "<value>", "limitations": [{"location": "<value>", "message": "<value>", "operations": ["<value 1>", "<value 2>"], "reviewed": false}], "model": "gpt-6.1-sol", "phase": "research", "review_round": 648980, "review_rounds": 256864, "stage": "build", "submissions": 894443, "tool_calls": 470439, "waited_seconds": 827010, "waiting": {"credential_ids": ["<value 1>", "<value 2>", "<value 3>"], "deadline": "2026-07-29T05:51:53.646Z", "reason": "<value>", "since": "2026-07-09T02:06:51.436Z", "type": "time_limit", "user_message": "<value>"}, "waiting_until": "2026-12-31T10:11:32.295Z", "warnings": [{"code": "spec.operation_unservable", "location": "<value>", "message": "<value>", "operations": ["<value 1>"]}]}, "composition": {"entities": 585217, "operations": 834758, "sample": true}, "created_at": "2025-05-25T18:00:10.053Z", "credential_ids": [], "error": null, "hidden_limitations": 987823, "id": "<id>", "instructions": "<value>", "limitations": [], "metadata": "<value>", "name": "<value>", "parent_id": null, "research": {"bytes": 679637, "pages": 774532, "status": "complete"}, "source": "build", "source_box_id": "<id>", "source_snapshot_id": "<id>", "spec_kind": null, "status": "pending"}
         "400":
           application/problem+json: {"code": "<value>", "detail": "<value>", "validation": {"issues": []}}
         "500":
@@ -3141,7 +3145,7 @@ examples:
         application/json: {"target_workspace_id": "<id>"}
       responses:
         "201":
-          application/json: {"actors": [], "apibox_snapshot_id": "<id>", "build": {"agent_state": "idle", "hidden_limitations": 149772, "last_activity_at": "2024-07-18T05:16:24.127Z", "last_submission": "accepted", "last_tool": "<value>", "limitations": [], "model": "combined", "phase": "review", "review_round": 874727, "review_rounds": 27582, "stage": "build", "submissions": 850970, "tool_calls": 414180, "waited_seconds": 986470, "waiting": {"credential_ids": ["<value 1>"], "deadline": "2024-06-13T00:27:51.286Z", "reason": "<value>", "since": "2026-06-10T04:36:28.743Z", "type": "live_credentials"}, "waiting_until": null, "warnings": [{"code": "spec.default_invalid", "location": "<value>", "message": "<value>", "operations": []}]}, "composition": {"entities": 593804, "operations": 63723, "sample": false}, "created_at": "2025-05-28T15:10:56.092Z", "credential_ids": ["<value 1>", "<value 2>", "<value 3>"], "error": null, "hidden_limitations": 913059, "id": "<id>", "instructions": "<value>", "limitations": [{"location": "<value>", "message": "<value>", "operations": [], "reviewed": false}], "metadata": "<value>", "name": "<value>", "parent_id": "<id>", "research": {"bytes": 669838, "pages": 526171, "status": "complete"}, "source": "catalog", "source_box_id": "<id>", "source_snapshot_id": "<id>", "source_url": "https://appropriate-ribbon.com/", "status": "pending"}
+          application/json: {"actors": [], "apibox_snapshot_id": "<id>", "build": {"agent_state": "idle", "hidden_limitations": 149772, "last_activity_at": "2024-07-18T05:16:24.127Z", "last_submission": "accepted", "last_tool": "<value>", "limitations": [], "model": "combined", "phase": "review", "review_round": 874727, "review_rounds": 27582, "stage": "build", "submissions": 850970, "tool_calls": 414180, "waited_seconds": 986470, "waiting": {"credential_ids": ["<value 1>"], "deadline": "2024-06-13T00:27:51.286Z", "reason": "<value>", "since": "2026-06-10T04:36:28.743Z", "type": "live_credentials", "user_message": "<value>"}, "waiting_until": null, "warnings": [{"code": "spec.default_invalid", "location": "<value>", "message": "<value>", "operations": []}]}, "composition": {"entities": 593804, "operations": 63723, "sample": false}, "created_at": "2025-05-28T15:10:56.092Z", "credential_ids": ["<value 1>", "<value 2>", "<value 3>"], "error": null, "hidden_limitations": 913059, "id": "<id>", "instructions": "<value>", "limitations": [{"location": "<value>", "message": "<value>", "operations": [], "reviewed": false}], "metadata": "<value>", "name": "<value>", "parent_id": "<id>", "research": {"bytes": 669838, "pages": 526171, "status": "complete"}, "source": "catalog", "source_box_id": "<id>", "source_snapshot_id": "<id>", "source_url": "https://appropriate-ribbon.com/", "status": "pending"}
         "400":
           application/problem+json: {"code": "<value>", "detail": "<value>", "validation": {"issues": [{"code": "<value>", "kind": "invalid", "location": "<value>", "message": "<value>", "operation": "<value>", "suggestion": "<value>"}]}}
         "500":
@@ -3177,7 +3181,7 @@ examples:
         application/json: {"target_workspace_id": "<id>"}
       responses:
         "201":
-          application/json: {"actors": [{"default": false, "entity": "<value>", "id": "<id>", "name": "<value>", "role": "<value>"}], "apibox_snapshot_id": "<id>", "build": {"agent_state": "idle", "hidden_limitations": 676797, "last_activity_at": "2026-01-11T18:27:27.509Z", "last_submission": "accepted", "last_tool": "<value>", "limitations": [], "model": "combined", "phase": "qa", "review_round": 245752, "review_rounds": 560689, "stage": "build", "submissions": 757537, "tool_calls": 292781, "waited_seconds": 515826, "waiting": {"credential_ids": ["<value 1>", "<value 2>", "<value 3>"], "deadline": "2025-12-19T09:03:38.566Z", "reason": "<value>", "since": "2025-10-23T07:16:40.280Z", "type": "time_limit"}, "waiting_until": "2024-10-14T18:01:19.445Z", "warnings": []}, "composition": {"entities": 740533, "operations": 222825, "sample": false}, "created_at": "2025-10-17T02:48:29.707Z", "credential_ids": ["<value 1>"], "error": null, "hidden_limitations": 811168, "id": "<id>", "instructions": "<value>", "limitations": [{"location": "<value>", "message": "<value>", "operations": ["<value 1>", "<value 2>", "<value 3>"], "reviewed": false}], "metadata": "<value>", "name": "<value>", "parent_id": null, "research": {"bytes": 310415, "pages": 376632, "status": "running"}, "source": "box", "source_box_id": "<id>", "source_snapshot_id": "<id>", "status": "pending"}
+          application/json: {"actors": [{"default": false, "entity": "<value>", "id": "<id>", "name": "<value>", "role": "<value>"}], "apibox_snapshot_id": "<id>", "build": {"agent_state": "idle", "hidden_limitations": 676797, "last_activity_at": "2026-01-11T18:27:27.509Z", "last_submission": "accepted", "last_tool": "<value>", "limitations": [], "model": "combined", "phase": "qa", "review_round": 245752, "review_rounds": 560689, "stage": "build", "submissions": 757537, "tool_calls": 292781, "waited_seconds": 515826, "waiting": {"credential_ids": ["<value 1>", "<value 2>", "<value 3>"], "deadline": "2025-12-19T09:03:38.566Z", "reason": "<value>", "since": "2025-10-23T07:16:40.280Z", "type": "time_limit", "user_message": "<value>"}, "waiting_until": "2024-10-14T18:01:19.445Z", "warnings": []}, "composition": {"entities": 740533, "operations": 222825, "sample": false}, "created_at": "2025-10-17T02:48:29.707Z", "credential_ids": ["<value 1>"], "error": null, "hidden_limitations": 811168, "id": "<id>", "instructions": "<value>", "limitations": [{"location": "<value>", "message": "<value>", "operations": ["<value 1>", "<value 2>", "<value 3>"], "reviewed": false}], "metadata": "<value>", "name": "<value>", "parent_id": null, "reference": "screenshots", "research": {"bytes": 310415, "pages": 376632, "status": "running"}, "source": "box", "source_box_id": "<id>", "source_snapshot_id": "<id>", "status": "pending"}
         "400":
           application/problem+json: {"code": "<value>", "detail": "<value>", "validation": {"issues": [{"code": "<value>", "kind": "invalid", "location": "<value>", "message": "<value>", "operation": "<value>", "suggestion": "<value>"}]}}
         "500":
@@ -3207,7 +3211,7 @@ examples:
           id: "<id>"
       responses:
         "202":
-          application/json: {"actors": [{"default": true, "entity": "<value>", "id": "<id>", "name": "<value>", "role": "<value>"}], "build": {"agent_state": "<value>", "hidden_limitations": 70960, "last_activity_at": null, "last_submission": "<value>", "last_tool": "<value>", "limitations": [{"location": "<value>", "message": "<value>", "operations": ["<value 1>", "<value 2>", "<value 3>"], "reviewed": true}], "model": "gpt-6-astra", "phase": "<value>", "review_round": 69475, "review_rounds": 925824, "stage": "<value>", "submissions": 309164, "tool_calls": 956617, "waited_seconds": 61495, "waiting": {"credential_ids": ["<value 1>", "<value 2>"], "deadline": "2025-04-17T12:29:59.932Z", "reason": "<value>", "since": "2026-10-22T08:33:46.251Z", "type": "time_limit"}, "waiting_until": "2024-12-14T23:53:49.880Z", "warnings": []}, "composition": {"entities": 275869, "operations": 813898, "sample": false}, "created_at": "2025-07-05T14:52:38.852Z", "credential_ids": ["<value 1>"], "error": {"agent_message": "<value>", "code": "live_credential_rejected", "detail": "<value>", "reason": null, "validation": {"issues": [{"code": "<value>", "kind": "unknown", "location": "<value>", "message": "<value>", "operation": "<value>", "suggestion": "<value>"}]}}, "hidden_limitations": 92854, "id": "<id>", "instructions": "<value>", "limitations": [{"location": "<value>", "message": "<value>", "operations": ["<value 1>", "<value 2>", "<value 3>"], "reviewed": true}], "metadata": "<value>", "name": "<value>", "parent_id": "<id>", "research": {"bytes": 532033, "pages": 664203, "status": "failed"}, "source": "box", "source_box_id": "<id>", "source_snapshot_id": "<id>", "spec_kind": "graphql", "status": "canceled"}
+          application/json: {"actors": [{"default": true, "entity": "<value>", "id": "<id>", "name": "<value>", "role": "<value>"}], "build": {"agent_state": "<value>", "hidden_limitations": 70960, "last_activity_at": null, "last_submission": "<value>", "last_tool": "<value>", "limitations": [{"location": "<value>", "message": "<value>", "operations": ["<value 1>", "<value 2>", "<value 3>"], "reviewed": true}], "model": "gpt-6-astra", "phase": "<value>", "review_round": 69475, "review_rounds": 925824, "stage": "<value>", "submissions": 309164, "tool_calls": 956617, "waited_seconds": 61495, "waiting": {"credential_ids": ["<value 1>", "<value 2>"], "deadline": "2025-04-17T12:29:59.932Z", "reason": "<value>", "since": "2026-10-22T08:33:46.251Z", "type": "time_limit", "user_message": "<value>"}, "waiting_until": "2024-12-14T23:53:49.880Z", "warnings": []}, "composition": {"entities": 275869, "operations": 813898, "sample": false}, "created_at": "2025-07-05T14:52:38.852Z", "credential_ids": ["<value 1>"], "error": {"agent_message": "<value>", "code": "live_credential_rejected", "detail": "<value>", "reason": null, "user_message": "<value>", "validation": {"issues": [{"code": "<value>", "kind": "unknown", "location": "<value>", "message": "<value>", "operation": "<value>", "suggestion": "<value>"}]}}, "hidden_limitations": 92854, "id": "<id>", "instructions": "<value>", "limitations": [{"location": "<value>", "message": "<value>", "operations": ["<value 1>", "<value 2>", "<value 3>"], "reviewed": true}], "metadata": "<value>", "name": "<value>", "parent_id": "<id>", "research": {"bytes": 532033, "pages": 664203, "status": "failed"}, "source": "box", "source_box_id": "<id>", "source_snapshot_id": "<id>", "spec_kind": "graphql", "status": "canceled"}
         "401":
           application/problem+json: {"code": "<value>", "detail": "<value>", "validation": {"issues": [{"code": "<value>", "kind": "unknown", "location": "<value>", "message": "<value>", "operation": "<value>", "suggestion": "<value>"}]}}
         "500":
@@ -3237,7 +3241,7 @@ examples:
           id: "<id>"
       responses:
         "202":
-          application/json: {"actors": [], "apibox_snapshot_id": "<id>", "build": {"agent_state": "<value>", "hidden_limitations": 868797, "last_activity_at": "2025-07-21T18:17:27.566Z", "last_submission": "<value>", "last_tool": "<value>", "limitations": [], "model": "claude-opus-5-5", "phase": "<value>", "review_round": 210595, "review_rounds": 493728, "stage": "<value>", "submissions": 642837, "tool_calls": 95524, "waited_seconds": 688837, "waiting": {"credential_ids": ["<value 1>"], "deadline": "2024-04-29T13:04:07.225Z", "reason": "<value>", "since": "2026-07-03T18:17:36.266Z", "type": "unavailable"}, "waiting_until": null, "warnings": []}, "composition": {"entities": 898101, "operations": 271213, "sample": true}, "created_at": "2026-04-24T08:33:15.299Z", "credential_ids": [], "error": {"agent_message": "<value>", "code": "build_failed", "detail": "<value>", "reason": "build_failed", "validation": {"issues": [{"code": "<value>", "kind": "unknown", "location": "<value>", "message": "<value>", "operation": "<value>", "suggestion": "<value>"}]}}, "hidden_limitations": 934022, "id": "<id>", "instructions": "<value>", "limitations": [{"location": "<value>", "message": "<value>", "operations": ["<value 1>"], "reviewed": true}], "metadata": "<value>", "name": "<value>", "parent_id": "<id>", "research": {"bytes": 982497, "pages": 993124, "status": "provided"}, "source": "box", "source_box_id": "<id>", "source_snapshot_id": "<id>", "source_url": "https://warped-bakeware.org", "status": "failed"}
+          application/json: {"actors": [], "apibox_snapshot_id": "<id>", "build": {"agent_state": "<value>", "hidden_limitations": 868797, "last_activity_at": "2025-07-21T18:17:27.566Z", "last_submission": "<value>", "last_tool": "<value>", "limitations": [], "model": "claude-opus-5-5", "phase": "<value>", "review_round": 210595, "review_rounds": 493728, "stage": "<value>", "submissions": 642837, "tool_calls": 95524, "waited_seconds": 688837, "waiting": {"credential_ids": ["<value 1>"], "deadline": "2024-04-29T13:04:07.225Z", "reason": "<value>", "since": "2026-07-03T18:17:36.266Z", "type": "unavailable", "user_message": "<value>"}, "waiting_until": null, "warnings": []}, "composition": {"entities": 898101, "operations": 271213, "sample": true}, "created_at": "2026-04-24T08:33:15.299Z", "credential_ids": [], "error": {"agent_message": "<value>", "code": "build_failed", "detail": "<value>", "reason": "build_failed", "user_message": "<value>", "validation": {"issues": [{"code": "<value>", "kind": "unknown", "location": "<value>", "message": "<value>", "operation": "<value>", "suggestion": "<value>"}]}}, "hidden_limitations": 934022, "id": "<id>", "instructions": "<value>", "limitations": [{"location": "<value>", "message": "<value>", "operations": ["<value 1>"], "reviewed": true}], "metadata": "<value>", "name": "<value>", "parent_id": "<id>", "research": {"bytes": 982497, "pages": 993124, "status": "provided"}, "source": "box", "source_box_id": "<id>", "source_snapshot_id": "<id>", "source_url": "https://warped-bakeware.org", "status": "failed"}
         "401":
           application/problem+json: {"code": "<value>", "detail": "<value>", "validation": null}
         "500":
@@ -3267,7 +3271,7 @@ examples:
           id: "<id>"
       responses:
         "202":
-          application/json: {"actors": [], "apibox_snapshot_id": "<id>", "build": {"agent_state": "<value>", "hidden_limitations": 908176, "last_activity_at": "2024-08-06T00:19:59.836Z", "last_submission": null, "last_tool": "<value>", "limitations": [], "model": "gpt-6.1-sol", "phase": "<value>", "review_round": 533451, "review_rounds": 532888, "stage": "<value>", "submissions": 422042, "tool_calls": 388283, "waited_seconds": 51588, "waiting": null, "waiting_until": "2025-10-29T08:10:04.644Z", "warnings": [{"code": "spec.response_untyped", "location": "<value>", "message": "<value>", "operations": []}]}, "composition": {"entities": 102108, "operations": 609293, "sample": false}, "created_at": "2025-02-25T21:49:29.796Z", "credential_ids": ["<value 1>"], "error": {"agent_message": "<value>", "code": "build_canceled", "detail": "<value>", "reason": "service_unavailable", "validation": {"issues": [{"code": "<value>", "kind": "unknown", "location": "<value>", "message": "<value>", "operation": "<value>", "suggestion": "<value>"}]}}, "hidden_limitations": 374116, "id": "<id>", "instructions": "<value>", "limitations": [], "metadata": "<value>", "name": "<value>", "parent_id": "<id>", "research": {"bytes": 303208, "pages": 500125, "status": "failed"}, "source": "build", "source_box_id": "<id>", "source_snapshot_id": "<id>", "status": "building"}
+          application/json: {"actors": [], "apibox_snapshot_id": "<id>", "build": {"agent_state": "<value>", "hidden_limitations": 908176, "last_activity_at": "2024-08-06T00:19:59.836Z", "last_submission": null, "last_tool": "<value>", "limitations": [], "model": "gpt-6.1-sol", "phase": "<value>", "review_round": 533451, "review_rounds": 532888, "stage": "<value>", "submissions": 422042, "tool_calls": 388283, "waited_seconds": 51588, "waiting": null, "waiting_until": "2025-10-29T08:10:04.644Z", "warnings": [{"code": "spec.response_untyped", "location": "<value>", "message": "<value>", "operations": []}]}, "composition": {"entities": 102108, "operations": 609293, "sample": false}, "created_at": "2025-02-25T21:49:29.796Z", "credential_ids": ["<value 1>"], "error": {"agent_message": "<value>", "code": "build_canceled", "detail": "<value>", "reason": "service_unavailable", "user_message": "<value>", "validation": {"issues": [{"code": "<value>", "kind": "unknown", "location": "<value>", "message": "<value>", "operation": "<value>", "suggestion": "<value>"}]}}, "hidden_limitations": 374116, "id": "<id>", "instructions": "<value>", "limitations": [], "metadata": "<value>", "name": "<value>", "parent_id": "<id>", "reference": "screenshots", "research": {"bytes": 303208, "pages": 500125, "status": "failed"}, "source": "build", "source_box_id": "<id>", "source_snapshot_id": "<id>", "status": "building"}
         "401":
           application/problem+json: {"code": "<value>", "detail": "<value>", "validation": null}
         "500":
@@ -3275,4 +3279,30 @@ examples:
 examplesVersion: 1.0.2
 releaseNotes: |
   ## Python SDK Changes:
-  * `continuous.webboxes.delete()`:  `error.status[409]` **Added**
+  * `continuous.apiboxes.save_snapshot()`:  `response` **Changed**
+  * `continuous.apibox_snapshots.list()`:  `response.snapshots[]` **Changed**
+  * `continuous.apibox_snapshots.create()`:  `response` **Changed**
+  * `continuous.apibox_snapshots.get()`:  `response` **Changed**
+  * `continuous.apibox_snapshots.update()`:  `response` **Changed**
+  * `continuous.apibox_snapshots.cancel()`:  `response` **Changed**
+  * `continuous.apibox_snapshots.clone()`:  `response` **Changed**
+  * `continuous.apibox_snapshots.pause()`:  `response` **Changed**
+  * `continuous.apibox_snapshots.resume()`:  `response` **Changed**
+  * `continuous.mcpboxes.save_snapshot()`:  `response` **Changed**
+  * `continuous.mcpbox_snapshots.list()`:  `response.snapshots[]` **Changed**
+  * `continuous.mcpbox_snapshots.create()`:  `response` **Changed**
+  * `continuous.mcpbox_snapshots.get()`:  `response` **Changed**
+  * `continuous.mcpbox_snapshots.update()`:  `response` **Changed**
+  * `continuous.mcpbox_snapshots.cancel()`:  `response` **Changed**
+  * `continuous.mcpbox_snapshots.clone()`:  `response` **Changed**
+  * `continuous.mcpbox_snapshots.pause()`:  `response` **Changed**
+  * `continuous.mcpbox_snapshots.resume()`:  `response` **Changed**
+  * `continuous.webboxes.save_snapshot()`:  `response` **Changed**
+  * `continuous.webbox_snapshots.list()`:  `response.snapshots[]` **Changed**
+  * `continuous.webbox_snapshots.create()`:  `response` **Changed**
+  * `continuous.webbox_snapshots.get()`:  `response` **Changed**
+  * `continuous.webbox_snapshots.update()`:  `response` **Changed**
+  * `continuous.webbox_snapshots.cancel()`:  `response` **Changed**
+  * `continuous.webbox_snapshots.clone()`:  `response` **Changed**
+  * `continuous.webbox_snapshots.pause()`:  `response` **Changed**
+  * `continuous.webbox_snapshots.resume()`:  `response` **Changed**

@@ -40,9 +40,9 @@ class BuildProgressTypedDict(TypedDict):
     model: BuildProgressModel
     r"""The model the builder and reviewer run on, or combined, which currently runs as claude-opus-5-5."""
     phase: Nullable[str]
-    r"""Agent phase. The values are informational and can change. Today's values: research while the research agent indexes the documents and saves the vendor pages they lack; build for generation, review for the separate reviewer, qa while QA tests the running service from outside, after the last review round of a build with credential_ids, repair while the author fixes the findings of a review or QA. Null when not recorded."""
+    r"""Agent phase. The values are informational and can change. Today's values: research while the research agent indexes the documents and saves the vendor pages they lack; build for generation, review for the separate reviewer, qa while QA tests the running service from outside, after the last review round of a build with credential_ids or from screenshots, repair while the author fixes the findings of a review or QA. Null when not recorded."""
     review_round: int
-    r"""Review round that phase review, qa, or repair belongs to, from 1. In a build with credential_ids, QA and the repair after it are in round review_rounds + 1. 0 before the first review."""
+    r"""Review round that phase review, qa, or repair belongs to, from 1. In a build with credential_ids or from screenshots, QA and the repair after it are in round review_rounds + 1. 0 before the first review."""
     review_rounds: int
     r"""Review rounds the build runs at most. Fewer run when the reviewer agrees early."""
     stage: str
@@ -84,10 +84,10 @@ class BuildProgress(BaseModel):
     r"""The model the builder and reviewer run on, or combined, which currently runs as claude-opus-5-5."""
 
     phase: Nullable[str]
-    r"""Agent phase. The values are informational and can change. Today's values: research while the research agent indexes the documents and saves the vendor pages they lack; build for generation, review for the separate reviewer, qa while QA tests the running service from outside, after the last review round of a build with credential_ids, repair while the author fixes the findings of a review or QA. Null when not recorded."""
+    r"""Agent phase. The values are informational and can change. Today's values: research while the research agent indexes the documents and saves the vendor pages they lack; build for generation, review for the separate reviewer, qa while QA tests the running service from outside, after the last review round of a build with credential_ids or from screenshots, repair while the author fixes the findings of a review or QA. Null when not recorded."""
 
     review_round: int
-    r"""Review round that phase review, qa, or repair belongs to, from 1. In a build with credential_ids, QA and the repair after it are in round review_rounds + 1. 0 before the first review."""
+    r"""Review round that phase review, qa, or repair belongs to, from 1. In a build with credential_ids or from screenshots, QA and the repair after it are in round review_rounds + 1. 0 before the first review."""
 
     review_rounds: int
     r"""Review rounds the build runs at most. Fewer run when the reviewer agrees early."""

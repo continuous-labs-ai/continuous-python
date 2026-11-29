@@ -63,7 +63,7 @@ class CreateWebboxSnapshotDocument(BaseModel):
 class CreateWebboxSnapshotRequestBodyTypedDict(TypedDict):
     request: BuildWebBoxSnapshotRequestTypedDict
     document: NotRequired[List[CreateWebboxSnapshotDocumentTypedDict]]
-    r"""Vendor documentation the builder and reviewer read before they start, as repeated file parts: UTF-8 text (.md, .txt, .html, .json, .yaml, .xml, .csv) or PDF (.pdf). The documents share the request body limit."""
+    r"""Vendor documentation the builder and reviewer read before they start, as repeated file parts: UTF-8 text (.md, .txt, .html, .json, .yaml, .xml, .csv) or PDF (.pdf). Images (.png, .jpg, .jpeg, .webp) are accepted too: screenshots of the app, of which a build without a login needs at least one, counting its parent's. The documents share the request body limit."""
 
 
 class CreateWebboxSnapshotRequestBody(BaseModel):
@@ -76,7 +76,7 @@ class CreateWebboxSnapshotRequestBody(BaseModel):
         Optional[List[CreateWebboxSnapshotDocument]],
         FieldMetadata(multipart=MultipartFormMetadata(file=True)),
     ] = None
-    r"""Vendor documentation the builder and reviewer read before they start, as repeated file parts: UTF-8 text (.md, .txt, .html, .json, .yaml, .xml, .csv) or PDF (.pdf). The documents share the request body limit."""
+    r"""Vendor documentation the builder and reviewer read before they start, as repeated file parts: UTF-8 text (.md, .txt, .html, .json, .yaml, .xml, .csv) or PDF (.pdf). Images (.png, .jpg, .jpeg, .webp) are accepted too: screenshots of the app, of which a build without a login needs at least one, counting its parent's. The documents share the request body limit."""
 
     @model_serializer(mode="wrap")
     def serialize_model(self, handler):
