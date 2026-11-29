@@ -418,6 +418,7 @@ if TYPE_CHECKING:
     from .webbox import WebBox, WebBoxStatus, WebBoxTypedDict
     from .webboxconnection import WebBoxConnection, WebBoxConnectionTypedDict
     from .webboxsnapshot import (
+        Reference,
         WebBoxSnapshot,
         WebBoxSnapshotSource,
         WebBoxSnapshotStatus,
@@ -653,6 +654,7 @@ __all__ = [
     "PauseWebboxSnapshotRequest",
     "PauseWebboxSnapshotRequestTypedDict",
     "Reason",
+    "Reference",
     "ResumeApiboxSnapshotRequest",
     "ResumeApiboxSnapshotRequestTypedDict",
     "ResumeBuildRequest",
@@ -1038,6 +1040,7 @@ _dynamic_imports: dict[str, str] = {
     "WebBoxTypedDict": ".webbox",
     "WebBoxConnection": ".webboxconnection",
     "WebBoxConnectionTypedDict": ".webboxconnection",
+    "Reference": ".webboxsnapshot",
     "WebBoxSnapshot": ".webboxsnapshot",
     "WebBoxSnapshotSource": ".webboxsnapshot",
     "WebBoxSnapshotStatus": ".webboxsnapshot",
