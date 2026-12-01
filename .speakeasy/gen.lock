@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 6943685a-c58e-447d-864e-771144f9b720
 management:
-  docChecksum: e386c2fd1975aba1bf230a37576d063a
+  docChecksum: e5b016d85f76fc2ab1759f7fd8f26eee
   docVersion: v1
   speakeasyVersion: 1.796.4
   generationVersion: 2.935.1
-  releaseVersion: 0.6.7
-  configChecksum: 1c0d380c9ddc703687959b0543f7ff96
+  releaseVersion: 0.6.8
+  configChecksum: 491afee9772b83ca9b405f1bd1863829
   repoURL: https://github.com/continuous-labs-ai/continuous-python.git
   installationURL: https://github.com/continuous-labs-ai/continuous-python.git
   published: true
 persistentEdits:
-  generation_id: 86ac95ce-64dd-47f2-b2b6-0e7eea6525bf
-  pristine_commit_hash: 254a67dcea46c918b63a8338201f1911e8700638
-  pristine_tree_hash: 5074ec21a6809766cfa69fbf8ba7a85649518691
+  generation_id: 66ab4630-3f24-4f28-b36b-512b60940885
+  pristine_commit_hash: b4a51a7f0ef39d896ea4a90877c4808021afc66d
+  pristine_tree_hash: 57ef16fb41828eee34418f101a3e06fe226de99c
 features:
   python:
     additionalDependencies: 1.1.0
@@ -114,8 +114,8 @@ trackedFiles:
     pristine_git_object: 74ff0f200be18864fd120a2c995852cc4ba86802
   docs/models/buildapiboxsnapshotrequest.md:
     id: 98d2ce6441d2
-    last_write_checksum: sha1:3608f74b043e5e132715767b2044f37c1cc31e02
-    pristine_git_object: 618b94810109eef169d0694580074601c7c4ae5d
+    last_write_checksum: sha1:8b1b4b6014c75c2a8b92d168e153d46cfb6f12d8
+    pristine_git_object: 8775faae2b4eb7ae3f82b202b25f2d45bfbd9072
   docs/models/buildapiboxsnapshotrequestmodel.md:
     id: 8c9dbfa290a9
     last_write_checksum: sha1:7414d825c62b4548b0148ebff00dba7161269254
@@ -134,8 +134,8 @@ trackedFiles:
     pristine_git_object: 809fc9ee2c2098a6d4ae5b2e0f062959cb0f87af
   docs/models/buildmcpboxsnapshotrequest.md:
     id: 48823370246f
-    last_write_checksum: sha1:7fcfe28738fe8d585abdf186c0919571f4d8c602
-    pristine_git_object: 0128b60902ee16f61105145fa6b2078f2d662a58
+    last_write_checksum: sha1:f170842de65072bed2e6d7deac93495a65c365bd
+    pristine_git_object: 3051bdfdb37f692ac62de5fae2a8e9228284afe9
   docs/models/buildmcpboxsnapshotrequestmodel.md:
     id: a28495b6c4dc
     last_write_checksum: sha1:5533a7f0729cc530e1b7d84beac6496ce3170d21
@@ -162,8 +162,8 @@ trackedFiles:
     pristine_git_object: db6661057748bfb2d4c906692e7a537cf24f03f4
   docs/models/buildwebboxsnapshotrequest.md:
     id: 10bc3a541364
-    last_write_checksum: sha1:edd0c9c44aa9d96931740e005978bd6222e89ea8
-    pristine_git_object: 5f47dea85926f3e91e1e03186736f3a89ad71d23
+    last_write_checksum: sha1:fc491ea7bba7842b1183eb87066c1aba9db52e58
+    pristine_git_object: c00af10616a796b26b05938792d5378fe78dd112
   docs/models/buildwebboxsnapshotrequestmodel.md:
     id: dfe38bb3ba66
     last_write_checksum: sha1:4facb9a8f32edccbce543f105b246137b2272ff9
@@ -794,8 +794,8 @@ trackedFiles:
     pristine_git_object: c00200cfd072e9febac5d6be783da1925d11dac0
   pyproject.toml:
     id: 5d07e7d72637
-    last_write_checksum: sha1:a13c7b5467c799015e99a1a17a5c3057a2f474ff
-    pristine_git_object: c62cb95d960b508bb9c73e4f5abec9d68b7a55cd
+    last_write_checksum: sha1:d541d643fb6c722b3115e9d4d689876ac1848073
+    pristine_git_object: f278ec801afac1742b585ab636ea577177088c43
   scripts/prepare_readme.py:
     id: e0c5957a6035
     last_write_checksum: sha1:9340406eac785ac94864007bd24fce0a7e1bc32c
@@ -822,8 +822,8 @@ trackedFiles:
     pristine_git_object: b69410a276bda6430c0077b7c065cceda3278699
   src/continuous/_version.py:
     id: 17542278a0df
-    last_write_checksum: sha1:b900759c70d678b33f1c9bb546a965a0a9ddc73f
-    pristine_git_object: f2cf8ea74e5b2bbc826e3e94201ed2aee9bab79c
+    last_write_checksum: sha1:35b7f643ece29e682cf045b913887dd139edc212
+    pristine_git_object: 234fbfd501026067f1e4a2e1b1ab2a80eb1e65d6
   src/continuous/apibox_snapshots.py:
     id: 22b1ffcf83df
     last_write_checksum: sha1:bc4ff8e69dd2526f128942f29e2b2b4d13d7e811
@@ -906,16 +906,16 @@ trackedFiles:
     pristine_git_object: 64078155254b7f7b3f3a6098da068359f9e056cf
   src/continuous/models/buildapiboxsnapshotrequest.py:
     id: b35777acedcb
-    last_write_checksum: sha1:79fc5d2628e632f148aa12a140f874947111bf7a
-    pristine_git_object: a065091762696a84571d9e4144e7e55104f66f11
+    last_write_checksum: sha1:39e1ff3adbd2451de76001dcac88c0eafb857d88
+    pristine_git_object: 7228435e292dc577f50d10af4b2ecba4469c9803
   src/continuous/models/builderror.py:
     id: c847ffba6969
     last_write_checksum: sha1:93c98776db69cd700b3fe9e39faf4051a39485bf
     pristine_git_object: 0a54f204749746a74142590714d1206df2b5f47d
   src/continuous/models/buildmcpboxsnapshotrequest.py:
     id: e1b8d5b19db9
-    last_write_checksum: sha1:1ee1d8536ffcd6f90eec35cddcfcbafaa4ef5950
-    pristine_git_object: 61339f4e4edef7cc92292ecbbb61e9ac839e16cb
+    last_write_checksum: sha1:20c7745ae436de59f7a195657db79180aadb74d1
+    pristine_git_object: 23aa47837bd43cf4209fdd1fd88bcf03134b0840
   src/continuous/models/buildprogress.py:
     id: 9186e3939d99
     last_write_checksum: sha1:57f03a2f3ec785cb878a165ad655dd1ceceebaac
@@ -930,8 +930,8 @@ trackedFiles:
     pristine_git_object: 0acceaa95540a5dbdd9e0ae53b5d5ca775c6cc47
   src/continuous/models/buildwebboxsnapshotrequest.py:
     id: bb6017774d40
-    last_write_checksum: sha1:566c385ff7ae0946ae04e5852b2338727b7664b5
-    pristine_git_object: 7340d7641a93b9aeda62d9639842feed340626f4
+    last_write_checksum: sha1:1512af2fb33b081d4320f762ce2fe37656929fab
+    pristine_git_object: 38560cca5bf88c366482071a521367259e85a2c2
   src/continuous/models/cancel_apibox_snapshotop.py:
     id: ff04aa3e18ce
     last_write_checksum: sha1:009ecd888196b801f36908d1da26e2028ded62e2
@@ -3277,32 +3277,3 @@ examples:
         "500":
           application/problem+json: {"code": "<value>", "detail": "<value>", "validation": null}
 examplesVersion: 1.0.2
-releaseNotes: |
-  ## Python SDK Changes:
-  * `continuous.apiboxes.save_snapshot()`:  `response` **Changed**
-  * `continuous.apibox_snapshots.list()`:  `response.snapshots[]` **Changed**
-  * `continuous.apibox_snapshots.create()`:  `response` **Changed**
-  * `continuous.apibox_snapshots.get()`:  `response` **Changed**
-  * `continuous.apibox_snapshots.update()`:  `response` **Changed**
-  * `continuous.apibox_snapshots.cancel()`:  `response` **Changed**
-  * `continuous.apibox_snapshots.clone()`:  `response` **Changed**
-  * `continuous.apibox_snapshots.pause()`:  `response` **Changed**
-  * `continuous.apibox_snapshots.resume()`:  `response` **Changed**
-  * `continuous.mcpboxes.save_snapshot()`:  `response` **Changed**
-  * `continuous.mcpbox_snapshots.list()`:  `response.snapshots[]` **Changed**
-  * `continuous.mcpbox_snapshots.create()`:  `response` **Changed**
-  * `continuous.mcpbox_snapshots.get()`:  `response` **Changed**
-  * `continuous.mcpbox_snapshots.update()`:  `response` **Changed**
-  * `continuous.mcpbox_snapshots.cancel()`:  `response` **Changed**
-  * `continuous.mcpbox_snapshots.clone()`:  `response` **Changed**
-  * `continuous.mcpbox_snapshots.pause()`:  `response` **Changed**
-  * `continuous.mcpbox_snapshots.resume()`:  `response` **Changed**
-  * `continuous.webboxes.save_snapshot()`:  `response` **Changed**
-  * `continuous.webbox_snapshots.list()`:  `response.snapshots[]` **Changed**
-  * `continuous.webbox_snapshots.create()`:  `response` **Changed**
-  * `continuous.webbox_snapshots.get()`:  `response` **Changed**
-  * `continuous.webbox_snapshots.update()`:  `response` **Changed**
-  * `continuous.webbox_snapshots.cancel()`:  `response` **Changed**
-  * `continuous.webbox_snapshots.clone()`:  `response` **Changed**
-  * `continuous.webbox_snapshots.pause()`:  `response` **Changed**
-  * `continuous.webbox_snapshots.resume()`:  `response` **Changed**
