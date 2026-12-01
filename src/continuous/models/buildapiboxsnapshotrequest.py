@@ -38,7 +38,7 @@ class BuildAPIBoxSnapshotRequestTypedDict(TypedDict):
     name: NotRequired[str]
     r"""Name for the Snapshot. Omission generates a name. Names must not contain U+0000. The ID stays its identity, and names need not be unique."""
     parent_id: NotRequired[str]
-    r"""A ready API Box Snapshot of the workspace or the catalog to build on. The build starts from its source, documents and tests. What the request does not set comes from the parent: its spec, its documents, which an upload of the same name replaces, its model, and those of its credentials the workspace still has; timeout_seconds keeps its default. Without a spec part, filter narrows the parent's operations; to widen them, send the full spec with a filter that selects them."""
+    r"""A ready API Box Snapshot of the workspace or the catalog to build on. The build starts from its source, documents and tests. What the request does not set comes from the parent: its spec, its documents, which an upload of the same name replaces, and its model; timeout_seconds keeps its default. The build's credentials are only those credential_ids names. Without a spec part, filter narrows the parent's operations; to widen them, send the full spec with a filter that selects them."""
     review_rounds: NotRequired[int]
     r"""Review rounds, from 1 to 10. Omission means 1, with or without parent_id. Each round is a review and a repair of its findings, by the same builder and reviewer. The rounds stop early when the reviewer reports no findings."""
     spec_kind: NotRequired[BuildAPIBoxSnapshotRequestSpecKind]
@@ -64,7 +64,7 @@ class BuildAPIBoxSnapshotRequest(BaseModel):
     r"""Name for the Snapshot. Omission generates a name. Names must not contain U+0000. The ID stays its identity, and names need not be unique."""
 
     parent_id: Optional[str] = None
-    r"""A ready API Box Snapshot of the workspace or the catalog to build on. The build starts from its source, documents and tests. What the request does not set comes from the parent: its spec, its documents, which an upload of the same name replaces, its model, and those of its credentials the workspace still has; timeout_seconds keeps its default. Without a spec part, filter narrows the parent's operations; to widen them, send the full spec with a filter that selects them."""
+    r"""A ready API Box Snapshot of the workspace or the catalog to build on. The build starts from its source, documents and tests. What the request does not set comes from the parent: its spec, its documents, which an upload of the same name replaces, and its model; timeout_seconds keeps its default. The build's credentials are only those credential_ids names. Without a spec part, filter narrows the parent's operations; to widen them, send the full spec with a filter that selects them."""
 
     review_rounds: Optional[int] = None
     r"""Review rounds, from 1 to 10. Omission means 1, with or without parent_id. Each round is a review and a repair of its findings, by the same builder and reviewer. The rounds stop early when the reviewer reports no findings."""
