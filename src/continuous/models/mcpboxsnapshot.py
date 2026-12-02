@@ -25,6 +25,16 @@ MCPBoxSnapshotSource = Union[
 r"""catalog for a Snapshot Continuous publishes, build for one built or cloned into the workspace, box for one saved from an MCP Box."""
 
 
+MCPBoxSnapshotSpecKind = Union[
+    Literal[
+        "openapi",
+        "graphql",
+    ],
+    UnrecognizedStr,
+]
+r"""The specification of the API Box Snapshot it was built against, or null until the build has read it."""
+
+
 MCPBoxSnapshotStatus = Union[
     Literal[
         "pending",
@@ -76,6 +86,8 @@ class MCPBoxSnapshotTypedDict(TypedDict):
     r"""The Snapshot the box it was saved from started from, or null for a Snapshot not saved from a box, or once that Snapshot is deleted."""
     source_url: str
     r"""The source MCP server whose tools the MCP Box serves, or empty when the build called no live source."""
+    spec_kind: Nullable[MCPBoxSnapshotSpecKind]
+    r"""The specification of the API Box Snapshot it was built against, or null until the build has read it."""
     status: MCPBoxSnapshotStatus
     r"""pending while waiting for capacity; building while the build runs; ready when boxes can start from it; failed when the build failed; canceled when a cancel request took effect."""
 
@@ -136,6 +148,9 @@ class MCPBoxSnapshot(BaseModel):
 
     source_url: str
     r"""The source MCP server whose tools the MCP Box serves, or empty when the build called no live source."""
+
+    spec_kind: Nullable[MCPBoxSnapshotSpecKind]
+    r"""The specification of the API Box Snapshot it was built against, or null until the build has read it."""
 
     status: MCPBoxSnapshotStatus
     r"""pending while waiting for capacity; building while the build runs; ready when boxes can start from it; failed when the build failed; canceled when a cancel request took effect."""

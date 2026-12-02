@@ -21,7 +21,7 @@ Reference = Union[
     ],
     UnrecognizedStr,
 ]
-r"""What the Snapshot was built from: live_app, the vendor's live web app through a login, or screenshots, those in its documents, of an app with no website. Set by the routes and the events stream of one Snapshot; null in lists and workspace events."""
+r"""What the Snapshot was built from: live_app, the vendor's live web app through a login, or screenshots, those in its documents, of an app with no website."""
 
 
 WebBoxSnapshotSource = Union[
@@ -32,7 +32,19 @@ WebBoxSnapshotSource = Union[
     ],
     UnrecognizedStr,
 ]
-r"""catalog for a Snapshot Continuous publishes, build for one built into the workspace, box for one saved from a Web Box."""
+r"""catalog for a Snapshot Continuous publishes, build for one built or cloned into the workspace, box for one saved from a Web Box."""
+
+
+WebBoxSnapshotSpecKind = Union[
+    Literal[
+        "openapi",
+        "wsdl",
+        "graphql",
+        "recorded",
+    ],
+    UnrecognizedStr,
+]
+r"""The specification the Snapshot was built from: that of the API Box Snapshot it was built on, or recorded for one built on none, whose spec names the app's origin. Null until the build has read it."""
 
 
 WebBoxSnapshotStatus = Union[
@@ -76,16 +88,18 @@ class WebBoxSnapshotTypedDict(TypedDict):
     r"""Snapshot name. The ID is its identity, and names need not be unique."""
     parent_id: Nullable[str]
     r"""The Snapshot an incremental build started from, or null for any other Snapshot or once that Snapshot is deleted."""
-    reference: Nullable[Reference]
-    r"""What the Snapshot was built from: live_app, the vendor's live web app through a login, or screenshots, those in its documents, of an app with no website. Set by the routes and the events stream of one Snapshot; null in lists and workspace events."""
+    reference: Reference
+    r"""What the Snapshot was built from: live_app, the vendor's live web app through a login, or screenshots, those in its documents, of an app with no website."""
     research: Nullable[BuildResearchTypedDict]
     r"""The build's research stage, or null when research did not run."""
     source: WebBoxSnapshotSource
-    r"""catalog for a Snapshot Continuous publishes, build for one built into the workspace, box for one saved from a Web Box."""
+    r"""catalog for a Snapshot Continuous publishes, build for one built or cloned into the workspace, box for one saved from a Web Box."""
     source_box_id: Nullable[str]
     r"""The box the Snapshot was saved from, or null for a Snapshot not saved from a box."""
     source_snapshot_id: Nullable[str]
     r"""The Snapshot the box it was saved from started from, or null for a Snapshot not saved from a box, or once that Snapshot is deleted."""
+    spec_kind: Nullable[WebBoxSnapshotSpecKind]
+    r"""The specification the Snapshot was built from: that of the API Box Snapshot it was built on, or recorded for one built on none, whose spec names the app's origin. Null until the build has read it."""
     status: WebBoxSnapshotStatus
     r"""pending while waiting for capacity; building while the build runs; ready when boxes can start from it; failed when the build failed; canceled when a cancel request took effect."""
 
@@ -132,20 +146,23 @@ class WebBoxSnapshot(BaseModel):
     parent_id: Nullable[str]
     r"""The Snapshot an incremental build started from, or null for any other Snapshot or once that Snapshot is deleted."""
 
-    reference: Nullable[Reference]
-    r"""What the Snapshot was built from: live_app, the vendor's live web app through a login, or screenshots, those in its documents, of an app with no website. Set by the routes and the events stream of one Snapshot; null in lists and workspace events."""
+    reference: Reference
+    r"""What the Snapshot was built from: live_app, the vendor's live web app through a login, or screenshots, those in its documents, of an app with no website."""
 
     research: Nullable[BuildResearch]
     r"""The build's research stage, or null when research did not run."""
 
     source: WebBoxSnapshotSource
-    r"""catalog for a Snapshot Continuous publishes, build for one built into the workspace, box for one saved from a Web Box."""
+    r"""catalog for a Snapshot Continuous publishes, build for one built or cloned into the workspace, box for one saved from a Web Box."""
 
     source_box_id: Nullable[str]
     r"""The box the Snapshot was saved from, or null for a Snapshot not saved from a box."""
 
     source_snapshot_id: Nullable[str]
     r"""The Snapshot the box it was saved from started from, or null for a Snapshot not saved from a box, or once that Snapshot is deleted."""
+
+    spec_kind: Nullable[WebBoxSnapshotSpecKind]
+    r"""The specification the Snapshot was built from: that of the API Box Snapshot it was built on, or recorded for one built on none, whose spec names the app's origin. Null until the build has read it."""
 
     status: WebBoxSnapshotStatus
     r"""pending while waiting for capacity; building while the build runs; ready when boxes can start from it; failed when the build failed; canceled when a cancel request took effect."""

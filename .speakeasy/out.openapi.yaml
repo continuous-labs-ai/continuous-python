@@ -525,6 +525,11 @@ components:
         error:
           $ref: "#/components/schemas/BuildError"
           description: Why the build failed or was canceled, or null.
+        filter:
+          description: "The operation filter the Snapshot's build applied, which a build on it inherits when it sends no filter. Empty when the Snapshot records none: a build on it then keeps every operation of its spec."
+          items:
+            type: string
+          type: array
         hidden_limitations:
           description: Limitations the Snapshot records beyond those listed in limitations.
           format: int64
@@ -601,6 +606,7 @@ components:
         - id
         - source
         - spec_kind
+        - filter
         - name
         - status
         - instructions
@@ -711,12 +717,12 @@ components:
       additionalProperties: false
       properties:
         credential_ids:
-          description: Workspace credentials QA and the builder can call real systems with, to compare the build with them. A build with credentials runs QA after its review rounds. At most 5. Each must belong to the workspace and have a base_url. QA may create test objects in the live system and delete them or, where the API cannot, leave them in a final state; otherwise the builder sends only reads. Use a sandbox or test account.
+          description: At most one workspace credential, of a real system QA and the builder can call to compare the build with it. A build with a credential runs QA after its review rounds. It must belong to the workspace and have a base_url. QA may create test objects in the live system and delete them or, where the API cannot, leave them in a final state; otherwise the builder sends only reads. Use a sandbox or test account.
           items:
             maxLength: 30
             pattern: ^crd_[0-9A-HJKMNP-TV-Z]{26}$
             type: string
-          maxItems: 5
+          maxItems: 1
           type: array
         filter:
           description: "Regular expressions (RE2 syntax) that select the operations to implement. Each is matched against the OpenAPI operationId, the WSDL operation ID (the operation name, or <port>.<operation> when two bindings declare the name), or the GraphQL Query or Mutation field name; an operation is kept when any expression matches. An OpenAPI operation without an operationId is given one from its method and path in lower camel case, with each path parameter as By<Name> and a numeric suffix when the ID is taken: GET /v2/accounts/{accountId} becomes getV2AccountsByAccountId. At most 64 expressions of at most 1,024 characters each. Omit or send an empty list to keep every operation of the spec. On a parent, omission or an empty list keeps the parent's selection: a spec part is filtered as the parent's was; send [\".*\"] to keep every operation of it."
@@ -743,7 +749,7 @@ components:
           maxLength: 128
           type: string
         parent_id:
-          description: "A ready API Box Snapshot of the workspace or the catalog to build on. The build starts from its source, documents and tests. What the request does not set comes from the parent: its spec, its documents, which an upload of the same name replaces, and its model; timeout_seconds keeps its default. The build's credentials are only those credential_ids names. Without a spec part, filter narrows the parent's operations; to widen them, send the full spec with a filter that selects them."
+          description: "A ready API Box Snapshot of the workspace or the catalog to build on. The build starts from its source, documents and tests. What the request does not set comes from the parent: its spec, its documents, which an upload of the same name replaces, and its model; timeout_seconds keeps its default. The build's credential is only one credential_ids names. Without a spec part, filter narrows the parent's operations; to widen them, send the full spec with a filter that selects them. Research runs again only when the spec the build selects differs from the parent's."
           maxLength: 30
           pattern: ^abs_[0-9A-HJKMNP-TV-Z]{26}$
           type: string
@@ -854,7 +860,7 @@ components:
           maxLength: 128
           type: string
         parent_id:
-          description: "A ready MCP Box Snapshot of the workspace or the catalog to build on. The build starts from its handlers, tests and documents, with the parent's folder for reference. Without a credential it serves the parent's capture, so its tools stay the parent's; send a credential to capture them again. Research runs again unless the build keeps the parent's API Box Snapshot and index and its capture matches the parent's. What the request does not set comes from the parent: its API Box Snapshot, its documents, which an upload of the same name replaces, and its model. The build's credential is only one credential_ids names. timeout_seconds keeps its default."
+          description: "A ready MCP Box Snapshot of the workspace or the catalog to build on. The build starts from its handlers, tests and documents, with the parent's folder for reference. Without a credential it serves the parent's capture, so its tools stay the parent's; send a credential to capture them again. Research runs again unless the build keeps the parent's index, its API Box Snapshot has the parent's spec, and its capture matches the parent's. What the request does not set comes from the parent: its API Box Snapshot, its documents, which an upload of the same name replaces, and its model. The build's credential is only one credential_ids names. timeout_seconds keeps its default."
           maxLength: 30
           pattern: ^mbs_[0-9A-HJKMNP-TV-Z]{26}$
           type: string
@@ -1061,17 +1067,17 @@ components:
       additionalProperties: false
       properties:
         apibox_snapshot_id:
-          description: "A ready API Box Snapshot of the workspace or the catalog to build the web app on, with an OpenAPI or GraphQL spec. The build starts from its source and spec, keeps its API, and adds the app on the same state. Web Boxes created from the result front an API Box that serves that API. For one saved from a Web Box pair, its API is its source without the app and the Web tests. With parent_id, it moves a parent built on another API Box Snapshot onto this one: the build keeps the parent's app, docs and Web tests, replaces every file of the API with this Snapshot's, and runs research and this Snapshot's tests again. Without it, a build on a parent keeps the parent's."
+          description: "A ready API Box Snapshot of the workspace or the catalog to build the web app on, with an OpenAPI or GraphQL spec. The build starts from its source and spec, keeps its API, and adds the app on the same state. Web Boxes created from the result front an API Box that serves that API. For one saved from a Web Box pair, its API is its source without the app and the Web tests. With parent_id, it moves the parent onto this one: the build keeps the parent's app, docs and Web tests, replaces every file of the API with this Snapshot's, and runs this Snapshot's tests again, and research too unless this Snapshot's spec is the parent's. A parent built on no API Box Snapshot gains this one, and its own API moves onto this Snapshot's. Without it, a build on a parent keeps the parent's, which must still be one this field takes, or none."
           maxLength: 30
           pattern: ^abs_[0-9A-HJKMNP-TV-Z]{26}$
           type: string
         credential_ids:
-          description: "Workspace credentials: at most one login for the vendor's web app, whose saved sign-in the builder and QA use on the live app, and up to four others with a base_url that they can call real systems with. Each must belong to the workspace. Without a login, the build is from the screenshots in its documents. QA may create test objects in the live app; use a sandbox or test account."
+          description: "At most one workspace credential: a login for the vendor's web app, whose saved sign-in the builder and QA use on the live app, or, for a build from screenshots, one with a base_url of a real system they can call. It must belong to the workspace. Without a login, the build is from the screenshots in its documents. QA may create test objects in the live app; use a sandbox or test account."
           items:
             maxLength: 30
             pattern: ^crd_[0-9A-HJKMNP-TV-Z]{26}$
             type: string
-          maxItems: 5
+          maxItems: 1
           type: array
         instructions:
           description: Instructions for the builder. At most 16,384 characters and 65,536 UTF-8 bytes; must not be blank or contain U+0000.
@@ -1091,7 +1097,7 @@ components:
           maxLength: 128
           type: string
         parent_id:
-          description: "A ready Web Box Snapshot of the workspace or the catalog to build on. The build starts from its source, documents and tests. What the request does not set comes from the parent: its documents, which an upload of the same name replaces, and its model. The build's credentials are only those credential_ids names. A parent built on the live app needs a login among them, for the app it was built on; one built from screenshots can gain a login. Its API Box Snapshot comes from the parent too, unless apibox_snapshot_id names a newer one. timeout_seconds keeps its default."
+          description: "A ready Web Box Snapshot of the workspace or the catalog to build on. The build starts from its source, documents and tests. What the request does not set comes from the parent: its documents, which an upload of the same name replaces, and its model. The build's credential is only one credential_ids names. The parent's login has no say in the build's: a build on any parent may send a login for any app, or none to build from screenshots. Its API Box Snapshot comes from the parent too, unless apibox_snapshot_id names another. timeout_seconds keeps its default."
           maxLength: 30
           pattern: ^wbs_[0-9A-HJKMNP-TV-Z]{26}$
           type: string
@@ -1968,6 +1974,15 @@ components:
         source_url:
           description: The source MCP server whose tools the MCP Box serves, or empty when the build called no live source.
           type: string
+        spec_kind:
+          description: The specification of the API Box Snapshot it was built against, or null until the build has read it.
+          enum:
+            - openapi
+            - graphql
+            - null
+          type:
+            - string
+            - "null"
         status:
           description: pending while waiting for capacity; building while the build runs; ready when boxes can start from it; failed when the build failed; canceled when a cancel request took effect.
           enum:
@@ -1982,6 +1997,7 @@ components:
         - apibox_snapshot_id
         - source_url
         - source
+        - spec_kind
         - name
         - status
         - instructions
@@ -2362,21 +2378,18 @@ components:
             - string
             - "null"
         reference:
-          description: "What the Snapshot was built from: live_app, the vendor's live web app through a login, or screenshots, those in its documents, of an app with no website. Set by the routes and the events stream of one Snapshot; null in lists and workspace events."
+          description: "What the Snapshot was built from: live_app, the vendor's live web app through a login, or screenshots, those in its documents, of an app with no website."
           enum:
             - live_app
             - screenshots
-            - null
-          type:
-            - string
-            - "null"
+          type: string
         research:
           description: The build's research stage, or null when research did not run.
           oneOf:
             - $ref: "#/components/schemas/BuildResearch"
             - type: "null"
         source:
-          description: catalog for a Snapshot Continuous publishes, build for one built into the workspace, box for one saved from a Web Box.
+          description: catalog for a Snapshot Continuous publishes, build for one built or cloned into the workspace, box for one saved from a Web Box.
           enum:
             - catalog
             - build
@@ -2394,6 +2407,17 @@ components:
           type:
             - string
             - "null"
+        spec_kind:
+          description: "The specification the Snapshot was built from: that of the API Box Snapshot it was built on, or recorded for one built on none, whose spec names the app's origin. Null until the build has read it."
+          enum:
+            - openapi
+            - wsdl
+            - graphql
+            - recorded
+            - null
+          type:
+            - string
+            - "null"
         status:
           description: pending while waiting for capacity; building while the build runs; ready when boxes can start from it; failed when the build failed; canceled when a cancel request took effect.
           enum:
@@ -2406,6 +2430,7 @@ components:
       required:
         - id
         - source
+        - spec_kind
         - apibox_snapshot_id
         - reference
         - name
@@ -2872,7 +2897,7 @@ paths:
           description: Service Unavailable
           headers:
             Retry-After:
-              description: Seconds to wait before retrying a build after a storage failure or operation timeout. Other service and authentication failures can omit this header.
+              description: Seconds to wait before retrying a build after a storage or artifact registry failure or an operation timeout. Other service and authentication failures can omit this header.
               schema:
                 minimum: 1
                 type: integer
@@ -4767,7 +4792,7 @@ paths:
           description: Service Unavailable
           headers:
             Retry-After:
-              description: Seconds to wait before retrying a build after a storage failure or operation timeout. Other service and authentication failures can omit this header.
+              description: Seconds to wait before retrying a build after a storage or artifact registry failure or an operation timeout. Other service and authentication failures can omit this header.
               schema:
                 minimum: 1
                 type: integer
@@ -6165,7 +6190,7 @@ paths:
           description: Service Unavailable
           headers:
             Retry-After:
-              description: Seconds to wait before retrying a build after a storage failure or operation timeout. Other service and authentication failures can omit this header.
+              description: Seconds to wait before retrying a build after a storage or artifact registry failure or an operation timeout. Other service and authentication failures can omit this header.
               schema:
                 minimum: 1
                 type: integer
