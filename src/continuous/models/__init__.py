@@ -302,6 +302,7 @@ if TYPE_CHECKING:
     from .mcpboxsnapshot import (
         MCPBoxSnapshot,
         MCPBoxSnapshotSource,
+        MCPBoxSnapshotSpecKind,
         MCPBoxSnapshotStatus,
         MCPBoxSnapshotTypedDict,
     )
@@ -421,6 +422,7 @@ if TYPE_CHECKING:
         Reference,
         WebBoxSnapshot,
         WebBoxSnapshotSource,
+        WebBoxSnapshotSpecKind,
         WebBoxSnapshotStatus,
         WebBoxSnapshotTypedDict,
     )
@@ -643,6 +645,7 @@ __all__ = [
     "MCPBoxConnectionTypedDict",
     "MCPBoxSnapshot",
     "MCPBoxSnapshotSource",
+    "MCPBoxSnapshotSpecKind",
     "MCPBoxSnapshotStatus",
     "MCPBoxSnapshotTypedDict",
     "MCPBoxStatus",
@@ -730,6 +733,7 @@ __all__ = [
     "WebBoxConnectionTypedDict",
     "WebBoxSnapshot",
     "WebBoxSnapshotSource",
+    "WebBoxSnapshotSpecKind",
     "WebBoxSnapshotStatus",
     "WebBoxSnapshotTypedDict",
     "WebBoxStatus",
@@ -959,6 +963,7 @@ _dynamic_imports: dict[str, str] = {
     "MCPBoxConnectionTypedDict": ".mcpboxconnection",
     "MCPBoxSnapshot": ".mcpboxsnapshot",
     "MCPBoxSnapshotSource": ".mcpboxsnapshot",
+    "MCPBoxSnapshotSpecKind": ".mcpboxsnapshot",
     "MCPBoxSnapshotStatus": ".mcpboxsnapshot",
     "MCPBoxSnapshotTypedDict": ".mcpboxsnapshot",
     "PauseApiboxSnapshotRequest": ".pause_apibox_snapshotop",
@@ -1043,6 +1048,7 @@ _dynamic_imports: dict[str, str] = {
     "Reference": ".webboxsnapshot",
     "WebBoxSnapshot": ".webboxsnapshot",
     "WebBoxSnapshotSource": ".webboxsnapshot",
+    "WebBoxSnapshotSpecKind": ".webboxsnapshot",
     "WebBoxSnapshotStatus": ".webboxsnapshot",
     "WebBoxSnapshotTypedDict": ".webboxsnapshot",
 }

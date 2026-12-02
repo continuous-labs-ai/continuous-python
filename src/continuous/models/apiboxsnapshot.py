@@ -9,9 +9,10 @@ from .limitation import Limitation, LimitationTypedDict
 from .snapshotcomposition import SnapshotComposition, SnapshotCompositionTypedDict
 from continuous.types import BaseModel, Nullable, UNSET_SENTINEL, UnrecognizedStr
 from datetime import datetime
+import pydantic
 from pydantic import model_serializer
 from typing import Any, List, Literal, Union
-from typing_extensions import TypedDict
+from typing_extensions import Annotated, TypedDict
 
 
 APIBoxSnapshotSource = Union[
@@ -61,6 +62,8 @@ class APIBoxSnapshotTypedDict(TypedDict):
     credential_ids: List[str]
     r"""Workspace credentials the build used, such as a web app login or credentials it was allowed to call real systems with. Empty when none."""
     error: Nullable[BuildErrorTypedDict]
+    filter_: List[str]
+    r"""The operation filter the Snapshot's build applied, which a build on it inherits when it sends no filter. Empty when the Snapshot records none: a build on it then keeps every operation of its spec."""
     hidden_limitations: int
     r"""Limitations the Snapshot records beyond those listed in limitations."""
     id: str
@@ -106,6 +109,9 @@ class APIBoxSnapshot(BaseModel):
     r"""Workspace credentials the build used, such as a web app login or credentials it was allowed to call real systems with. Empty when none."""
 
     error: Nullable[BuildError]
+
+    filter_: Annotated[List[str], pydantic.Field(alias="filter")]
+    r"""The operation filter the Snapshot's build applied, which a build on it inherits when it sends no filter. Empty when the Snapshot records none: a build on it then keeps every operation of its spec."""
 
     hidden_limitations: int
     r"""Limitations the Snapshot records beyond those listed in limitations."""
@@ -159,3 +165,9 @@ class APIBoxSnapshot(BaseModel):
                 m[k] = val
 
         return m
+
+
+try:
+    APIBoxSnapshot.model_rebuild()
+except NameError:
+    pass
