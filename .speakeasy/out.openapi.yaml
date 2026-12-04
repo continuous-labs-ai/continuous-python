@@ -744,6 +744,7 @@ components:
             - claude-fable-5-2
             - combined
           type: string
+          x-speakeasy-unknown-values: allow
         name:
           description: Name for the Snapshot. Omission generates a name. Names must not contain U+0000. The ID stays its identity, and names need not be unique.
           maxLength: 128
@@ -767,7 +768,6 @@ components:
             - graphql
           type: string
         timeout_seconds:
-          default: 43200
           description: Time limit for generation and validation in seconds, from 1 to 172800. Defaults to 43200 (twelve hours). Excludes queue wait, finalization, and any wait for the requester. Retries share the same deadline.
           format: int64
           maximum: 172800
@@ -855,6 +855,7 @@ components:
             - claude-fable-5-2
             - combined
           type: string
+          x-speakeasy-unknown-values: allow
         name:
           description: Name for the Snapshot. Omission generates a name. Names must not contain U+0000. The ID stays its identity, and names need not be unique.
           maxLength: 128
@@ -871,7 +872,6 @@ components:
           minimum: 1
           type: integer
         timeout_seconds:
-          default: 43200
           description: Time limit for generation and validation in seconds, from 1 to 172800. Defaults to 43200 (twelve hours). Excludes queue wait, finalization, and any wait for the requester. Retries share the same deadline.
           format: int64
           maximum: 172800
@@ -922,6 +922,7 @@ components:
             - claude-fable-5-2
             - combined
           type: string
+          x-speakeasy-unknown-values: allow
         phase:
           description: "Agent phase. The values are informational and can change. Today's values: research while the research agent indexes the documents and saves the vendor pages they lack; build for generation, review for the separate reviewer, qa while QA tests the running service from outside, after the last review round of a build with credential_ids or from screenshots, repair while the author fixes the findings of a review or QA. Null when not recorded."
           type:
@@ -1092,6 +1093,7 @@ components:
             - claude-fable-5-2
             - combined
           type: string
+          x-speakeasy-unknown-values: allow
         name:
           description: Name for the Snapshot. Omission generates a name. Names must not contain U+0000. The ID stays its identity, and names need not be unique.
           maxLength: 128
@@ -1108,7 +1110,6 @@ components:
           minimum: 1
           type: integer
         timeout_seconds:
-          default: 43200
           description: Time limit for generation and validation in seconds, from 1 to 172800. Defaults to 43200 (twelve hours). Excludes queue wait, finalization, and any wait for the requester. Retries share the same deadline.
           format: int64
           maximum: 172800
@@ -2490,7 +2491,6 @@ paths:
           in: query
           name: limit
           schema:
-            default: 50
             format: int64
             type: integer
         - description: Opaque next_cursor value from a previous page.
@@ -2688,7 +2688,6 @@ paths:
           in: query
           name: limit
           schema:
-            default: 50
             format: int64
             type: integer
         - description: Opaque next_cursor value from a previous page.
@@ -3834,7 +3833,6 @@ paths:
           in: query
           name: limit
           schema:
-            default: 50
             format: int64
             type: integer
       responses:
@@ -3991,7 +3989,6 @@ paths:
           in: query
           name: limit
           schema:
-            default: 50
             format: int64
             type: integer
         - description: Opaque next_cursor value from a previous page.
@@ -4385,7 +4382,6 @@ paths:
           in: query
           name: limit
           schema:
-            default: 50
             format: int64
             type: integer
         - description: Opaque next_cursor value from a previous page.
@@ -4587,7 +4583,6 @@ paths:
           in: query
           name: limit
           schema:
-            default: 50
             format: int64
             type: integer
         - description: Opaque next_cursor value from a previous page.
@@ -5787,7 +5782,6 @@ paths:
           in: query
           name: limit
           schema:
-            default: 50
             format: int64
             type: integer
         - description: Opaque next_cursor value from a previous page.
@@ -5985,7 +5979,6 @@ paths:
           in: query
           name: limit
           schema:
-            default: 50
             format: int64
             type: integer
         - description: Opaque next_cursor value from a previous page.
@@ -7131,7 +7124,6 @@ paths:
           in: query
           name: limit
           schema:
-            default: 50
             format: int64
             type: integer
       responses:
@@ -7303,3 +7295,18 @@ tags:
   - description: "Store connections to real systems: a base URL, the header that carries the credential, and its value. The API never returns a value."
     name: credentials
     x-group: Credentials
+x-speakeasy-cli-commands:
+  version: 1
+  commands:
+    apibox-snapshots wait:
+      summary: Wait for an API Box Snapshot build to finish
+      description: Polls the API Box Snapshot until its build is ready, failed or canceled, or waits for you, and prints it. Exits 1 when the build failed or was canceled, and 4 when it waits for you, with the reason and the resume command on stderr.
+      custom: true
+    mcpbox-snapshots wait:
+      summary: Wait for an MCP Box Snapshot build to finish
+      description: Polls the MCP Box Snapshot until its build is ready, failed or canceled, or waits for you, and prints it. Exits 1 when the build failed or was canceled, and 4 when it waits for you, with the reason and the resume command on stderr.
+      custom: true
+    webbox-snapshots wait:
+      summary: Wait for a Web Box Snapshot build to finish
+      description: Polls the Web Box Snapshot until its build is ready, failed or canceled, or waits for you, and prints it. Exits 1 when the build failed or was canceled, and 4 when it waits for you, with the reason and the resume command on stderr.
+      custom: true

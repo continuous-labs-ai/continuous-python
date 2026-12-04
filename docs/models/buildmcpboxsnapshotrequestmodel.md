@@ -6,11 +6,15 @@ Model that builds and reviews the Snapshot. Omission means combined without pare
 
 ```python
 from continuous.models import BuildMCPBoxSnapshotRequestModel
+
+# Open enum: unrecognized values are captured as UnrecognizedStr
 value: BuildMCPBoxSnapshotRequestModel = "gpt-6-astra"
 ```
 
 
 ## Values
+
+This is an open enum. Unrecognized values will not fail type checks.
 
 - `"gpt-6-astra"`
 - `"gpt-6.1-sol"`
