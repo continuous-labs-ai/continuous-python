@@ -16,6 +16,10 @@ if TYPE_CHECKING:
         APIBoxSnapshotTypedDict,
     )
     from .boxerror import BoxError, BoxErrorCode, BoxErrorTypedDict
+    from .boxmodel import BoxModel, BoxModelTypedDict
+    from .boxmodelentity import BoxModelEntity, BoxModelEntityTypedDict
+    from .boxmodelfield import BoxModelField, BoxModelFieldTypedDict
+    from .boxmodelrelation import BoxModelRelation, BoxModelRelationTypedDict
     from .boxstep import BoxStep, BoxStepTypedDict
     from .buildapiboxsnapshotrequest import (
         BuildAPIBoxSnapshotRequest,
@@ -170,6 +174,10 @@ if TYPE_CHECKING:
         DeleteWebboxSnapshotRequestTypedDict,
     )
     from .delete_webboxop import DeleteWebboxRequest, DeleteWebboxRequestTypedDict
+    from .get_apibox_modelop import (
+        GetApiboxModelRequest,
+        GetApiboxModelRequestTypedDict,
+    )
     from .get_apibox_snapshotop import (
         GetApiboxSnapshotRequest,
         GetApiboxSnapshotRequestTypedDict,
@@ -181,6 +189,10 @@ if TYPE_CHECKING:
         GetMcpboxSnapshotRequestTypedDict,
     )
     from .get_mcpboxop import GetMcpboxRequest, GetMcpboxRequestTypedDict
+    from .get_webbox_modelop import (
+        GetWebboxModelRequest,
+        GetWebboxModelRequestTypedDict,
+    )
     from .get_webbox_snapshotop import (
         GetWebboxSnapshotRequest,
         GetWebboxSnapshotRequestTypedDict,
@@ -202,6 +214,12 @@ if TYPE_CHECKING:
         GetWebBoxResponseTypedDict,
     )
     from .limitation import Limitation, LimitationTypedDict
+    from .list_apibox_recordsop import (
+        ListApiboxRecordsRequest,
+        ListApiboxRecordsRequestTypedDict,
+        ListApiboxRecordsResponse,
+        ListApiboxRecordsResponseTypedDict,
+    )
     from .list_apibox_snapshotsop import (
         ListApiboxSnapshotsRequest,
         ListApiboxSnapshotsRequestTypedDict,
@@ -244,6 +262,12 @@ if TYPE_CHECKING:
         ListMcpboxesResponseResponseTypedDict,
         ListMcpboxesStatus,
     )
+    from .list_webbox_recordsop import (
+        ListWebboxRecordsRequest,
+        ListWebboxRecordsRequestTypedDict,
+        ListWebboxRecordsResponse,
+        ListWebboxRecordsResponseTypedDict,
+    )
     from .list_webbox_snapshotsop import (
         ListWebboxSnapshotsRequest,
         ListWebboxSnapshotsRequestTypedDict,
@@ -272,6 +296,10 @@ if TYPE_CHECKING:
     from .listapiboxsnapshotsresponse import (
         ListAPIBoxSnapshotsResponse,
         ListAPIBoxSnapshotsResponseTypedDict,
+    )
+    from .listboxrecordsresponse import (
+        ListBoxRecordsResponse,
+        ListBoxRecordsResponseTypedDict,
     )
     from .listboxstepsresponse import (
         ListBoxStepsResponse,
@@ -444,6 +472,14 @@ __all__ = [
     "BoxError",
     "BoxErrorCode",
     "BoxErrorTypedDict",
+    "BoxModel",
+    "BoxModelEntity",
+    "BoxModelEntityTypedDict",
+    "BoxModelField",
+    "BoxModelFieldTypedDict",
+    "BoxModelRelation",
+    "BoxModelRelationTypedDict",
+    "BoxModelTypedDict",
     "BoxStep",
     "BoxStepTypedDict",
     "BuildAPIBoxSnapshotRequest",
@@ -556,6 +592,8 @@ __all__ = [
     "GetAPIBoxResponse",
     "GetAPIBoxResponseStatus",
     "GetAPIBoxResponseTypedDict",
+    "GetApiboxModelRequest",
+    "GetApiboxModelRequestTypedDict",
     "GetApiboxRequest",
     "GetApiboxRequestTypedDict",
     "GetApiboxSnapshotRequest",
@@ -572,6 +610,8 @@ __all__ = [
     "GetWebBoxResponse",
     "GetWebBoxResponseStatus",
     "GetWebBoxResponseTypedDict",
+    "GetWebboxModelRequest",
+    "GetWebboxModelRequestTypedDict",
     "GetWebboxRequest",
     "GetWebboxRequestTypedDict",
     "GetWebboxSnapshotRequest",
@@ -583,6 +623,10 @@ __all__ = [
     "ListAPIBoxSnapshotsResponseTypedDict",
     "ListAPIBoxesResponse",
     "ListAPIBoxesResponseTypedDict",
+    "ListApiboxRecordsRequest",
+    "ListApiboxRecordsRequestTypedDict",
+    "ListApiboxRecordsResponse",
+    "ListApiboxRecordsResponseTypedDict",
     "ListApiboxSnapshotsRequest",
     "ListApiboxSnapshotsRequestTypedDict",
     "ListApiboxSnapshotsResponseResponse",
@@ -598,6 +642,8 @@ __all__ = [
     "ListApiboxesResponseResponse",
     "ListApiboxesResponseResponseTypedDict",
     "ListApiboxesStatus",
+    "ListBoxRecordsResponse",
+    "ListBoxRecordsResponseTypedDict",
     "ListBoxStepsResponse",
     "ListBoxStepsResponseTypedDict",
     "ListCredentialsRequest",
@@ -625,6 +671,10 @@ __all__ = [
     "ListWebBoxSnapshotsResponseTypedDict",
     "ListWebBoxesResponse",
     "ListWebBoxesResponseTypedDict",
+    "ListWebboxRecordsRequest",
+    "ListWebboxRecordsRequestTypedDict",
+    "ListWebboxRecordsResponse",
+    "ListWebboxRecordsResponseTypedDict",
     "ListWebboxSnapshotsRequest",
     "ListWebboxSnapshotsRequestTypedDict",
     "ListWebboxSnapshotsResponseResponse",
@@ -756,6 +806,14 @@ _dynamic_imports: dict[str, str] = {
     "BoxError": ".boxerror",
     "BoxErrorCode": ".boxerror",
     "BoxErrorTypedDict": ".boxerror",
+    "BoxModel": ".boxmodel",
+    "BoxModelTypedDict": ".boxmodel",
+    "BoxModelEntity": ".boxmodelentity",
+    "BoxModelEntityTypedDict": ".boxmodelentity",
+    "BoxModelField": ".boxmodelfield",
+    "BoxModelFieldTypedDict": ".boxmodelfield",
+    "BoxModelRelation": ".boxmodelrelation",
+    "BoxModelRelationTypedDict": ".boxmodelrelation",
     "BoxStep": ".boxstep",
     "BoxStepTypedDict": ".boxstep",
     "BuildAPIBoxSnapshotRequest": ".buildapiboxsnapshotrequest",
@@ -870,6 +928,8 @@ _dynamic_imports: dict[str, str] = {
     "DeleteWebboxSnapshotRequestTypedDict": ".delete_webbox_snapshotop",
     "DeleteWebboxRequest": ".delete_webboxop",
     "DeleteWebboxRequestTypedDict": ".delete_webboxop",
+    "GetApiboxModelRequest": ".get_apibox_modelop",
+    "GetApiboxModelRequestTypedDict": ".get_apibox_modelop",
     "GetApiboxSnapshotRequest": ".get_apibox_snapshotop",
     "GetApiboxSnapshotRequestTypedDict": ".get_apibox_snapshotop",
     "GetApiboxRequest": ".get_apiboxop",
@@ -880,6 +940,8 @@ _dynamic_imports: dict[str, str] = {
     "GetMcpboxSnapshotRequestTypedDict": ".get_mcpbox_snapshotop",
     "GetMcpboxRequest": ".get_mcpboxop",
     "GetMcpboxRequestTypedDict": ".get_mcpboxop",
+    "GetWebboxModelRequest": ".get_webbox_modelop",
+    "GetWebboxModelRequestTypedDict": ".get_webbox_modelop",
     "GetWebboxSnapshotRequest": ".get_webbox_snapshotop",
     "GetWebboxSnapshotRequestTypedDict": ".get_webbox_snapshotop",
     "GetWebboxRequest": ".get_webboxop",
@@ -895,6 +957,10 @@ _dynamic_imports: dict[str, str] = {
     "GetWebBoxResponseTypedDict": ".getwebboxresponse",
     "Limitation": ".limitation",
     "LimitationTypedDict": ".limitation",
+    "ListApiboxRecordsRequest": ".list_apibox_recordsop",
+    "ListApiboxRecordsRequestTypedDict": ".list_apibox_recordsop",
+    "ListApiboxRecordsResponse": ".list_apibox_recordsop",
+    "ListApiboxRecordsResponseTypedDict": ".list_apibox_recordsop",
     "ListApiboxSnapshotsRequest": ".list_apibox_snapshotsop",
     "ListApiboxSnapshotsRequestTypedDict": ".list_apibox_snapshotsop",
     "ListApiboxSnapshotsResponseResponse": ".list_apibox_snapshotsop",
@@ -925,6 +991,10 @@ _dynamic_imports: dict[str, str] = {
     "ListMcpboxesResponseResponse": ".list_mcpboxesop",
     "ListMcpboxesResponseResponseTypedDict": ".list_mcpboxesop",
     "ListMcpboxesStatus": ".list_mcpboxesop",
+    "ListWebboxRecordsRequest": ".list_webbox_recordsop",
+    "ListWebboxRecordsRequestTypedDict": ".list_webbox_recordsop",
+    "ListWebboxRecordsResponse": ".list_webbox_recordsop",
+    "ListWebboxRecordsResponseTypedDict": ".list_webbox_recordsop",
     "ListWebboxSnapshotsRequest": ".list_webbox_snapshotsop",
     "ListWebboxSnapshotsRequestTypedDict": ".list_webbox_snapshotsop",
     "ListWebboxSnapshotsResponseResponse": ".list_webbox_snapshotsop",
@@ -944,6 +1014,8 @@ _dynamic_imports: dict[str, str] = {
     "ListAPIBoxesResponseTypedDict": ".listapiboxesresponse",
     "ListAPIBoxSnapshotsResponse": ".listapiboxsnapshotsresponse",
     "ListAPIBoxSnapshotsResponseTypedDict": ".listapiboxsnapshotsresponse",
+    "ListBoxRecordsResponse": ".listboxrecordsresponse",
+    "ListBoxRecordsResponseTypedDict": ".listboxrecordsresponse",
     "ListBoxStepsResponse": ".listboxstepsresponse",
     "ListBoxStepsResponseTypedDict": ".listboxstepsresponse",
     "ListCredentialsResponse": ".listcredentialsresponse",

@@ -11,6 +11,8 @@ Start Web Boxes from Web Box Snapshots. Each Web Box serves its Snapshot's web a
 * [delete](#delete) - Delete Web Box
 * [get](#get) - Get Web Box
 * [update](#update) - Update Web Box
+* [get_model](#get_model) - Get Web Box model
+* [list_records](#list_records) - List Web Box records
 * [save_snapshot](#save_snapshot) - Save Web Box as Snapshot
 * [start](#start) - Start Web Box
 * [list_steps](#list_steps) - List Web Box steps
@@ -232,6 +234,95 @@ with Continuous(
 | errors.APIError                   | 400, 401, 404, 408, 413, 415, 422 | application/problem+json          |
 | errors.APIError                   | 500, 503                          | application/problem+json          |
 | errors.ContinuousDefaultError     | 4XX, 5XX                          | \*/\*                             |
+
+## get_model
+
+Returns the schema of a running Web Box's data: its entities, each with its fields, key and record count, and the relations between them. It returns 409 webbox_stopped while the Web Box is not running.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="get-webbox-model" method="get" path="/v1/webbox/{id}/model" -->
+```python
+from continuous import Continuous
+import os
+
+
+with Continuous(
+    api_key_auth=os.getenv("CONTINUOUS_API_KEY_AUTH", ""),
+) as c_client:
+
+    res = c_client.webboxes.get_model(id="<id>")
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `id`                                                                | *str*                                                               | :heavy_check_mark:                                                  | Box ID.                                                             |
+| `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |
+
+### Response
+
+**[models.BoxModel](../../models/boxmodel.md)**
+
+### Errors
+
+| Error Type                    | Status Code                   | Content Type                  |
+| ----------------------------- | ----------------------------- | ----------------------------- |
+| errors.APIError               | 401, 404, 409                 | application/problem+json      |
+| errors.APIError               | 500, 503                      | application/problem+json      |
+| errors.ContinuousDefaultError | 4XX, 5XX                      | \*/\*                         |
+
+## list_records
+
+Lists the records of one entity of a running Web Box's model, in key order. Each record has the entity's fields. It returns 409 webbox_stopped while the Web Box is not running, and 409 webbox_rebuild_required when its runtime was built before records.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="list-webbox-records" method="get" path="/v1/webbox/{id}/records" -->
+```python
+from continuous import Continuous
+import os
+
+
+with Continuous(
+    api_key_auth=os.getenv("CONTINUOUS_API_KEY_AUTH", ""),
+) as c_client:
+
+    res = c_client.webboxes.list_records(id="<id>", entity="<value>", limit=50)
+
+    while res is not None:
+        # Handle items
+
+        res = res.next()
+
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `id`                                                                | *str*                                                               | :heavy_check_mark:                                                  | Box ID.                                                             |
+| `entity`                                                            | *str*                                                               | :heavy_check_mark:                                                  | Name of an entity of the Box's model.                               |
+| `cursor`                                                            | *Optional[str]*                                                     | :heavy_minus_sign:                                                  | Opaque next_cursor value from a previous page.                      |
+| `limit`                                                             | *Optional[int]*                                                     | :heavy_minus_sign:                                                  | Page size. Values below 1 use 50. Values above 200 use 200.         |
+| `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |
+
+### Response
+
+**[models.ListWebboxRecordsResponse](../../models/listwebboxrecordsresponse.md)**
+
+### Errors
+
+| Error Type                    | Status Code                   | Content Type                  |
+| ----------------------------- | ----------------------------- | ----------------------------- |
+| errors.APIError               | 400, 401, 404, 409, 422       | application/problem+json      |
+| errors.APIError               | 500, 503                      | application/problem+json      |
+| errors.ContinuousDefaultError | 4XX, 5XX                      | \*/\*                         |
 
 ## save_snapshot
 

@@ -23,7 +23,7 @@ class ListCredentialsRequest(BaseModel):
     limit: Annotated[
         Optional[int],
         FieldMetadata(query=QueryParamMetadata(style="form", explode=False)),
-    ] = None
+    ] = 50
     r"""Page size. Values below 1 use 50. Values above 200 use 200."""
 
     cursor: Annotated[
