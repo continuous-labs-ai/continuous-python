@@ -1,0 +1,10 @@
+# BoxModelRelation
+
+
+## Fields
+
+| Field                                                                                                | Type                                                                                                 | Required                                                                                             | Description                                                                                          |
+| ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `from_entity`                                                                                        | *str*                                                                                                | :heavy_check_mark:                                                                                   | The entity whose records refer to to_entity.                                                         |
+| `from_field`                                                                                         | *Nullable[str]*                                                                                      | :heavy_check_mark:                                                                                   | The field whose value names a record of to_entity, or null when from_entity is a child of to_entity. |
+| `to_entity`                                                                                          | *str*                                                                                                | :heavy_check_mark:                                                                                   | The entity referred to.                                                                              |

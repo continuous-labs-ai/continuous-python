@@ -215,6 +215,8 @@ with Continuous(
 * [delete](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxes/README.md#delete) - Delete API Box
 * [get](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxes/README.md#get) - Get API Box
 * [update](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxes/README.md#update) - Update API Box
+* [get_model](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxes/README.md#get_model) - Get API Box model
+* [list_records](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxes/README.md#list_records) - List API Box records
 * [save_snapshot](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxes/README.md#save_snapshot) - Save API Box as Snapshot
 * [start](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxes/README.md#start) - Start API Box
 * [list_steps](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxes/README.md#list_steps) - List API Box steps
@@ -270,6 +272,8 @@ with Continuous(
 * [delete](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/webboxes/README.md#delete) - Delete Web Box
 * [get](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/webboxes/README.md#get) - Get Web Box
 * [update](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/webboxes/README.md#update) - Update Web Box
+* [get_model](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/webboxes/README.md#get_model) - Get Web Box model
+* [list_records](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/webboxes/README.md#list_records) - List Web Box records
 * [save_snapshot](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/webboxes/README.md#save_snapshot) - Save Web Box as Snapshot
 * [start](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/webboxes/README.md#start) - Start Web Box
 * [list_steps](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/webboxes/README.md#list_steps) - List Web Box steps
