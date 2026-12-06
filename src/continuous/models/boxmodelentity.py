@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 from .boxmodelfield import BoxModelField, BoxModelFieldTypedDict
-from continuous.types import BaseModel
-from typing import List
-from typing_extensions import TypedDict
+from continuous.types import BaseModel, UNSET_SENTINEL
+from pydantic import model_serializer
+from typing import List, Optional
+from typing_extensions import NotRequired, TypedDict
 
 
 class BoxModelEntityTypedDict(TypedDict):
@@ -16,6 +17,8 @@ class BoxModelEntityTypedDict(TypedDict):
     r"""Entity name."""
     record_count: int
     r"""Number of records of the entity the Box holds."""
+    description: NotRequired[str]
+    r"""The first 500 characters of the entity's description: the service's contract's, or the build's where the contract states none. Absent when neither states one."""
 
 
 class BoxModelEntity(BaseModel):
@@ -30,3 +33,22 @@ class BoxModelEntity(BaseModel):
 
     record_count: int
     r"""Number of records of the entity the Box holds."""
+
+    description: Optional[str] = None
+    r"""The first 500 characters of the entity's description: the service's contract's, or the build's where the contract states none. Absent when neither states one."""
+
+    @model_serializer(mode="wrap")
+    def serialize_model(self, handler):
+        optional_fields = set(["description"])
+        serialized = handler(self)
+        m = {}
+
+        for n, f in type(self).model_fields.items():
+            k = f.alias or n
+            val = serialized.get(k, serialized.get(n))
+
+            if val != UNSET_SENTINEL:
+                if val is not None or k not in optional_fields:
+                    m[k] = val
+
+        return m
