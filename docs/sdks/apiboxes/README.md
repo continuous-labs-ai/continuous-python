@@ -13,6 +13,7 @@ Start API Boxes from API Box Snapshots. Each API Box serves its Snapshot's API a
 * [update](#update) - Update API Box
 * [get_model](#get_model) - Get API Box model
 * [list_records](#list_records) - List API Box records
+* [list_record_counts](#list_record_counts) - List API Box record counts
 * [save_snapshot](#save_snapshot) - Save API Box as Snapshot
 * [start](#start) - Start API Box
 * [list_steps](#list_steps) - List API Box steps
@@ -281,7 +282,7 @@ with Continuous(
 
 ## list_records
 
-Lists the records of one entity of a running API Box's model, in key order. Each record has the entity's fields. It returns 409 apibox_stopped while the API Box is not running, and 409 apibox_rebuild_required when its runtime was built before records.
+Lists the records of one entity of a running API Box's model, in key order. Each record has the entity's fields. It returns 409 apibox_stopped while the API Box is not running, and 409 apibox_rebuild_required when its Snapshot was built before the data model.
 
 ### Example Usage
 
@@ -323,6 +324,48 @@ with Continuous(
 | Error Type                    | Status Code                   | Content Type                  |
 | ----------------------------- | ----------------------------- | ----------------------------- |
 | errors.APIError               | 400, 401, 404, 409, 422       | application/problem+json      |
+| errors.APIError               | 500, 503                      | application/problem+json      |
+| errors.ContinuousDefaultError | 4XX, 5XX                      | \*/\*                         |
+
+## list_record_counts
+
+Returns how many records of each entity of its model a running API Box holds, in one reply. Its Snapshot's model gives the entities' fields and relations. It returns 409 apibox_stopped while the API Box is not running, and 409 apibox_rebuild_required when its Snapshot was built before the data model.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="list-apibox-record-counts" method="get" path="/v1/apibox/{id}/records/counts" -->
+```python
+from continuous import Continuous
+import os
+
+
+with Continuous(
+    api_key_auth=os.getenv("CONTINUOUS_API_KEY_AUTH", ""),
+) as c_client:
+
+    res = c_client.apiboxes.list_record_counts(id="<id>")
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `id`                                                                | *str*                                                               | :heavy_check_mark:                                                  | Box ID.                                                             |
+| `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |
+
+### Response
+
+**[models.BoxRecordCounts](../../models/boxrecordcounts.md)**
+
+### Errors
+
+| Error Type                    | Status Code                   | Content Type                  |
+| ----------------------------- | ----------------------------- | ----------------------------- |
+| errors.APIError               | 401, 404, 409                 | application/problem+json      |
 | errors.APIError               | 500, 503                      | application/problem+json      |
 | errors.ContinuousDefaultError | 4XX, 5XX                      | \*/\*                         |
 

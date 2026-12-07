@@ -13,6 +13,7 @@ Build API Box Snapshots from an OpenAPI, WSDL or GraphQL document, or use the ca
 * [update](#update) - Update API Box Snapshot
 * [cancel](#cancel) - Cancel API Box Snapshot build
 * [clone](#clone) - Clone API Box Snapshot
+* [get_model](#get_model) - Get API Box Snapshot model
 * [pause](#pause) - Pause API Box Snapshot build
 * [resume](#resume) - Resume API Box Snapshot build
 
@@ -338,6 +339,49 @@ with Continuous(
 | errors.APIError                             | 400, 401, 403, 404, 408, 409, 413, 415, 422 | application/problem+json                    |
 | errors.APIError                             | 500, 503                                    | application/problem+json                    |
 | errors.ContinuousDefaultError               | 4XX, 5XX                                    | \*/\*                                       |
+
+## get_model
+
+Returns the schema of the data a ready Snapshot's API Boxes hold: its entities, each with its fields and key, and the relations between them. No API Box needs to run; GET /v1/apibox/{id}/records/counts lists a running API Box's record counts. A Snapshot that is not ready returns 409, and one built before the data model returns 409 apibox_rebuild_required.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="get-apibox-snapshot-model" method="get" path="/v1/apibox-snapshots/{id}/model" -->
+```python
+from continuous import Continuous
+import os
+
+
+with Continuous(
+    api_key_auth=os.getenv("CONTINUOUS_API_KEY_AUTH", ""),
+) as c_client:
+
+    res = c_client.apibox_snapshots.get_model(id="<id>")
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                                             | Type                                                                                  | Required                                                                              | Description                                                                           |
+| ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| `id`                                                                                  | *str*                                                                                 | :heavy_check_mark:                                                                    | Snapshot ID.                                                                          |
+| `if_none_match`                                                                       | *Optional[str]*                                                                       | :heavy_minus_sign:                                                                    | ETags of copies the client holds. When one matches, the response is 304 with no body. |
+| `retries`                                                                             | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                      | :heavy_minus_sign:                                                                    | Configuration to override the default retry behavior of the client.                   |
+
+### Response
+
+**[models.GetApiboxSnapshotModelResponse](../../models/getapiboxsnapshotmodelresponse.md)**
+
+### Errors
+
+| Error Type                    | Status Code                   | Content Type                  |
+| ----------------------------- | ----------------------------- | ----------------------------- |
+| errors.APIError               | 401, 404, 409                 | application/problem+json      |
+| errors.APIError               | 500, 503                      | application/problem+json      |
+| errors.ContinuousDefaultError | 4XX, 5XX                      | \*/\*                         |
 
 ## pause
 
