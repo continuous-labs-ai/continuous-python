@@ -23,6 +23,8 @@ class ListApiboxesRequestTypedDict(TypedDict):
     r"""Only API Boxes with this status."""
     snapshot_id: NotRequired[str]
     r"""Only API Boxes started from this Snapshot."""
+    metadata: NotRequired[str]
+    r"""Only API Boxes whose metadata contains this JSON object, for example {\"team\":\"payments\"}. A key matches when its value is equal; a nested object matches when it contains the given keys."""
     limit: NotRequired[int]
     r"""Page size. Values below 1 use 50. Values above 200 use 200."""
     cursor: NotRequired[str]
@@ -44,6 +46,12 @@ class ListApiboxesRequest(BaseModel):
     ] = None
     r"""Only API Boxes started from this Snapshot."""
 
+    metadata: Annotated[
+        Optional[str],
+        FieldMetadata(query=QueryParamMetadata(style="form", explode=False)),
+    ] = None
+    r"""Only API Boxes whose metadata contains this JSON object, for example {\"team\":\"payments\"}. A key matches when its value is equal; a nested object matches when it contains the given keys."""
+
     limit: Annotated[
         Optional[int],
         FieldMetadata(query=QueryParamMetadata(style="form", explode=False)),
@@ -64,7 +72,9 @@ class ListApiboxesRequest(BaseModel):
 
     @model_serializer(mode="wrap")
     def serialize_model(self, handler):
-        optional_fields = set(["status", "snapshot_id", "limit", "cursor", "deleted"])
+        optional_fields = set(
+            ["status", "snapshot_id", "metadata", "limit", "cursor", "deleted"]
+        )
         serialized = handler(self)
         m = {}
 
