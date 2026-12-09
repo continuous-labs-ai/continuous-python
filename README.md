@@ -216,7 +216,6 @@ with Continuous(
 * [delete](docs/sdks/apiboxes/README.md#delete) - Delete API Box
 * [get](docs/sdks/apiboxes/README.md#get) - Get API Box
 * [update](docs/sdks/apiboxes/README.md#update) - Update API Box
-* [get_model](docs/sdks/apiboxes/README.md#get_model) - Get API Box model
 * [list_records](docs/sdks/apiboxes/README.md#list_records) - List API Box records
 * [list_record_counts](docs/sdks/apiboxes/README.md#list_record_counts) - List API Box record counts
 * [save_snapshot](docs/sdks/apiboxes/README.md#save_snapshot) - Save API Box as Snapshot
@@ -275,7 +274,6 @@ with Continuous(
 * [delete](docs/sdks/webboxes/README.md#delete) - Delete Web Box
 * [get](docs/sdks/webboxes/README.md#get) - Get Web Box
 * [update](docs/sdks/webboxes/README.md#update) - Update Web Box
-* [get_model](docs/sdks/webboxes/README.md#get_model) - Get Web Box model
 * [list_records](docs/sdks/webboxes/README.md#list_records) - List Web Box records
 * [list_record_counts](docs/sdks/webboxes/README.md#list_record_counts) - List Web Box record counts
 * [save_snapshot](docs/sdks/webboxes/README.md#save_snapshot) - Save Web Box as Snapshot

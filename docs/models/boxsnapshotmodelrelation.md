@@ -1,4 +1,4 @@
-# BoxModelRelation
+# BoxSnapshotModelRelation
 
 
 ## Fields

@@ -18,6 +18,7 @@ class Mcpboxes(BaseSDK):
         *,
         status: Optional[models.ListMcpboxesStatus] = None,
         snapshot_id: Optional[str] = None,
+        metadata: Optional[str] = None,
         limit: Optional[int] = 50,
         cursor: Optional[str] = None,
         deleted: Optional[bool] = None,
@@ -32,6 +33,7 @@ class Mcpboxes(BaseSDK):
 
         :param status: Only MCP Boxes with this status.
         :param snapshot_id: Only MCP Boxes that serve this Snapshot.
+        :param metadata: Only MCP Boxes whose metadata contains this JSON object, for example {\"team\":\"payments\"}. A key matches when its value is equal; a nested object matches when it contains the given keys.
         :param limit: Page size. Values below 1 use 50. Values above 200 use 200.
         :param cursor: Opaque next_cursor value from a previous page.
         :param deleted: List only the MCP Boxes deleted in the last 14 days, each with when it was deleted, in place of those not deleted.
@@ -53,6 +55,7 @@ class Mcpboxes(BaseSDK):
         request = models.ListMcpboxesRequest(
             status=status,
             snapshot_id=snapshot_id,
+            metadata=metadata,
             limit=limit,
             cursor=cursor,
             deleted=deleted,
@@ -119,6 +122,7 @@ class Mcpboxes(BaseSDK):
             return self.list(
                 status=status,
                 snapshot_id=snapshot_id,
+                metadata=metadata,
                 limit=limit,
                 cursor=next_cursor,
                 deleted=deleted,
@@ -160,6 +164,7 @@ class Mcpboxes(BaseSDK):
         *,
         status: Optional[models.ListMcpboxesStatus] = None,
         snapshot_id: Optional[str] = None,
+        metadata: Optional[str] = None,
         limit: Optional[int] = 50,
         cursor: Optional[str] = None,
         deleted: Optional[bool] = None,
@@ -174,6 +179,7 @@ class Mcpboxes(BaseSDK):
 
         :param status: Only MCP Boxes with this status.
         :param snapshot_id: Only MCP Boxes that serve this Snapshot.
+        :param metadata: Only MCP Boxes whose metadata contains this JSON object, for example {\"team\":\"payments\"}. A key matches when its value is equal; a nested object matches when it contains the given keys.
         :param limit: Page size. Values below 1 use 50. Values above 200 use 200.
         :param cursor: Opaque next_cursor value from a previous page.
         :param deleted: List only the MCP Boxes deleted in the last 14 days, each with when it was deleted, in place of those not deleted.
@@ -195,6 +201,7 @@ class Mcpboxes(BaseSDK):
         request = models.ListMcpboxesRequest(
             status=status,
             snapshot_id=snapshot_id,
+            metadata=metadata,
             limit=limit,
             cursor=cursor,
             deleted=deleted,
@@ -264,6 +271,7 @@ class Mcpboxes(BaseSDK):
             return self.list_async(
                 status=status,
                 snapshot_id=snapshot_id,
+                metadata=metadata,
                 limit=limit,
                 cursor=next_cursor,
                 deleted=deleted,

@@ -6,7 +6,7 @@ from pydantic import model_serializer
 from typing_extensions import TypedDict
 
 
-class BoxModelRelationTypedDict(TypedDict):
+class BoxSnapshotModelRelationTypedDict(TypedDict):
     from_entity: str
     r"""The entity whose records refer to to_entity."""
     from_field: Nullable[str]
@@ -15,7 +15,7 @@ class BoxModelRelationTypedDict(TypedDict):
     r"""The entity referred to."""
 
 
-class BoxModelRelation(BaseModel):
+class BoxSnapshotModelRelation(BaseModel):
     from_entity: str
     r"""The entity whose records refer to to_entity."""
 
