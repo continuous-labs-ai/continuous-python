@@ -18,6 +18,7 @@ if TYPE_CHECKING:
     from .boxerror import BoxError, BoxErrorCode, BoxErrorTypedDict
     from .boxrecordcount import BoxRecordCount, BoxRecordCountTypedDict
     from .boxrecordcounts import BoxRecordCounts, BoxRecordCountsTypedDict
+    from .boxrecordsimport import BoxRecordsImport, BoxRecordsImportTypedDict
     from .boxsnapshotmodel import BoxSnapshotModel, BoxSnapshotModelTypedDict
     from .boxsnapshotmodelentity import (
         BoxSnapshotModelEntity,
@@ -228,6 +229,20 @@ if TYPE_CHECKING:
         GetWebBoxResponseStatus,
         GetWebBoxResponseTypedDict,
     )
+    from .import_apibox_recordsop import (
+        ImportApiboxRecordsRequest,
+        ImportApiboxRecordsRequestTypedDict,
+    )
+    from .import_webbox_recordsop import (
+        ImportWebboxRecordsRequest,
+        ImportWebboxRecordsRequestTypedDict,
+    )
+    from .importboxrecordsrequest import (
+        ImportBoxRecordsRequest,
+        ImportBoxRecordsRequestTypedDict,
+        Mode,
+    )
+    from .importrecordstime import ImportRecordsTime, ImportRecordsTimeTypedDict
     from .limitation import Limitation, LimitationTypedDict
     from .list_apibox_record_countsop import (
         ListApiboxRecordCountsRequest,
@@ -369,6 +384,8 @@ if TYPE_CHECKING:
         PauseWebboxSnapshotRequest,
         PauseWebboxSnapshotRequestTypedDict,
     )
+    from .recordissue import RecordIssue, RecordIssueTypedDict
+    from .recordsrefusal import RecordsRefusal, RecordsRefusalTypedDict
     from .resume_apibox_snapshotop import (
         ResumeApiboxSnapshotRequest,
         ResumeApiboxSnapshotRequestTypedDict,
@@ -499,6 +516,8 @@ __all__ = [
     "BoxRecordCountTypedDict",
     "BoxRecordCounts",
     "BoxRecordCountsTypedDict",
+    "BoxRecordsImport",
+    "BoxRecordsImportTypedDict",
     "BoxSnapshotModel",
     "BoxSnapshotModelEntity",
     "BoxSnapshotModelEntityTypedDict",
@@ -647,6 +666,14 @@ __all__ = [
     "GetWebboxSnapshotModelResponseTypedDict",
     "GetWebboxSnapshotRequest",
     "GetWebboxSnapshotRequestTypedDict",
+    "ImportApiboxRecordsRequest",
+    "ImportApiboxRecordsRequestTypedDict",
+    "ImportBoxRecordsRequest",
+    "ImportBoxRecordsRequestTypedDict",
+    "ImportRecordsTime",
+    "ImportRecordsTimeTypedDict",
+    "ImportWebboxRecordsRequest",
+    "ImportWebboxRecordsRequestTypedDict",
     "Kind",
     "Limitation",
     "LimitationTypedDict",
@@ -735,6 +762,7 @@ __all__ = [
     "MCPBoxSnapshotTypedDict",
     "MCPBoxStatus",
     "MCPBoxTypedDict",
+    "Mode",
     "PauseApiboxSnapshotRequest",
     "PauseApiboxSnapshotRequestTypedDict",
     "PauseMcpboxSnapshotRequest",
@@ -742,6 +770,10 @@ __all__ = [
     "PauseWebboxSnapshotRequest",
     "PauseWebboxSnapshotRequestTypedDict",
     "Reason",
+    "RecordIssue",
+    "RecordIssueTypedDict",
+    "RecordsRefusal",
+    "RecordsRefusalTypedDict",
     "Reference",
     "ResumeApiboxSnapshotRequest",
     "ResumeApiboxSnapshotRequestTypedDict",
@@ -845,6 +877,8 @@ _dynamic_imports: dict[str, str] = {
     "BoxRecordCountTypedDict": ".boxrecordcount",
     "BoxRecordCounts": ".boxrecordcounts",
     "BoxRecordCountsTypedDict": ".boxrecordcounts",
+    "BoxRecordsImport": ".boxrecordsimport",
+    "BoxRecordsImportTypedDict": ".boxrecordsimport",
     "BoxSnapshotModel": ".boxsnapshotmodel",
     "BoxSnapshotModelTypedDict": ".boxsnapshotmodel",
     "BoxSnapshotModelEntity": ".boxsnapshotmodelentity",
@@ -998,6 +1032,15 @@ _dynamic_imports: dict[str, str] = {
     "GetWebBoxResponse": ".getwebboxresponse",
     "GetWebBoxResponseStatus": ".getwebboxresponse",
     "GetWebBoxResponseTypedDict": ".getwebboxresponse",
+    "ImportApiboxRecordsRequest": ".import_apibox_recordsop",
+    "ImportApiboxRecordsRequestTypedDict": ".import_apibox_recordsop",
+    "ImportWebboxRecordsRequest": ".import_webbox_recordsop",
+    "ImportWebboxRecordsRequestTypedDict": ".import_webbox_recordsop",
+    "ImportBoxRecordsRequest": ".importboxrecordsrequest",
+    "ImportBoxRecordsRequestTypedDict": ".importboxrecordsrequest",
+    "Mode": ".importboxrecordsrequest",
+    "ImportRecordsTime": ".importrecordstime",
+    "ImportRecordsTimeTypedDict": ".importrecordstime",
     "Limitation": ".limitation",
     "LimitationTypedDict": ".limitation",
     "ListApiboxRecordCountsRequest": ".list_apibox_record_countsop",
@@ -1091,6 +1134,10 @@ _dynamic_imports: dict[str, str] = {
     "PauseMcpboxSnapshotRequestTypedDict": ".pause_mcpbox_snapshotop",
     "PauseWebboxSnapshotRequest": ".pause_webbox_snapshotop",
     "PauseWebboxSnapshotRequestTypedDict": ".pause_webbox_snapshotop",
+    "RecordIssue": ".recordissue",
+    "RecordIssueTypedDict": ".recordissue",
+    "RecordsRefusal": ".recordsrefusal",
+    "RecordsRefusalTypedDict": ".recordsrefusal",
     "ResumeApiboxSnapshotRequest": ".resume_apibox_snapshotop",
     "ResumeApiboxSnapshotRequestTypedDict": ".resume_apibox_snapshotop",
     "ResumeMcpboxSnapshotRequest": ".resume_mcpbox_snapshotop",

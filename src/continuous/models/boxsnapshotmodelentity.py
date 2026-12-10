@@ -17,6 +17,8 @@ class BoxSnapshotModelEntityTypedDict(TypedDict):
     r"""Entity name."""
     description: NotRequired[str]
     r"""The first 500 characters of the entity's description: the service's contract's, or the build's where the contract states none. Absent when neither states one."""
+    injectable: NotRequired[bool]
+    r"""Whether an import can write the entity's records: false where its build cannot write them back. Absent for a Snapshot whose build did not record it; build on the Snapshot to add it."""
 
 
 class BoxSnapshotModelEntity(BaseModel):
@@ -32,9 +34,12 @@ class BoxSnapshotModelEntity(BaseModel):
     description: Optional[str] = None
     r"""The first 500 characters of the entity's description: the service's contract's, or the build's where the contract states none. Absent when neither states one."""
 
+    injectable: Optional[bool] = None
+    r"""Whether an import can write the entity's records: false where its build cannot write them back. Absent for a Snapshot whose build did not record it; build on the Snapshot to add it."""
+
     @model_serializer(mode="wrap")
     def serialize_model(self, handler):
-        optional_fields = set(["description"])
+        optional_fields = set(["description", "injectable"])
         serialized = handler(self)
         m = {}
 

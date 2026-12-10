@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 from continuous.errors import ContinuousError
-from continuous.models import specificationvalidation as models_specificationvalidation
+from continuous.models import (
+    recordsrefusal as models_recordsrefusal,
+    specificationvalidation as models_specificationvalidation,
+)
 from continuous.types import BaseModel, Nullable
 from dataclasses import dataclass, field
 import httpx
@@ -14,6 +17,7 @@ class APIErrorData(BaseModel):
     r"""Stable machine-readable error code."""
     detail: str
     r"""Safe human-readable error detail."""
+    records: Nullable[models_recordsrefusal.RecordsRefusal]
     validation: Nullable[models_specificationvalidation.SpecificationValidation]
 
 

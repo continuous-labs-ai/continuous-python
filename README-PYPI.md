@@ -217,6 +217,7 @@ with Continuous(
 * [get](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxes/README.md#get) - Get API Box
 * [update](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxes/README.md#update) - Update API Box
 * [list_records](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxes/README.md#list_records) - List API Box records
+* [import_records](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxes/README.md#import_records) - Import API Box records
 * [list_record_counts](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxes/README.md#list_record_counts) - List API Box record counts
 * [save_snapshot](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxes/README.md#save_snapshot) - Save API Box as Snapshot
 * [start](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxes/README.md#start) - Start API Box
@@ -275,6 +276,7 @@ with Continuous(
 * [get](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/webboxes/README.md#get) - Get Web Box
 * [update](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/webboxes/README.md#update) - Update Web Box
 * [list_records](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/webboxes/README.md#list_records) - List Web Box records
+* [import_records](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/webboxes/README.md#import_records) - Import Web Box records
 * [list_record_counts](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/webboxes/README.md#list_record_counts) - List Web Box record counts
 * [save_snapshot](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/webboxes/README.md#save_snapshot) - Save Web Box as Snapshot
 * [start](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/webboxes/README.md#start) - Start Web Box
@@ -432,6 +434,7 @@ with Continuous(
         if isinstance(e, errors.APIError):
             print(e.data.code)  # str
             print(e.data.detail)  # str
+            print(e.data.records)  # Nullable[models.RecordsRefusal]
             print(e.data.validation)  # Nullable[models.SpecificationValidation]
 ```
 

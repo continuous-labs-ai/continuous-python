@@ -719,3 +719,13 @@ Based on:
 - [python v0.8.3] .
 ### Releases
 - [PyPI v0.8.3] https://pypi.org/project/continuous-labs/0.8.3 - .
+
+## 2026-12-10 00:14:46
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.796.4 (2.935.1) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [python v0.8.4] .
+### Releases
+- [PyPI v0.8.4] https://pypi.org/project/continuous-labs/0.8.4 - .
