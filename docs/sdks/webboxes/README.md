@@ -12,6 +12,7 @@ Start Web Boxes from Web Box Snapshots. Each Web Box serves its Snapshot's web a
 * [get](#get) - Get Web Box
 * [update](#update) - Update Web Box
 * [list_records](#list_records) - List Web Box records
+* [import_records](#import_records) - Import Web Box records
 * [list_record_counts](#list_record_counts) - List Web Box record counts
 * [save_snapshot](#save_snapshot) - Save Web Box as Snapshot
 * [start](#start) - Start Web Box
@@ -282,6 +283,53 @@ with Continuous(
 | errors.APIError               | 400, 401, 404, 409, 422       | application/problem+json      |
 | errors.APIError               | 500, 503                      | application/problem+json      |
 | errors.ContinuousDefaultError | 4XX, 5XX                      | \*/\*                         |
+
+## import_records
+
+Imports records into a running Web Box's model, as one step labelled Import records. Every record is checked against its Snapshot's model first: its fields and their types and allowed values, its key, and each relation, which names a record of the import or of the Web Box. A refused record writes nothing and returns 422 validation with each problem by JSON pointer in records.issues. An entity whose model marks it injectable false cannot be imported. It returns 409 webbox_stopped while the Web Box is not running, 409 webbox_rebuild_required when its Snapshot was built before the data model or its runtime cannot import, 409 webbox_customer_hosted when it is served at an edge that cannot import yet, such as one in its workspace's own cloud, and 413 payload_too_large for an import over 16 MiB while the Web Box is served at its environment's edge.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="import-webbox-records" method="post" path="/v1/webbox/{id}/records" example="bad_request_body" -->
+```python
+from continuous import Continuous
+import os
+
+
+with Continuous(
+    api_key_auth=os.getenv("CONTINUOUS_API_KEY_AUTH", ""),
+) as c_client:
+
+    res = c_client.webboxes.import_records(id="<id>", entities={
+
+    })
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                                                                                                                        | Type                                                                                                                                                                                                                                                                             | Required                                                                                                                                                                                                                                                                         | Description                                                                                                                                                                                                                                                                      |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`                                                                                                                                                                                                                                                                             | *str*                                                                                                                                                                                                                                                                            | :heavy_check_mark:                                                                                                                                                                                                                                                               | Box ID.                                                                                                                                                                                                                                                                          |
+| `entities`                                                                                                                                                                                                                                                                       | Dict[str, List[Dict[str, *Any*]]]                                                                                                                                                                                                                                                | :heavy_check_mark:                                                                                                                                                                                                                                                               | Each entity's records, by entity name, at most 1000 of each, in the form the entity's model gives and its records list.                                                                                                                                                          |
+| `mode`                                                                                                                                                                                                                                                                           | [Optional[models.Mode]](../../models/mode.md)                                                                                                                                                                                                                                    | :heavy_minus_sign:                                                                                                                                                                                                                                                               | merge, the default, writes each record in place of the record of its key and keeps the others; replace first removes every record of each entity the import names. An import that would remove the record of the Box's default actor is refused, unless it includes that record. |
+| `time`                                                                                                                                                                                                                                                                           | [Optional[models.ImportRecordsTime]](../../models/importrecordstime.md)                                                                                                                                                                                                          | :heavy_minus_sign:                                                                                                                                                                                                                                                               | N/A                                                                                                                                                                                                                                                                              |
+| `retries`                                                                                                                                                                                                                                                                        | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                                                                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                                                                                                                               | Configuration to override the default retry behavior of the client.                                                                                                                                                                                                              |
+
+### Response
+
+**[models.BoxRecordsImport](../../models/boxrecordsimport.md)**
+
+### Errors
+
+| Error Type                             | Status Code                            | Content Type                           |
+| -------------------------------------- | -------------------------------------- | -------------------------------------- |
+| errors.APIError                        | 400, 401, 404, 408, 409, 413, 415, 422 | application/problem+json               |
+| errors.APIError                        | 500, 503                               | application/problem+json               |
+| errors.ContinuousDefaultError          | 4XX, 5XX                               | \*/\*                                  |
 
 ## list_record_counts
 

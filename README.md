@@ -217,6 +217,7 @@ with Continuous(
 * [get](docs/sdks/apiboxes/README.md#get) - Get API Box
 * [update](docs/sdks/apiboxes/README.md#update) - Update API Box
 * [list_records](docs/sdks/apiboxes/README.md#list_records) - List API Box records
+* [import_records](docs/sdks/apiboxes/README.md#import_records) - Import API Box records
 * [list_record_counts](docs/sdks/apiboxes/README.md#list_record_counts) - List API Box record counts
 * [save_snapshot](docs/sdks/apiboxes/README.md#save_snapshot) - Save API Box as Snapshot
 * [start](docs/sdks/apiboxes/README.md#start) - Start API Box
@@ -275,6 +276,7 @@ with Continuous(
 * [get](docs/sdks/webboxes/README.md#get) - Get Web Box
 * [update](docs/sdks/webboxes/README.md#update) - Update Web Box
 * [list_records](docs/sdks/webboxes/README.md#list_records) - List Web Box records
+* [import_records](docs/sdks/webboxes/README.md#import_records) - Import Web Box records
 * [list_record_counts](docs/sdks/webboxes/README.md#list_record_counts) - List Web Box record counts
 * [save_snapshot](docs/sdks/webboxes/README.md#save_snapshot) - Save Web Box as Snapshot
 * [start](docs/sdks/webboxes/README.md#start) - Start Web Box
@@ -432,6 +434,7 @@ with Continuous(
         if isinstance(e, errors.APIError):
             print(e.data.code)  # str
             print(e.data.detail)  # str
+            print(e.data.records)  # Nullable[models.RecordsRefusal]
             print(e.data.validation)  # Nullable[models.SpecificationValidation]
 ```
 
