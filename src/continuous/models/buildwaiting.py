@@ -8,7 +8,7 @@ from typing import List, Literal, Union
 from typing_extensions import TypedDict
 
 
-Type = Union[
+BuildWaitingType = Union[
     Literal[
         "live_credentials",
         "live_rate_limit",
@@ -30,7 +30,7 @@ class BuildWaitingTypedDict(TypedDict):
     r"""Why the build waits: for live_credentials, the status and detail of the live reply that rejected the build's credentials; for live_rate_limit, of the reply that rate limited its calls; for unavailable, what the build could not reach. It is written for debugging; user_message is the message for the requester."""
     since: datetime
     r"""When the build started waiting."""
-    type: Type
+    type: BuildWaitingType
     r"""live_credentials while the build waits for the credentials it names to be refreshed; live_rate_limit while it waits for the live system's rate limit to reset; unavailable while it waits for a service it could not reach, such as its live system or its model or sandbox provider; time_limit while it waits for a resume that adds time with add_seconds; paused while it waits for a resume after its resource's pause operation."""
     user_message: Nullable[str]
     r"""One or two plain sentences for the requester on why the build waits and what to do, from the build's agent or the platform. Null for a wait from before builds wrote them, or one the agent reported without them. At most 4096 UTF-8 bytes."""
@@ -49,7 +49,7 @@ class BuildWaiting(BaseModel):
     since: datetime
     r"""When the build started waiting."""
 
-    type: Type
+    type: BuildWaitingType
     r"""live_credentials while the build waits for the credentials it names to be refreshed; live_rate_limit while it waits for the live system's rate limit to reset; unavailable while it waits for a service it could not reach, such as its live system or its model or sandbox provider; time_limit while it waits for a resume that adds time with add_seconds; paused while it waits for a resume after its resource's pause operation."""
 
     user_message: Nullable[str]

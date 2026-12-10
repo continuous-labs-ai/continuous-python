@@ -17,6 +17,8 @@ import weakref
 if TYPE_CHECKING:
     from continuous.apibox_snapshots import ApiboxSnapshots
     from continuous.apiboxes import Apiboxes
+    from continuous.cloudbox_snapshots import CloudboxSnapshots
+    from continuous.cloudboxes import Cloudboxes
     from continuous.credentials import Credentials
     from continuous.mcpbox_snapshots import McpboxSnapshots
     from continuous.mcpboxes import Mcpboxes
@@ -25,12 +27,16 @@ if TYPE_CHECKING:
 
 
 class Continuous(BaseSDK):
-    r"""Continuous API: Start API Boxes, Web Boxes and MCP Boxes from Snapshots. Authenticate every request with an API key sent as a Bearer token."""
+    r"""Continuous API: Start API Boxes, Web Boxes, MCP Boxes and Cloud Boxes from Snapshots. Authenticate every request with an API key sent as a Bearer token."""
 
     apiboxes: "Apiboxes"
     r"""Start API Boxes from API Box Snapshots. Each API Box serves its Snapshot's API at its own endpoint, with its own state, in real time. Stop, start and delete them."""
     apibox_snapshots: "ApiboxSnapshots"
     r"""Build API Box Snapshots from an OpenAPI, WSDL or GraphQL document, or use the catalog's. API Boxes start from a ready Snapshot."""
+    cloudboxes: "Cloudboxes"
+    r"""Create Cloud Boxes from Cloud Box Snapshots. Each Cloud Box is an AWS-compatible environment with its own state, reached with standard AWS tools. Stop, start and delete them."""
+    cloudbox_snapshots: "CloudboxSnapshots"
+    r"""Save a Cloud Box's state as a Cloud Box Snapshot, or use the catalog's. Cloud Boxes start from a ready Snapshot."""
     credentials: "Credentials"
     r"""Store connections to real systems: a base URL, the header that carries the credential, and its value. The API never returns a value."""
     mcpboxes: "Mcpboxes"
@@ -44,6 +50,8 @@ class Continuous(BaseSDK):
     _sub_sdk_map = {
         "apiboxes": ("continuous.apiboxes", "Apiboxes"),
         "apibox_snapshots": ("continuous.apibox_snapshots", "ApiboxSnapshots"),
+        "cloudboxes": ("continuous.cloudboxes", "Cloudboxes"),
+        "cloudbox_snapshots": ("continuous.cloudbox_snapshots", "CloudboxSnapshots"),
         "credentials": ("continuous.credentials", "Credentials"),
         "mcpboxes": ("continuous.mcpboxes", "Mcpboxes"),
         "mcpbox_snapshots": ("continuous.mcpbox_snapshots", "McpboxSnapshots"),

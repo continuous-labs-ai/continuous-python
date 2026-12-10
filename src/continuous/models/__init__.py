@@ -51,7 +51,7 @@ if TYPE_CHECKING:
         BuildResearchStatus,
         BuildResearchTypedDict,
     )
-    from .buildwaiting import BuildWaiting, BuildWaitingTypedDict, Type
+    from .buildwaiting import BuildWaiting, BuildWaitingType, BuildWaitingTypedDict
     from .buildwebboxsnapshotrequest import (
         BuildWebBoxSnapshotRequest,
         BuildWebBoxSnapshotRequestModel,
@@ -85,6 +85,33 @@ if TYPE_CHECKING:
         CloneBoxSnapshotRequest,
         CloneBoxSnapshotRequestTypedDict,
     )
+    from .cloudbox import CloudBox, CloudBoxStatus, CloudBoxType, CloudBoxTypedDict
+    from .cloudboxconnection import (
+        CloudBoxConnection,
+        CloudBoxConnectionTypedDict,
+        UnknownCloudBoxConnection,
+    )
+    from .cloudboxconnectionaws import (
+        CloudBoxConnectionAWS,
+        CloudBoxConnectionAWSTypedDict,
+    )
+    from .cloudboxerror import CloudBoxError, CloudBoxErrorCode, CloudBoxErrorTypedDict
+    from .cloudboxpublicaddress import (
+        CloudBoxPublicAddress,
+        CloudBoxPublicAddressTypedDict,
+    )
+    from .cloudboxsnapshot import (
+        CloudBoxSnapshot,
+        CloudBoxSnapshotSource,
+        CloudBoxSnapshotStatus,
+        CloudBoxSnapshotType,
+        CloudBoxSnapshotTypedDict,
+    )
+    from .cloudboxsnapshoterror import (
+        CloudBoxSnapshotError,
+        CloudBoxSnapshotErrorCode,
+        CloudBoxSnapshotErrorTypedDict,
+    )
     from .create_apibox_snapshotop import (
         CreateApiboxSnapshotDocument,
         CreateApiboxSnapshotDocumentTypedDict,
@@ -100,6 +127,10 @@ if TYPE_CHECKING:
     from .create_apiboxop import (
         CreateApiboxRequestRequest,
         CreateApiboxRequestRequestTypedDict,
+    )
+    from .create_cloudboxop import (
+        CreateCloudboxRequestRequest,
+        CreateCloudboxRequestRequestTypedDict,
     )
     from .create_credentialop import (
         CreateCredentialRequestRequest,
@@ -138,6 +169,14 @@ if TYPE_CHECKING:
         CreateAPIBoxResponse,
         CreateAPIBoxResponseTypedDict,
     )
+    from .createcloudboxrequest import (
+        CreateCloudBoxRequest,
+        CreateCloudBoxRequestTypedDict,
+    )
+    from .createcloudboxresponse import (
+        CreateCloudBoxResponse,
+        CreateCloudBoxResponseTypedDict,
+    )
     from .createcredentialrequest import (
         CreateCredentialRequest,
         CreateCredentialRequestTypedDict,
@@ -172,6 +211,11 @@ if TYPE_CHECKING:
         DeleteApiboxSnapshotRequestTypedDict,
     )
     from .delete_apiboxop import DeleteApiboxRequest, DeleteApiboxRequestTypedDict
+    from .delete_cloudbox_snapshotop import (
+        DeleteCloudboxSnapshotRequest,
+        DeleteCloudboxSnapshotRequestTypedDict,
+    )
+    from .delete_cloudboxop import DeleteCloudboxRequest, DeleteCloudboxRequestTypedDict
     from .delete_credentialop import (
         DeleteCredentialRequest,
         DeleteCredentialRequestTypedDict,
@@ -197,6 +241,11 @@ if TYPE_CHECKING:
         GetApiboxSnapshotRequestTypedDict,
     )
     from .get_apiboxop import GetApiboxRequest, GetApiboxRequestTypedDict
+    from .get_cloudbox_snapshotop import (
+        GetCloudboxSnapshotRequest,
+        GetCloudboxSnapshotRequestTypedDict,
+    )
+    from .get_cloudboxop import GetCloudboxRequest, GetCloudboxRequestTypedDict
     from .get_credentialop import GetCredentialRequest, GetCredentialRequestTypedDict
     from .get_mcpbox_snapshotop import (
         GetMcpboxSnapshotRequest,
@@ -218,6 +267,12 @@ if TYPE_CHECKING:
         GetAPIBoxResponse,
         GetAPIBoxResponseStatus,
         GetAPIBoxResponseTypedDict,
+    )
+    from .getcloudboxresponse import (
+        GetCloudBoxResponse,
+        GetCloudBoxResponseStatus,
+        GetCloudBoxResponseType,
+        GetCloudBoxResponseTypedDict,
     )
     from .getmcpboxresponse import (
         GetMCPBoxResponse,
@@ -274,6 +329,25 @@ if TYPE_CHECKING:
         ListApiboxesResponseResponse,
         ListApiboxesResponseResponseTypedDict,
         ListApiboxesStatus,
+    )
+    from .list_cloudbox_public_addressesop import (
+        ListCloudboxPublicAddressesRequest,
+        ListCloudboxPublicAddressesRequestTypedDict,
+    )
+    from .list_cloudbox_snapshotsop import (
+        ListCloudboxSnapshotsRequest,
+        ListCloudboxSnapshotsRequestTypedDict,
+        ListCloudboxSnapshotsResponseResponse,
+        ListCloudboxSnapshotsResponseResponseTypedDict,
+        ListCloudboxSnapshotsSource,
+        ListCloudboxSnapshotsStatus,
+    )
+    from .list_cloudboxesop import (
+        ListCloudboxesRequest,
+        ListCloudboxesRequestTypedDict,
+        ListCloudboxesResponseResponse,
+        ListCloudboxesResponseResponseTypedDict,
+        ListCloudboxesStatus,
     )
     from .list_credentialsop import (
         ListCredentialsRequest,
@@ -343,6 +417,18 @@ if TYPE_CHECKING:
         ListBoxStepsResponse,
         ListBoxStepsResponseTypedDict,
     )
+    from .listcloudboxesresponse import (
+        ListCloudBoxesResponse,
+        ListCloudBoxesResponseTypedDict,
+    )
+    from .listcloudboxpublicaddressesresponse import (
+        ListCloudBoxPublicAddressesResponse,
+        ListCloudBoxPublicAddressesResponseTypedDict,
+    )
+    from .listcloudboxsnapshotsresponse import (
+        ListCloudBoxSnapshotsResponse,
+        ListCloudBoxSnapshotsResponseTypedDict,
+    )
     from .listcredentialsresponse import (
         ListCredentialsResponse,
         ListCredentialsResponseTypedDict,
@@ -403,6 +489,10 @@ if TYPE_CHECKING:
         SaveApiboxSnapshotRequest,
         SaveApiboxSnapshotRequestTypedDict,
     )
+    from .save_cloudbox_snapshotop import (
+        SaveCloudboxSnapshotRequest,
+        SaveCloudboxSnapshotRequestTypedDict,
+    )
     from .save_mcpbox_snapshotop import (
         SaveMcpboxSnapshotRequest,
         SaveMcpboxSnapshotRequestTypedDict,
@@ -432,9 +522,11 @@ if TYPE_CHECKING:
         SpecificationWarningTypedDict,
     )
     from .start_apiboxop import StartApiboxRequest, StartApiboxRequestTypedDict
+    from .start_cloudboxop import StartCloudboxRequest, StartCloudboxRequestTypedDict
     from .start_mcpboxop import StartMcpboxRequest, StartMcpboxRequestTypedDict
     from .start_webboxop import StartWebboxRequest, StartWebboxRequestTypedDict
     from .stop_apiboxop import StopApiboxRequest, StopApiboxRequestTypedDict
+    from .stop_cloudboxop import StopCloudboxRequest, StopCloudboxRequestTypedDict
     from .stop_mcpboxop import StopMcpboxRequest, StopMcpboxRequestTypedDict
     from .stop_webboxop import StopWebboxRequest, StopWebboxRequestTypedDict
     from .update_apibox_snapshotop import (
@@ -444,6 +536,14 @@ if TYPE_CHECKING:
     from .update_apiboxop import (
         UpdateApiboxRequestRequest,
         UpdateApiboxRequestRequestTypedDict,
+    )
+    from .update_cloudbox_snapshotop import (
+        UpdateCloudboxSnapshotRequestRequest,
+        UpdateCloudboxSnapshotRequestRequestTypedDict,
+    )
+    from .update_cloudboxop import (
+        UpdateCloudboxRequestRequest,
+        UpdateCloudboxRequestRequestTypedDict,
     )
     from .update_credentialop import (
         UpdateCredentialRequestRequest,
@@ -469,6 +569,14 @@ if TYPE_CHECKING:
     from .updateapiboxsnapshotrequest import (
         UpdateAPIBoxSnapshotRequest,
         UpdateAPIBoxSnapshotRequestTypedDict,
+    )
+    from .updatecloudboxrequest import (
+        UpdateCloudBoxRequest,
+        UpdateCloudBoxRequestTypedDict,
+    )
+    from .updatecloudboxsnapshotrequest import (
+        UpdateCloudBoxSnapshotRequest,
+        UpdateCloudBoxSnapshotRequestTypedDict,
     )
     from .updatecredentialrequest import (
         UpdateCredentialRequest,
@@ -545,6 +653,7 @@ __all__ = [
     "BuildResearchStatus",
     "BuildResearchTypedDict",
     "BuildWaiting",
+    "BuildWaitingType",
     "BuildWaitingTypedDict",
     "BuildWebBoxSnapshotRequest",
     "BuildWebBoxSnapshotRequestModel",
@@ -563,6 +672,27 @@ __all__ = [
     "CloneMcpboxSnapshotRequestTypedDict",
     "CloneWebboxSnapshotRequest",
     "CloneWebboxSnapshotRequestTypedDict",
+    "CloudBox",
+    "CloudBoxConnection",
+    "CloudBoxConnectionAWS",
+    "CloudBoxConnectionAWSTypedDict",
+    "CloudBoxConnectionTypedDict",
+    "CloudBoxError",
+    "CloudBoxErrorCode",
+    "CloudBoxErrorTypedDict",
+    "CloudBoxPublicAddress",
+    "CloudBoxPublicAddressTypedDict",
+    "CloudBoxSnapshot",
+    "CloudBoxSnapshotError",
+    "CloudBoxSnapshotErrorCode",
+    "CloudBoxSnapshotErrorTypedDict",
+    "CloudBoxSnapshotSource",
+    "CloudBoxSnapshotStatus",
+    "CloudBoxSnapshotType",
+    "CloudBoxSnapshotTypedDict",
+    "CloudBoxStatus",
+    "CloudBoxType",
+    "CloudBoxTypedDict",
     "CreateAPIBoxRequest",
     "CreateAPIBoxRequestTypedDict",
     "CreateAPIBoxResponse",
@@ -577,6 +707,12 @@ __all__ = [
     "CreateApiboxSnapshotRequestTypedDict",
     "CreateApiboxSnapshotResponse",
     "CreateApiboxSnapshotResponseTypedDict",
+    "CreateCloudBoxRequest",
+    "CreateCloudBoxRequestTypedDict",
+    "CreateCloudBoxResponse",
+    "CreateCloudBoxResponseTypedDict",
+    "CreateCloudboxRequestRequest",
+    "CreateCloudboxRequestRequestTypedDict",
     "CreateCredentialRequest",
     "CreateCredentialRequestRequest",
     "CreateCredentialRequestRequestTypedDict",
@@ -625,6 +761,10 @@ __all__ = [
     "DeleteApiboxRequestTypedDict",
     "DeleteApiboxSnapshotRequest",
     "DeleteApiboxSnapshotRequestTypedDict",
+    "DeleteCloudboxRequest",
+    "DeleteCloudboxRequestTypedDict",
+    "DeleteCloudboxSnapshotRequest",
+    "DeleteCloudboxSnapshotRequestTypedDict",
     "DeleteCredentialRequest",
     "DeleteCredentialRequestTypedDict",
     "DeleteMcpboxRequest",
@@ -646,6 +786,14 @@ __all__ = [
     "GetApiboxSnapshotModelResponseTypedDict",
     "GetApiboxSnapshotRequest",
     "GetApiboxSnapshotRequestTypedDict",
+    "GetCloudBoxResponse",
+    "GetCloudBoxResponseStatus",
+    "GetCloudBoxResponseType",
+    "GetCloudBoxResponseTypedDict",
+    "GetCloudboxRequest",
+    "GetCloudboxRequestTypedDict",
+    "GetCloudboxSnapshotRequest",
+    "GetCloudboxSnapshotRequestTypedDict",
     "GetCredentialRequest",
     "GetCredentialRequestTypedDict",
     "GetMCPBoxResponse",
@@ -706,6 +854,25 @@ __all__ = [
     "ListBoxRecordsResponseTypedDict",
     "ListBoxStepsResponse",
     "ListBoxStepsResponseTypedDict",
+    "ListCloudBoxPublicAddressesResponse",
+    "ListCloudBoxPublicAddressesResponseTypedDict",
+    "ListCloudBoxSnapshotsResponse",
+    "ListCloudBoxSnapshotsResponseTypedDict",
+    "ListCloudBoxesResponse",
+    "ListCloudBoxesResponseTypedDict",
+    "ListCloudboxPublicAddressesRequest",
+    "ListCloudboxPublicAddressesRequestTypedDict",
+    "ListCloudboxSnapshotsRequest",
+    "ListCloudboxSnapshotsRequestTypedDict",
+    "ListCloudboxSnapshotsResponseResponse",
+    "ListCloudboxSnapshotsResponseResponseTypedDict",
+    "ListCloudboxSnapshotsSource",
+    "ListCloudboxSnapshotsStatus",
+    "ListCloudboxesRequest",
+    "ListCloudboxesRequestTypedDict",
+    "ListCloudboxesResponseResponse",
+    "ListCloudboxesResponseResponseTypedDict",
+    "ListCloudboxesStatus",
     "ListCredentialsRequest",
     "ListCredentialsRequestTypedDict",
     "ListCredentialsResponse",
@@ -787,6 +954,8 @@ __all__ = [
     "SaveApiboxSnapshotRequestTypedDict",
     "SaveBoxSnapshotRequest",
     "SaveBoxSnapshotRequestTypedDict",
+    "SaveCloudboxSnapshotRequest",
+    "SaveCloudboxSnapshotRequestTypedDict",
     "SaveMcpboxSnapshotRequest",
     "SaveMcpboxSnapshotRequestTypedDict",
     "SaveWebboxSnapshotRequest",
@@ -806,17 +975,21 @@ __all__ = [
     "SpecificationWarningTypedDict",
     "StartApiboxRequest",
     "StartApiboxRequestTypedDict",
+    "StartCloudboxRequest",
+    "StartCloudboxRequestTypedDict",
     "StartMcpboxRequest",
     "StartMcpboxRequestTypedDict",
     "StartWebboxRequest",
     "StartWebboxRequestTypedDict",
     "StopApiboxRequest",
     "StopApiboxRequestTypedDict",
+    "StopCloudboxRequest",
+    "StopCloudboxRequestTypedDict",
     "StopMcpboxRequest",
     "StopMcpboxRequestTypedDict",
     "StopWebboxRequest",
     "StopWebboxRequestTypedDict",
-    "Type",
+    "UnknownCloudBoxConnection",
     "UpdateAPIBoxRequest",
     "UpdateAPIBoxRequestTypedDict",
     "UpdateAPIBoxSnapshotRequest",
@@ -825,6 +998,14 @@ __all__ = [
     "UpdateApiboxRequestRequestTypedDict",
     "UpdateApiboxSnapshotRequestRequest",
     "UpdateApiboxSnapshotRequestRequestTypedDict",
+    "UpdateCloudBoxRequest",
+    "UpdateCloudBoxRequestTypedDict",
+    "UpdateCloudBoxSnapshotRequest",
+    "UpdateCloudBoxSnapshotRequestTypedDict",
+    "UpdateCloudboxRequestRequest",
+    "UpdateCloudboxRequestRequestTypedDict",
+    "UpdateCloudboxSnapshotRequestRequest",
+    "UpdateCloudboxSnapshotRequestRequestTypedDict",
     "UpdateCredentialRequest",
     "UpdateCredentialRequestRequest",
     "UpdateCredentialRequestRequestTypedDict",
@@ -907,8 +1088,8 @@ _dynamic_imports: dict[str, str] = {
     "BuildResearchStatus": ".buildresearch",
     "BuildResearchTypedDict": ".buildresearch",
     "BuildWaiting": ".buildwaiting",
+    "BuildWaitingType": ".buildwaiting",
     "BuildWaitingTypedDict": ".buildwaiting",
-    "Type": ".buildwaiting",
     "BuildWebBoxSnapshotRequest": ".buildwebboxsnapshotrequest",
     "BuildWebBoxSnapshotRequestModel": ".buildwebboxsnapshotrequest",
     "BuildWebBoxSnapshotRequestTypedDict": ".buildwebboxsnapshotrequest",
@@ -926,6 +1107,28 @@ _dynamic_imports: dict[str, str] = {
     "CloneWebboxSnapshotRequestTypedDict": ".clone_webbox_snapshotop",
     "CloneBoxSnapshotRequest": ".cloneboxsnapshotrequest",
     "CloneBoxSnapshotRequestTypedDict": ".cloneboxsnapshotrequest",
+    "CloudBox": ".cloudbox",
+    "CloudBoxStatus": ".cloudbox",
+    "CloudBoxType": ".cloudbox",
+    "CloudBoxTypedDict": ".cloudbox",
+    "CloudBoxConnection": ".cloudboxconnection",
+    "CloudBoxConnectionTypedDict": ".cloudboxconnection",
+    "UnknownCloudBoxConnection": ".cloudboxconnection",
+    "CloudBoxConnectionAWS": ".cloudboxconnectionaws",
+    "CloudBoxConnectionAWSTypedDict": ".cloudboxconnectionaws",
+    "CloudBoxError": ".cloudboxerror",
+    "CloudBoxErrorCode": ".cloudboxerror",
+    "CloudBoxErrorTypedDict": ".cloudboxerror",
+    "CloudBoxPublicAddress": ".cloudboxpublicaddress",
+    "CloudBoxPublicAddressTypedDict": ".cloudboxpublicaddress",
+    "CloudBoxSnapshot": ".cloudboxsnapshot",
+    "CloudBoxSnapshotSource": ".cloudboxsnapshot",
+    "CloudBoxSnapshotStatus": ".cloudboxsnapshot",
+    "CloudBoxSnapshotType": ".cloudboxsnapshot",
+    "CloudBoxSnapshotTypedDict": ".cloudboxsnapshot",
+    "CloudBoxSnapshotError": ".cloudboxsnapshoterror",
+    "CloudBoxSnapshotErrorCode": ".cloudboxsnapshoterror",
+    "CloudBoxSnapshotErrorTypedDict": ".cloudboxsnapshoterror",
     "CreateApiboxSnapshotDocument": ".create_apibox_snapshotop",
     "CreateApiboxSnapshotDocumentTypedDict": ".create_apibox_snapshotop",
     "CreateApiboxSnapshotRequest": ".create_apibox_snapshotop",
@@ -938,6 +1141,8 @@ _dynamic_imports: dict[str, str] = {
     "SpecTypedDict": ".create_apibox_snapshotop",
     "CreateApiboxRequestRequest": ".create_apiboxop",
     "CreateApiboxRequestRequestTypedDict": ".create_apiboxop",
+    "CreateCloudboxRequestRequest": ".create_cloudboxop",
+    "CreateCloudboxRequestRequestTypedDict": ".create_cloudboxop",
     "CreateCredentialRequestRequest": ".create_credentialop",
     "CreateCredentialRequestRequestTypedDict": ".create_credentialop",
     "CreateMcpboxSnapshotDocument": ".create_mcpbox_snapshotop",
@@ -964,6 +1169,10 @@ _dynamic_imports: dict[str, str] = {
     "CreateAPIBoxRequestTypedDict": ".createapiboxrequest",
     "CreateAPIBoxResponse": ".createapiboxresponse",
     "CreateAPIBoxResponseTypedDict": ".createapiboxresponse",
+    "CreateCloudBoxRequest": ".createcloudboxrequest",
+    "CreateCloudBoxRequestTypedDict": ".createcloudboxrequest",
+    "CreateCloudBoxResponse": ".createcloudboxresponse",
+    "CreateCloudBoxResponseTypedDict": ".createcloudboxresponse",
     "CreateCredentialRequest": ".createcredentialrequest",
     "CreateCredentialRequestTypedDict": ".createcredentialrequest",
     "CreateMCPBoxRequest": ".createmcpboxrequest",
@@ -991,6 +1200,10 @@ _dynamic_imports: dict[str, str] = {
     "DeleteApiboxSnapshotRequestTypedDict": ".delete_apibox_snapshotop",
     "DeleteApiboxRequest": ".delete_apiboxop",
     "DeleteApiboxRequestTypedDict": ".delete_apiboxop",
+    "DeleteCloudboxSnapshotRequest": ".delete_cloudbox_snapshotop",
+    "DeleteCloudboxSnapshotRequestTypedDict": ".delete_cloudbox_snapshotop",
+    "DeleteCloudboxRequest": ".delete_cloudboxop",
+    "DeleteCloudboxRequestTypedDict": ".delete_cloudboxop",
     "DeleteCredentialRequest": ".delete_credentialop",
     "DeleteCredentialRequestTypedDict": ".delete_credentialop",
     "DeleteMcpboxSnapshotRequest": ".delete_mcpbox_snapshotop",
@@ -1009,6 +1222,10 @@ _dynamic_imports: dict[str, str] = {
     "GetApiboxSnapshotRequestTypedDict": ".get_apibox_snapshotop",
     "GetApiboxRequest": ".get_apiboxop",
     "GetApiboxRequestTypedDict": ".get_apiboxop",
+    "GetCloudboxSnapshotRequest": ".get_cloudbox_snapshotop",
+    "GetCloudboxSnapshotRequestTypedDict": ".get_cloudbox_snapshotop",
+    "GetCloudboxRequest": ".get_cloudboxop",
+    "GetCloudboxRequestTypedDict": ".get_cloudboxop",
     "GetCredentialRequest": ".get_credentialop",
     "GetCredentialRequestTypedDict": ".get_credentialop",
     "GetMcpboxSnapshotRequest": ".get_mcpbox_snapshotop",
@@ -1026,6 +1243,10 @@ _dynamic_imports: dict[str, str] = {
     "GetAPIBoxResponse": ".getapiboxresponse",
     "GetAPIBoxResponseStatus": ".getapiboxresponse",
     "GetAPIBoxResponseTypedDict": ".getapiboxresponse",
+    "GetCloudBoxResponse": ".getcloudboxresponse",
+    "GetCloudBoxResponseStatus": ".getcloudboxresponse",
+    "GetCloudBoxResponseType": ".getcloudboxresponse",
+    "GetCloudBoxResponseTypedDict": ".getcloudboxresponse",
     "GetMCPBoxResponse": ".getmcpboxresponse",
     "GetMCPBoxResponseStatus": ".getmcpboxresponse",
     "GetMCPBoxResponseTypedDict": ".getmcpboxresponse",
@@ -1064,6 +1285,19 @@ _dynamic_imports: dict[str, str] = {
     "ListApiboxesResponseResponse": ".list_apiboxesop",
     "ListApiboxesResponseResponseTypedDict": ".list_apiboxesop",
     "ListApiboxesStatus": ".list_apiboxesop",
+    "ListCloudboxPublicAddressesRequest": ".list_cloudbox_public_addressesop",
+    "ListCloudboxPublicAddressesRequestTypedDict": ".list_cloudbox_public_addressesop",
+    "ListCloudboxSnapshotsRequest": ".list_cloudbox_snapshotsop",
+    "ListCloudboxSnapshotsRequestTypedDict": ".list_cloudbox_snapshotsop",
+    "ListCloudboxSnapshotsResponseResponse": ".list_cloudbox_snapshotsop",
+    "ListCloudboxSnapshotsResponseResponseTypedDict": ".list_cloudbox_snapshotsop",
+    "ListCloudboxSnapshotsSource": ".list_cloudbox_snapshotsop",
+    "ListCloudboxSnapshotsStatus": ".list_cloudbox_snapshotsop",
+    "ListCloudboxesRequest": ".list_cloudboxesop",
+    "ListCloudboxesRequestTypedDict": ".list_cloudboxesop",
+    "ListCloudboxesResponseResponse": ".list_cloudboxesop",
+    "ListCloudboxesResponseResponseTypedDict": ".list_cloudboxesop",
+    "ListCloudboxesStatus": ".list_cloudboxesop",
     "ListCredentialsRequest": ".list_credentialsop",
     "ListCredentialsRequestTypedDict": ".list_credentialsop",
     "ListCredentialsResponseResponse": ".list_credentialsop",
@@ -1108,6 +1342,12 @@ _dynamic_imports: dict[str, str] = {
     "ListBoxRecordsResponseTypedDict": ".listboxrecordsresponse",
     "ListBoxStepsResponse": ".listboxstepsresponse",
     "ListBoxStepsResponseTypedDict": ".listboxstepsresponse",
+    "ListCloudBoxesResponse": ".listcloudboxesresponse",
+    "ListCloudBoxesResponseTypedDict": ".listcloudboxesresponse",
+    "ListCloudBoxPublicAddressesResponse": ".listcloudboxpublicaddressesresponse",
+    "ListCloudBoxPublicAddressesResponseTypedDict": ".listcloudboxpublicaddressesresponse",
+    "ListCloudBoxSnapshotsResponse": ".listcloudboxsnapshotsresponse",
+    "ListCloudBoxSnapshotsResponseTypedDict": ".listcloudboxsnapshotsresponse",
     "ListCredentialsResponse": ".listcredentialsresponse",
     "ListCredentialsResponseTypedDict": ".listcredentialsresponse",
     "ListMCPBoxesResponse": ".listmcpboxesresponse",
@@ -1148,6 +1388,8 @@ _dynamic_imports: dict[str, str] = {
     "ResumeBuildRequestTypedDict": ".resumebuildrequest",
     "SaveApiboxSnapshotRequest": ".save_apibox_snapshotop",
     "SaveApiboxSnapshotRequestTypedDict": ".save_apibox_snapshotop",
+    "SaveCloudboxSnapshotRequest": ".save_cloudbox_snapshotop",
+    "SaveCloudboxSnapshotRequestTypedDict": ".save_cloudbox_snapshotop",
     "SaveMcpboxSnapshotRequest": ".save_mcpbox_snapshotop",
     "SaveMcpboxSnapshotRequestTypedDict": ".save_mcpbox_snapshotop",
     "SaveWebboxSnapshotRequest": ".save_webbox_snapshotop",
@@ -1168,12 +1410,16 @@ _dynamic_imports: dict[str, str] = {
     "SpecificationWarningTypedDict": ".specificationwarning",
     "StartApiboxRequest": ".start_apiboxop",
     "StartApiboxRequestTypedDict": ".start_apiboxop",
+    "StartCloudboxRequest": ".start_cloudboxop",
+    "StartCloudboxRequestTypedDict": ".start_cloudboxop",
     "StartMcpboxRequest": ".start_mcpboxop",
     "StartMcpboxRequestTypedDict": ".start_mcpboxop",
     "StartWebboxRequest": ".start_webboxop",
     "StartWebboxRequestTypedDict": ".start_webboxop",
     "StopApiboxRequest": ".stop_apiboxop",
     "StopApiboxRequestTypedDict": ".stop_apiboxop",
+    "StopCloudboxRequest": ".stop_cloudboxop",
+    "StopCloudboxRequestTypedDict": ".stop_cloudboxop",
     "StopMcpboxRequest": ".stop_mcpboxop",
     "StopMcpboxRequestTypedDict": ".stop_mcpboxop",
     "StopWebboxRequest": ".stop_webboxop",
@@ -1182,6 +1428,10 @@ _dynamic_imports: dict[str, str] = {
     "UpdateApiboxSnapshotRequestRequestTypedDict": ".update_apibox_snapshotop",
     "UpdateApiboxRequestRequest": ".update_apiboxop",
     "UpdateApiboxRequestRequestTypedDict": ".update_apiboxop",
+    "UpdateCloudboxSnapshotRequestRequest": ".update_cloudbox_snapshotop",
+    "UpdateCloudboxSnapshotRequestRequestTypedDict": ".update_cloudbox_snapshotop",
+    "UpdateCloudboxRequestRequest": ".update_cloudboxop",
+    "UpdateCloudboxRequestRequestTypedDict": ".update_cloudboxop",
     "UpdateCredentialRequestRequest": ".update_credentialop",
     "UpdateCredentialRequestRequestTypedDict": ".update_credentialop",
     "UpdateMcpboxSnapshotRequestRequest": ".update_mcpbox_snapshotop",
@@ -1196,6 +1446,10 @@ _dynamic_imports: dict[str, str] = {
     "UpdateAPIBoxRequestTypedDict": ".updateapiboxrequest",
     "UpdateAPIBoxSnapshotRequest": ".updateapiboxsnapshotrequest",
     "UpdateAPIBoxSnapshotRequestTypedDict": ".updateapiboxsnapshotrequest",
+    "UpdateCloudBoxRequest": ".updatecloudboxrequest",
+    "UpdateCloudBoxRequestTypedDict": ".updatecloudboxrequest",
+    "UpdateCloudBoxSnapshotRequest": ".updatecloudboxsnapshotrequest",
+    "UpdateCloudBoxSnapshotRequestTypedDict": ".updatecloudboxsnapshotrequest",
     "UpdateCredentialRequest": ".updatecredentialrequest",
     "UpdateCredentialRequestTypedDict": ".updatecredentialrequest",
     "UpdateMCPBoxRequest": ".updatemcpboxrequest",

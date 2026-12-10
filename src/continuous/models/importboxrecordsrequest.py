@@ -12,14 +12,14 @@ Mode = Literal[
     "merge",
     "replace",
 ]
-r"""merge, the default, writes each record in place of the record of its key and keeps the others; replace first removes every record of each entity the import names. An import that would remove the record of the Box's default actor is refused, unless it includes that record."""
+r"""merge, the default, writes each record in place of the record of its key and keeps the others; replace first removes each record of an entity the import names whose key no record of the import holds, then writes the records as merge does. An import that would remove the record of the Box's default actor is refused, unless it includes that record."""
 
 
 class ImportBoxRecordsRequestTypedDict(TypedDict):
     entities: Dict[str, List[Dict[str, Any]]]
     r"""Each entity's records, by entity name, at most 1000 of each, in the form the entity's model gives and its records list."""
     mode: NotRequired[Mode]
-    r"""merge, the default, writes each record in place of the record of its key and keeps the others; replace first removes every record of each entity the import names. An import that would remove the record of the Box's default actor is refused, unless it includes that record."""
+    r"""merge, the default, writes each record in place of the record of its key and keeps the others; replace first removes each record of an entity the import names whose key no record of the import holds, then writes the records as merge does. An import that would remove the record of the Box's default actor is refused, unless it includes that record."""
     time: NotRequired[ImportRecordsTimeTypedDict]
 
 
@@ -28,7 +28,7 @@ class ImportBoxRecordsRequest(BaseModel):
     r"""Each entity's records, by entity name, at most 1000 of each, in the form the entity's model gives and its records list."""
 
     mode: Optional[Mode] = None
-    r"""merge, the default, writes each record in place of the record of its key and keeps the others; replace first removes every record of each entity the import names. An import that would remove the record of the Box's default actor is refused, unless it includes that record."""
+    r"""merge, the default, writes each record in place of the record of its key and keeps the others; replace first removes each record of an entity the import names whose key no record of the import holds, then writes the records as merge does. An import that would remove the record of the Box's default actor is refused, unless it includes that record."""
 
     time: Optional[ImportRecordsTime] = None
 

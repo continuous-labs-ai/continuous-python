@@ -7,7 +7,7 @@ Speakeasy generates this SDK from the public Continuous API contract. The [API r
 <!-- Start Summary [summary] -->
 ## Summary
 
-Continuous API: Start API Boxes, Web Boxes and MCP Boxes from Snapshots. Authenticate every request with an API key sent as a Bearer token.
+Continuous API: Start API Boxes, Web Boxes, MCP Boxes and Cloud Boxes from Snapshots. Authenticate every request with an API key sent as a Bearer token.
 <!-- End Summary [summary] -->
 
 <!-- Start Table of Contents [toc] -->
@@ -223,6 +223,25 @@ with Continuous(
 * [start](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxes/README.md#start) - Start API Box
 * [list_steps](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxes/README.md#list_steps) - List API Box steps
 * [stop](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxes/README.md#stop) - Stop API Box
+
+### [CloudboxSnapshots](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/cloudboxsnapshots/README.md)
+
+* [list](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/cloudboxsnapshots/README.md#list) - List Cloud Box Snapshots
+* [delete](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/cloudboxsnapshots/README.md#delete) - Delete Cloud Box Snapshot
+* [get](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/cloudboxsnapshots/README.md#get) - Get Cloud Box Snapshot
+* [update](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/cloudboxsnapshots/README.md#update) - Update Cloud Box Snapshot
+
+### [Cloudboxes](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/cloudboxes/README.md)
+
+* [list](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/cloudboxes/README.md#list) - List Cloud Boxes
+* [create](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/cloudboxes/README.md#create) - Create Cloud Box
+* [delete](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/cloudboxes/README.md#delete) - Delete Cloud Box
+* [get](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/cloudboxes/README.md#get) - Get Cloud Box
+* [update](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/cloudboxes/README.md#update) - Update Cloud Box
+* [list_public_addresses](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/cloudboxes/README.md#list_public_addresses) - List Cloud Box public addresses
+* [save_snapshot](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/cloudboxes/README.md#save_snapshot) - Save Cloud Box as Snapshot
+* [start](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/cloudboxes/README.md#start) - Start Cloud Box
+* [stop](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/cloudboxes/README.md#stop) - Stop Cloud Box
 
 ### [Credentials](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/credentials/README.md)
 
