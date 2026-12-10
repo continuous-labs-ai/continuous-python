@@ -1467,7 +1467,7 @@ class Apiboxes(BaseSDK):
 
         :param id: Box ID.
         :param entities: Each entity's records, by entity name, at most 1000 of each, in the form the entity's model gives and its records list.
-        :param mode: merge, the default, writes each record in place of the record of its key and keeps the others; replace first removes every record of each entity the import names. An import that would remove the record of the Box's default actor is refused, unless it includes that record.
+        :param mode: merge, the default, writes each record in place of the record of its key and keeps the others; replace first removes each record of an entity the import names whose key no record of the import holds, then writes the records as merge does. An import that would remove the record of the Box's default actor is refused, unless it includes that record.
         :param time:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -1584,7 +1584,7 @@ class Apiboxes(BaseSDK):
 
         :param id: Box ID.
         :param entities: Each entity's records, by entity name, at most 1000 of each, in the form the entity's model gives and its records list.
-        :param mode: merge, the default, writes each record in place of the record of its key and keeps the others; replace first removes every record of each entity the import names. An import that would remove the record of the Box's default actor is refused, unless it includes that record.
+        :param mode: merge, the default, writes each record in place of the record of its key and keeps the others; replace first removes each record of an entity the import names whose key no record of the import holds, then writes the records as merge does. An import that would remove the record of the Box's default actor is refused, unless it includes that record.
         :param time:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method

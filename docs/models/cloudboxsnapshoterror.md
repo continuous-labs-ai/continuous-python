@@ -1,0 +1,9 @@
+# CloudBoxSnapshotError
+
+
+## Fields
+
+| Field                                                                                                            | Type                                                                                                             | Required                                                                                                         | Description                                                                                                      |
+| ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `code`                                                                                                           | [models.CloudBoxSnapshotErrorCode](../models/cloudboxsnapshoterrorcode.md)                                       | :heavy_check_mark:                                                                                               | Stable Cloud Box Snapshot error code: cloudbox_snapshot_failed when the Cloud Box's state could not be captured. |
+| `detail`                                                                                                         | *str*                                                                                                            | :heavy_check_mark:                                                                                               | Safe human-readable error detail.                                                                                |

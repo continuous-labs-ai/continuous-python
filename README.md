@@ -7,7 +7,7 @@ Speakeasy generates this SDK from the public Continuous API contract. The [API r
 <!-- Start Summary [summary] -->
 ## Summary
 
-Continuous API: Start API Boxes, Web Boxes and MCP Boxes from Snapshots. Authenticate every request with an API key sent as a Bearer token.
+Continuous API: Start API Boxes, Web Boxes, MCP Boxes and Cloud Boxes from Snapshots. Authenticate every request with an API key sent as a Bearer token.
 <!-- End Summary [summary] -->
 
 <!-- Start Table of Contents [toc] -->
@@ -223,6 +223,25 @@ with Continuous(
 * [start](docs/sdks/apiboxes/README.md#start) - Start API Box
 * [list_steps](docs/sdks/apiboxes/README.md#list_steps) - List API Box steps
 * [stop](docs/sdks/apiboxes/README.md#stop) - Stop API Box
+
+### [CloudboxSnapshots](docs/sdks/cloudboxsnapshots/README.md)
+
+* [list](docs/sdks/cloudboxsnapshots/README.md#list) - List Cloud Box Snapshots
+* [delete](docs/sdks/cloudboxsnapshots/README.md#delete) - Delete Cloud Box Snapshot
+* [get](docs/sdks/cloudboxsnapshots/README.md#get) - Get Cloud Box Snapshot
+* [update](docs/sdks/cloudboxsnapshots/README.md#update) - Update Cloud Box Snapshot
+
+### [Cloudboxes](docs/sdks/cloudboxes/README.md)
+
+* [list](docs/sdks/cloudboxes/README.md#list) - List Cloud Boxes
+* [create](docs/sdks/cloudboxes/README.md#create) - Create Cloud Box
+* [delete](docs/sdks/cloudboxes/README.md#delete) - Delete Cloud Box
+* [get](docs/sdks/cloudboxes/README.md#get) - Get Cloud Box
+* [update](docs/sdks/cloudboxes/README.md#update) - Update Cloud Box
+* [list_public_addresses](docs/sdks/cloudboxes/README.md#list_public_addresses) - List Cloud Box public addresses
+* [save_snapshot](docs/sdks/cloudboxes/README.md#save_snapshot) - Save Cloud Box as Snapshot
+* [start](docs/sdks/cloudboxes/README.md#start) - Start Cloud Box
+* [stop](docs/sdks/cloudboxes/README.md#stop) - Stop Cloud Box
 
 ### [Credentials](docs/sdks/credentials/README.md)
 

@@ -1,0 +1,8 @@
+# ListCloudBoxPublicAddressesResponse
+
+
+## Fields
+
+| Field                                                                                                                  | Type                                                                                                                   | Required                                                                                                               | Description                                                                                                            |
+| ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `public_addresses`                                                                                                     | List[[models.CloudBoxPublicAddress](../models/cloudboxpublicaddress.md)]                                               | :heavy_check_mark:                                                                                                     | The Cloud Box's internet-facing resources' addresses, sorted by route. Empty where the API serves no public addresses. |

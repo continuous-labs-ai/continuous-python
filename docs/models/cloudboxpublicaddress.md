@@ -1,0 +1,10 @@
+# CloudBoxPublicAddress
+
+
+## Fields
+
+| Field                                                                                              | Type                                                                                               | Required                                                                                           | Description                                                                                        |
+| -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `name`                                                                                             | *str*                                                                                              | :heavy_check_mark:                                                                                 | Name of the internet-facing resource, such as a load balancer's, as the address's host carries it. |
+| `route`                                                                                            | *str*                                                                                              | :heavy_check_mark:                                                                                 | Name inside the Cloud Box the address reaches.                                                     |
+| `url`                                                                                              | *str*                                                                                              | :heavy_check_mark:                                                                                 | Address anyone can call, as an internet-facing load balancer's.                                    |
