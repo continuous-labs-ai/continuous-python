@@ -6,14 +6,14 @@ Model that builds and reviews the Snapshot. Omission means combined without pare
 
 ```python
 from continuous.models import BuildWebBoxSnapshotRequestModel
-value: BuildWebBoxSnapshotRequestModel = "gpt-6-astra"
+value: BuildWebBoxSnapshotRequestModel = "gpt-6.2-astra"
 ```
 
 
 ## Values
 
-- `"gpt-6-astra"`
-- `"gpt-6.1-sol"`
+- `"gpt-6.2-astra"`
+- `"gpt-6.2-sol"`
 - `"claude-opus-5-5"`
 - `"claude-fable-5-2"`
 - `"combined"`
