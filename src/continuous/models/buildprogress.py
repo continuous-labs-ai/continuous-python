@@ -13,8 +13,8 @@ from typing_extensions import TypedDict
 
 BuildProgressModel = Union[
     Literal[
-        "gpt-6-astra",
-        "gpt-6.1-sol",
+        "gpt-6.2-astra",
+        "gpt-6.2-sol",
         "claude-opus-5-5",
         "claude-fable-5-2",
         "combined",
