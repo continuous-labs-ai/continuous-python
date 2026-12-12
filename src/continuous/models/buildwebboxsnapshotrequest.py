@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 from continuous.types import BaseModel, UNSET_SENTINEL
+import pydantic
 from pydantic import model_serializer
 from typing import List, Literal, Optional
-from typing_extensions import NotRequired, TypedDict
+from typing_extensions import Annotated, NotRequired, TypedDict
 
 
 BuildWebBoxSnapshotRequestModel = Literal[
@@ -31,7 +32,7 @@ class BuildWebBoxSnapshotRequestTypedDict(TypedDict):
     parent_id: NotRequired[str]
     r"""A ready Web Box Snapshot of the workspace or the catalog to build on. The build starts from its source, documents and tests. What the request does not set comes from the parent: its documents, which an upload of the same name replaces, and its model. The build's credential is only one credential_ids names. The parent's login has no say in the build's: a build on any parent may send a login for any app, or none to build from screenshots. Its API Box Snapshot comes from the parent too, unless apibox_snapshot_id names another. timeout_seconds keeps its default."""
     review_rounds: NotRequired[int]
-    r"""Review rounds, from 1 to 10. Omission means 1, with or without parent_id. Each round is a review and a repair of its findings, by the same builder and reviewer. The rounds stop early when the reviewer reports no findings."""
+    r"""Deprecated and ignored: every build runs one review. Accepted, from 1 to 10, so older clients keep working."""
     timeout_seconds: NotRequired[int]
     r"""Time limit for generation and validation in seconds, from 1 to 172800. Defaults to 43200 (twelve hours). Excludes queue wait, finalization, and any wait for the requester. Retries share the same deadline."""
 
@@ -55,8 +56,13 @@ class BuildWebBoxSnapshotRequest(BaseModel):
     parent_id: Optional[str] = None
     r"""A ready Web Box Snapshot of the workspace or the catalog to build on. The build starts from its source, documents and tests. What the request does not set comes from the parent: its documents, which an upload of the same name replaces, and its model. The build's credential is only one credential_ids names. The parent's login has no say in the build's: a build on any parent may send a login for any app, or none to build from screenshots. Its API Box Snapshot comes from the parent too, unless apibox_snapshot_id names another. timeout_seconds keeps its default."""
 
-    review_rounds: Optional[int] = None
-    r"""Review rounds, from 1 to 10. Omission means 1, with or without parent_id. Each round is a review and a repair of its findings, by the same builder and reviewer. The rounds stop early when the reviewer reports no findings."""
+    review_rounds: Annotated[
+        Optional[int],
+        pydantic.Field(
+            deprecated="warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible."
+        ),
+    ] = None
+    r"""Deprecated and ignored: every build runs one review. Accepted, from 1 to 10, so older clients keep working."""
 
     timeout_seconds: Optional[int] = 43200
     r"""Time limit for generation and validation in seconds, from 1 to 172800. Defaults to 43200 (twelve hours). Excludes queue wait, finalization, and any wait for the requester. Retries share the same deadline."""

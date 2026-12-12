@@ -1,6 +1,6 @@
 # WebBoxSnapshotSource
 
-catalog for a Snapshot Continuous publishes, build for one built or cloned into the workspace, box for one saved from a Web Box.
+catalog for a Snapshot Continuous publishes, build for one built in the workspace, box for one saved from a Web Box. A clone keeps the source of the Snapshot it copies.
 
 ## Example Usage
 

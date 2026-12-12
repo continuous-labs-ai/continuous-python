@@ -1413,7 +1413,7 @@ class Mcpboxes(BaseSDK):
     ) -> models.MCPBox:
         r"""Start MCP Box
 
-        Starts a stopped MCP Box in front of its API Box, and returns at once with status starting; get the MCP Box until it is running. Its token stays the same; its get returns it. A running, starting or stopping MCP Box returns 409 mcpbox_not_stopped, and one whose API Box was deleted 409 mcpbox_apibox_gone.
+        Starts a stopped MCP Box in front of its API Box, and returns at once with status starting; get the MCP Box until it is running. A stopped API Box starts too; one that is still stopping returns 409 apibox_not_stopped. Its token stays the same; its get returns it. A running, starting or stopping MCP Box returns 409 mcpbox_not_stopped, and one whose API Box was deleted 409 mcpbox_apibox_gone.
 
         :param id: MCP Box ID.
         :param retries: Override the default retry configuration for this method
@@ -1512,7 +1512,7 @@ class Mcpboxes(BaseSDK):
     ) -> models.MCPBox:
         r"""Start MCP Box
 
-        Starts a stopped MCP Box in front of its API Box, and returns at once with status starting; get the MCP Box until it is running. Its token stays the same; its get returns it. A running, starting or stopping MCP Box returns 409 mcpbox_not_stopped, and one whose API Box was deleted 409 mcpbox_apibox_gone.
+        Starts a stopped MCP Box in front of its API Box, and returns at once with status starting; get the MCP Box until it is running. A stopped API Box starts too; one that is still stopping returns 409 apibox_not_stopped. Its token stays the same; its get returns it. A running, starting or stopping MCP Box returns 409 mcpbox_not_stopped, and one whose API Box was deleted 409 mcpbox_apibox_gone.
 
         :param id: MCP Box ID.
         :param retries: Override the default retry configuration for this method
@@ -1611,7 +1611,7 @@ class Mcpboxes(BaseSDK):
     ) -> models.MCPBox:
         r"""Stop MCP Box
 
-        Stops a running MCP Box and releases its runtime; its API Box keeps running, and its token stays for the next start. It returns at once with status stopping; get the MCP Box until it is stopped. A stopped MCP Box is returned unchanged; a starting one returns 409 mcpbox_starting.
+        Stops a running MCP Box and releases its runtime, and its token stays for the next start. Its API Box stops too, unless another Web Box or MCP Box in front of it is starting or running. It returns at once with status stopping; get the MCP Box until it is stopped. A stopped MCP Box is returned unchanged; a starting one returns 409 mcpbox_starting.
 
         :param id: MCP Box ID.
         :param retries: Override the default retry configuration for this method
@@ -1710,7 +1710,7 @@ class Mcpboxes(BaseSDK):
     ) -> models.MCPBox:
         r"""Stop MCP Box
 
-        Stops a running MCP Box and releases its runtime; its API Box keeps running, and its token stays for the next start. It returns at once with status stopping; get the MCP Box until it is stopped. A stopped MCP Box is returned unchanged; a starting one returns 409 mcpbox_starting.
+        Stops a running MCP Box and releases its runtime, and its token stays for the next start. Its API Box stops too, unless another Web Box or MCP Box in front of it is starting or running. It returns at once with status stopping; get the MCP Box until it is stopped. A stopped MCP Box is returned unchanged; a starting one returns 409 mcpbox_starting.
 
         :param id: MCP Box ID.
         :param retries: Override the default retry configuration for this method

@@ -23,7 +23,7 @@ APIBoxSnapshotSource = Union[
     ],
     UnrecognizedStr,
 ]
-r"""catalog for a Snapshot Continuous publishes, build for one built or cloned into the workspace, box for one saved from an API Box."""
+r"""catalog for a Snapshot Continuous publishes, build for one built in the workspace, box for one saved from an API Box. A clone keeps the source of the Snapshot it copies."""
 
 
 APIBoxSnapshotSpecKind = Union[
@@ -52,7 +52,7 @@ r"""pending while waiting for capacity; building while the build runs; ready whe
 
 class APIBoxSnapshotTypedDict(TypedDict):
     actors: List[ActorTypedDict]
-    r"""The callers a request to a Box started from the Snapshot can act as by sending an actor's id in the X-Continuous-Actor header. Without the header, a request acts as the default actor. An MCP Box Snapshot lists its API Box Snapshot's actors. A Web Box Snapshot lists its one actor, the account every page is served as, which no header selects. Empty before the Snapshot is ready, when its build names none, or in a list until the Snapshot's actors are first read."""
+    r"""The callers a request to a Box started from the Snapshot can act as by sending an actor's id in the X-Continuous-Actor header. Without the header, a request acts as the default actor, until an import of records into the Box names another with actor. An MCP Box Snapshot lists its API Box Snapshot's actors. A Web Box Snapshot lists its one actor, which no header selects: the account every page is served as, until an import of records into the Web Box names another with actor. Empty before the Snapshot is ready, when its build names none, or in a list until the Snapshot's actors are first read."""
     build: Nullable[BuildProgressTypedDict]
     r"""The build's latest progress report, or null before the first report. A settled Snapshot keeps its last report. A waiting build resumes when the Snapshot's resume is requested."""
     composition: Nullable[SnapshotCompositionTypedDict]
@@ -81,7 +81,7 @@ class APIBoxSnapshotTypedDict(TypedDict):
     research: Nullable[BuildResearchTypedDict]
     r"""The build's research stage, or null when research did not run."""
     source: APIBoxSnapshotSource
-    r"""catalog for a Snapshot Continuous publishes, build for one built or cloned into the workspace, box for one saved from an API Box."""
+    r"""catalog for a Snapshot Continuous publishes, build for one built in the workspace, box for one saved from an API Box. A clone keeps the source of the Snapshot it copies."""
     source_box_id: Nullable[str]
     r"""The box the Snapshot was saved from, or null for a Snapshot not saved from a box."""
     source_snapshot_id: Nullable[str]
@@ -94,7 +94,7 @@ class APIBoxSnapshotTypedDict(TypedDict):
 
 class APIBoxSnapshot(BaseModel):
     actors: List[Actor]
-    r"""The callers a request to a Box started from the Snapshot can act as by sending an actor's id in the X-Continuous-Actor header. Without the header, a request acts as the default actor. An MCP Box Snapshot lists its API Box Snapshot's actors. A Web Box Snapshot lists its one actor, the account every page is served as, which no header selects. Empty before the Snapshot is ready, when its build names none, or in a list until the Snapshot's actors are first read."""
+    r"""The callers a request to a Box started from the Snapshot can act as by sending an actor's id in the X-Continuous-Actor header. Without the header, a request acts as the default actor, until an import of records into the Box names another with actor. An MCP Box Snapshot lists its API Box Snapshot's actors. A Web Box Snapshot lists its one actor, which no header selects: the account every page is served as, until an import of records into the Web Box names another with actor. Empty before the Snapshot is ready, when its build names none, or in a list until the Snapshot's actors are first read."""
 
     build: Nullable[BuildProgress]
     r"""The build's latest progress report, or null before the first report. A settled Snapshot keeps its last report. A waiting build resumes when the Snapshot's resume is requested."""
@@ -138,7 +138,7 @@ class APIBoxSnapshot(BaseModel):
     r"""The build's research stage, or null when research did not run."""
 
     source: APIBoxSnapshotSource
-    r"""catalog for a Snapshot Continuous publishes, build for one built or cloned into the workspace, box for one saved from an API Box."""
+    r"""catalog for a Snapshot Continuous publishes, build for one built in the workspace, box for one saved from an API Box. A clone keeps the source of the Snapshot it copies."""
 
     source_box_id: Nullable[str]
     r"""The box the Snapshot was saved from, or null for a Snapshot not saved from a box."""

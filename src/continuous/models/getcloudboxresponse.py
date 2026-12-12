@@ -28,7 +28,7 @@ r"""Platform the Cloud Box is compatible with, copied from its Snapshot."""
 
 class GetCloudBoxResponseTypedDict(TypedDict):
     connection: Nullable[CloudBoxConnectionTypedDict]
-    r"""How to reach the Cloud Box with its credential, as environment variables ready to export, or null when it has no credential."""
+    r"""How to reach the Cloud Box with its credential, as environment variables ready to export, or null when it has no credential. Start returns null also when it could not read it; read the Cloud Box to get it."""
     console_url: str
     r"""Opens the Cloud Box's web console in a browser, signing it in through Continuous."""
     created_at: datetime
@@ -56,7 +56,7 @@ class GetCloudBoxResponseTypedDict(TypedDict):
 
 class GetCloudBoxResponse(BaseModel):
     connection: Nullable[CloudBoxConnection]
-    r"""How to reach the Cloud Box with its credential, as environment variables ready to export, or null when it has no credential."""
+    r"""How to reach the Cloud Box with its credential, as environment variables ready to export, or null when it has no credential. Start returns null also when it could not read it; read the Cloud Box to get it."""
 
     console_url: str
     r"""Opens the Cloud Box's web console in a browser, signing it in through Continuous."""

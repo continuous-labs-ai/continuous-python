@@ -1,6 +1,6 @@
 # MCPBoxSnapshotSource
 
-catalog for a Snapshot Continuous publishes, build for one built or cloned into the workspace, box for one saved from an MCP Box.
+catalog for a Snapshot Continuous publishes, build for one built in the workspace, box for one saved from an MCP Box. A clone keeps the source of the Snapshot it copies.
 
 ## Example Usage
 

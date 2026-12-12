@@ -1452,6 +1452,9 @@ class Apiboxes(BaseSDK):
         *,
         id: str,
         entities: Mapping[str, Iterable[Mapping[str, Any]]],
+        actor: Optional[
+            Union[models.ImportRecordsActor, models.ImportRecordsActorTypedDict]
+        ] = None,
         mode: Optional[models.Mode] = None,
         time: Optional[
             Union[models.ImportRecordsTime, models.ImportRecordsTimeTypedDict]
@@ -1463,11 +1466,12 @@ class Apiboxes(BaseSDK):
     ) -> models.BoxRecordsImport:
         r"""Import API Box records
 
-        Imports records into a running API Box's model, as one step labelled Import records. Every record is checked against its Snapshot's model first: its fields and their types and allowed values, its key, and each relation, which names a record of the import or of the API Box. A refused record writes nothing and returns 422 validation with each problem by JSON pointer in records.issues. An entity whose model marks it injectable false cannot be imported. It returns 409 apibox_stopped while the API Box is not running, 409 apibox_rebuild_required when its Snapshot was built before the data model or its runtime cannot import, 409 apibox_customer_hosted when it is served at an edge that cannot import yet, such as one in its workspace's own cloud, and 413 payload_too_large for an import over 16 MiB while the API Box is served at its environment's edge.
+        Imports records into a running API Box's model, as one step labelled Import records. Every record is checked against its Snapshot's model first: its fields and their types and allowed values, its key, and each relation, which names a record of the import or of the API Box. A refused record writes nothing and returns 422 validation with each problem by JSON pointer in records.issues. An entity whose model marks it injectable false cannot be imported. With actor, the API Box acts as that record from this step on, and an actor that names no record, or one no actor can be, is refused at /actor. It returns 409 apibox_stopped while the API Box is not running, 409 apibox_rebuild_required when its Snapshot was built before the data model or its runtime cannot import or cannot take actor, 409 apibox_customer_hosted when it is served at an edge that cannot import yet, such as one in its workspace's own cloud, and 413 payload_too_large for an import over 16 MiB while the API Box is served at its environment's edge.
 
         :param id: Box ID.
         :param entities: Each entity's records, by entity name, at most 1000 of each, in the form the entity's model gives and its records list.
-        :param mode: merge, the default, writes each record in place of the record of its key and keeps the others; replace first removes each record of an entity the import names whose key no record of the import holds, then writes the records as merge does. An import that would remove the record of the Box's default actor is refused, unless it includes that record.
+        :param actor:
+        :param mode: merge, the default, writes each record in place of the record of its key and keeps the others; replace first removes each record of an entity the import names whose key no record of the import holds, then writes the records as merge does. An import that would remove the record of the Box's default actor is refused, unless it includes that record or names another in actor.
         :param time:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -1487,6 +1491,9 @@ class Apiboxes(BaseSDK):
         request = models.ImportApiboxRecordsRequest(
             id=id,
             body=models.ImportBoxRecordsRequest(
+                actor=utils.get_pydantic_model(
+                    actor, Optional[models.ImportRecordsActor]
+                ),
                 entities=utils.unmarshal(entities, Dict[str, List[Dict[str, Any]]]),
                 mode=mode,
                 time=utils.get_pydantic_model(time, Optional[models.ImportRecordsTime]),
@@ -1569,6 +1576,9 @@ class Apiboxes(BaseSDK):
         *,
         id: str,
         entities: Mapping[str, Iterable[Mapping[str, Any]]],
+        actor: Optional[
+            Union[models.ImportRecordsActor, models.ImportRecordsActorTypedDict]
+        ] = None,
         mode: Optional[models.Mode] = None,
         time: Optional[
             Union[models.ImportRecordsTime, models.ImportRecordsTimeTypedDict]
@@ -1580,11 +1590,12 @@ class Apiboxes(BaseSDK):
     ) -> models.BoxRecordsImport:
         r"""Import API Box records
 
-        Imports records into a running API Box's model, as one step labelled Import records. Every record is checked against its Snapshot's model first: its fields and their types and allowed values, its key, and each relation, which names a record of the import or of the API Box. A refused record writes nothing and returns 422 validation with each problem by JSON pointer in records.issues. An entity whose model marks it injectable false cannot be imported. It returns 409 apibox_stopped while the API Box is not running, 409 apibox_rebuild_required when its Snapshot was built before the data model or its runtime cannot import, 409 apibox_customer_hosted when it is served at an edge that cannot import yet, such as one in its workspace's own cloud, and 413 payload_too_large for an import over 16 MiB while the API Box is served at its environment's edge.
+        Imports records into a running API Box's model, as one step labelled Import records. Every record is checked against its Snapshot's model first: its fields and their types and allowed values, its key, and each relation, which names a record of the import or of the API Box. A refused record writes nothing and returns 422 validation with each problem by JSON pointer in records.issues. An entity whose model marks it injectable false cannot be imported. With actor, the API Box acts as that record from this step on, and an actor that names no record, or one no actor can be, is refused at /actor. It returns 409 apibox_stopped while the API Box is not running, 409 apibox_rebuild_required when its Snapshot was built before the data model or its runtime cannot import or cannot take actor, 409 apibox_customer_hosted when it is served at an edge that cannot import yet, such as one in its workspace's own cloud, and 413 payload_too_large for an import over 16 MiB while the API Box is served at its environment's edge.
 
         :param id: Box ID.
         :param entities: Each entity's records, by entity name, at most 1000 of each, in the form the entity's model gives and its records list.
-        :param mode: merge, the default, writes each record in place of the record of its key and keeps the others; replace first removes each record of an entity the import names whose key no record of the import holds, then writes the records as merge does. An import that would remove the record of the Box's default actor is refused, unless it includes that record.
+        :param actor:
+        :param mode: merge, the default, writes each record in place of the record of its key and keeps the others; replace first removes each record of an entity the import names whose key no record of the import holds, then writes the records as merge does. An import that would remove the record of the Box's default actor is refused, unless it includes that record or names another in actor.
         :param time:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -1604,6 +1615,9 @@ class Apiboxes(BaseSDK):
         request = models.ImportApiboxRecordsRequest(
             id=id,
             body=models.ImportBoxRecordsRequest(
+                actor=utils.get_pydantic_model(
+                    actor, Optional[models.ImportRecordsActor]
+                ),
                 entities=utils.unmarshal(entities, Dict[str, List[Dict[str, Any]]]),
                 mode=mode,
                 time=utils.get_pydantic_model(time, Optional[models.ImportRecordsTime]),
