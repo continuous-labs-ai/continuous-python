@@ -7,7 +7,7 @@ from typing_extensions import TypedDict
 
 class ActorTypedDict(TypedDict):
     default: bool
-    r"""Whether a request without the header acts as this caller."""
+    r"""Whether this caller is the build's default: the one a request without the header acts as, until an import of records names another with actor."""
     entity: str
     r"""The entity whose row the id keys."""
     id: str
@@ -20,7 +20,7 @@ class ActorTypedDict(TypedDict):
 
 class Actor(BaseModel):
     default: bool
-    r"""Whether a request without the header acts as this caller."""
+    r"""Whether this caller is the build's default: the one a request without the header acts as, until an import of records names another with actor."""
 
     entity: str
     r"""The entity whose row the id keys."""

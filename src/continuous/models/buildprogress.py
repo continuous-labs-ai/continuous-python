@@ -6,9 +6,10 @@ from .limitation import Limitation, LimitationTypedDict
 from .specificationwarning import SpecificationWarning, SpecificationWarningTypedDict
 from continuous.types import BaseModel, Nullable, UNSET_SENTINEL, UnrecognizedStr
 from datetime import datetime
+import pydantic
 from pydantic import model_serializer
 from typing import List, Literal, Union
-from typing_extensions import TypedDict
+from typing_extensions import Annotated, TypedDict
 
 
 BuildProgressModel = Union[
@@ -40,11 +41,13 @@ class BuildProgressTypedDict(TypedDict):
     model: BuildProgressModel
     r"""The model the builder and reviewer run on, or combined, which currently runs as claude-opus-5-5."""
     phase: Nullable[str]
-    r"""Agent phase. The values are informational and can change. Today's values: research while the research agent indexes the documents and saves the vendor pages they lack; build for generation, review for the separate reviewer, qa while QA tests the running service from outside, after the last review round of a build with credential_ids or from screenshots, repair while the author fixes the findings of a review or QA. Null when not recorded."""
+    r"""Agent phase. The values are informational and can change. Today's values: research while the research agent indexes the documents and saves the vendor pages they lack; build for generation, review for the separate reviewer, qa while QA tests the running service from outside, after the review of a build with credential_ids or from screenshots, repair while the author fixes the findings of a review or QA. Null when not recorded."""
+    qa: bool
+    r"""True once QA has started: while phase is qa, and in the repair after it."""
     review_round: int
-    r"""Review round that phase review, qa, or repair belongs to, from 1. In a build with credential_ids or from screenshots, QA and the repair after it are in round review_rounds + 1. 0 before the first review."""
+    r"""Deprecated: use phase and qa. Kept for older clients: 0 before the review, 1 for the review and its repair, 2 once QA has started."""
     review_rounds: int
-    r"""Review rounds the build runs at most. Fewer run when the reviewer agrees early."""
+    r"""Deprecated: every build runs one review. Kept for older clients, and 1 for every new build."""
     stage: str
     r"""Build stage. The values are informational and can change. Today's values: derive while the effective spec, build skeleton, and sandbox are prepared; build while the coding loop runs; assemble while an accepted artifact publishes."""
     submissions: int
@@ -84,13 +87,26 @@ class BuildProgress(BaseModel):
     r"""The model the builder and reviewer run on, or combined, which currently runs as claude-opus-5-5."""
 
     phase: Nullable[str]
-    r"""Agent phase. The values are informational and can change. Today's values: research while the research agent indexes the documents and saves the vendor pages they lack; build for generation, review for the separate reviewer, qa while QA tests the running service from outside, after the last review round of a build with credential_ids or from screenshots, repair while the author fixes the findings of a review or QA. Null when not recorded."""
+    r"""Agent phase. The values are informational and can change. Today's values: research while the research agent indexes the documents and saves the vendor pages they lack; build for generation, review for the separate reviewer, qa while QA tests the running service from outside, after the review of a build with credential_ids or from screenshots, repair while the author fixes the findings of a review or QA. Null when not recorded."""
 
-    review_round: int
-    r"""Review round that phase review, qa, or repair belongs to, from 1. In a build with credential_ids or from screenshots, QA and the repair after it are in round review_rounds + 1. 0 before the first review."""
+    qa: bool
+    r"""True once QA has started: while phase is qa, and in the repair after it."""
 
-    review_rounds: int
-    r"""Review rounds the build runs at most. Fewer run when the reviewer agrees early."""
+    review_round: Annotated[
+        int,
+        pydantic.Field(
+            deprecated="warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible."
+        ),
+    ]
+    r"""Deprecated: use phase and qa. Kept for older clients: 0 before the review, 1 for the review and its repair, 2 once QA has started."""
+
+    review_rounds: Annotated[
+        int,
+        pydantic.Field(
+            deprecated="warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible."
+        ),
+    ]
+    r"""Deprecated: every build runs one review. Kept for older clients, and 1 for every new build."""
 
     stage: str
     r"""Build stage. The values are informational and can change. Today's values: derive while the effective spec, build skeleton, and sandbox are prepared; build while the coding loop runs; assemble while an accepted artifact publishes."""

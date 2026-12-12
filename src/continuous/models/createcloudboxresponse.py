@@ -2,13 +2,34 @@
 
 from __future__ import annotations
 from .cloudbox import CloudBox, CloudBoxTypedDict
-from continuous.types import BaseModel
+from .cloudboxconnection import CloudBoxConnection, CloudBoxConnectionTypedDict
+from continuous.types import BaseModel, Nullable, UNSET_SENTINEL
+from pydantic import model_serializer
 from typing_extensions import TypedDict
 
 
 class CreateCloudBoxResponseTypedDict(TypedDict):
     cloudbox: CloudBoxTypedDict
+    connection: Nullable[CloudBoxConnectionTypedDict]
+    r"""How to reach the Cloud Box with its credential, as environment variables ready to export. Null when it has no credential, or when it could not be read; read the Cloud Box to get it."""
 
 
 class CreateCloudBoxResponse(BaseModel):
     cloudbox: CloudBox
+
+    connection: Nullable[CloudBoxConnection]
+    r"""How to reach the Cloud Box with its credential, as environment variables ready to export. Null when it has no credential, or when it could not be read; read the Cloud Box to get it."""
+
+    @model_serializer(mode="wrap")
+    def serialize_model(self, handler):
+        serialized = handler(self)
+        m = {}
+
+        for n, f in type(self).model_fields.items():
+            k = f.alias or n
+            val = serialized.get(k, serialized.get(n))
+
+            if val != UNSET_SENTINEL:
+                m[k] = val
+
+        return m

@@ -322,7 +322,7 @@ class Cloudboxes(BaseSDK):
     ) -> models.CreateCloudBoxResponse:
         r"""Create Cloud Box
 
-        Creates a Cloud Box from a ready Snapshot and returns it starting; read it until it is running. From a saved Snapshot it restores what the Snapshot captured. A Cloud Box that cannot start shows why in error; start it again.
+        Creates a Cloud Box from a ready Snapshot and returns it once it is running, with its connection. From a saved Snapshot it restores what the Snapshot captured. A Cloud Box still starting after about a minute answers 409 cloudbox_starting and goes on starting; send the same create with the same Idempotency-Key to wait for it again. A Cloud Box that fails to start is deleted, and the create answers 409 cloudbox_start_failed, as does the same create sent again with the same Idempotency-Key; create it again with a new key.
 
         :param snapshot_id: ID of a ready Snapshot. A Cloud Box from a saved Snapshot keeps the account of the Cloud Box it was saved from.
         :param idempotency_key: Optional key for retrying this create safely. A retry with the same key and request returns the original result with its status; the same key with a different request returns 409 idempotency_conflict. Without a key, each request creates a new resource.
@@ -437,7 +437,7 @@ class Cloudboxes(BaseSDK):
     ) -> models.CreateCloudBoxResponse:
         r"""Create Cloud Box
 
-        Creates a Cloud Box from a ready Snapshot and returns it starting; read it until it is running. From a saved Snapshot it restores what the Snapshot captured. A Cloud Box that cannot start shows why in error; start it again.
+        Creates a Cloud Box from a ready Snapshot and returns it once it is running, with its connection. From a saved Snapshot it restores what the Snapshot captured. A Cloud Box still starting after about a minute answers 409 cloudbox_starting and goes on starting; send the same create with the same Idempotency-Key to wait for it again. A Cloud Box that fails to start is deleted, and the create answers 409 cloudbox_start_failed, as does the same create sent again with the same Idempotency-Key; create it again with a new key.
 
         :param snapshot_id: ID of a ready Snapshot. A Cloud Box from a saved Snapshot keeps the account of the Cloud Box it was saved from.
         :param idempotency_key: Optional key for retrying this create safely. A retry with the same key and request returns the original result with its status; the same key with a different request returns 409 idempotency_conflict. Without a key, each request creates a new resource.
@@ -1169,7 +1169,7 @@ class Cloudboxes(BaseSDK):
     ) -> models.ListCloudBoxPublicAddressesResponse:
         r"""List Cloud Box public addresses
 
-        Returns the public address of each of the Cloud Box's internet-facing resources, such as an internet-facing load balancer, as AWS gives one a public DNS name. A stopped Cloud Box lists its source Snapshot's; they answer once it is started.
+        Returns the public address of each of the Cloud Box's internet-facing resources, such as an internet-facing load balancer, as AWS gives one a public DNS name. A stopped Cloud Box lists those it had when it stopped; they answer once it is started.
 
         :param id: Cloud Box ID.
         :param retries: Override the default retry configuration for this method
@@ -1272,7 +1272,7 @@ class Cloudboxes(BaseSDK):
     ) -> models.ListCloudBoxPublicAddressesResponse:
         r"""List Cloud Box public addresses
 
-        Returns the public address of each of the Cloud Box's internet-facing resources, such as an internet-facing load balancer, as AWS gives one a public DNS name. A stopped Cloud Box lists its source Snapshot's; they answer once it is started.
+        Returns the public address of each of the Cloud Box's internet-facing resources, such as an internet-facing load balancer, as AWS gives one a public DNS name. A stopped Cloud Box lists those it had when it stopped; they answer once it is started.
 
         :param id: Cloud Box ID.
         :param retries: Override the default retry configuration for this method
@@ -1610,10 +1610,10 @@ class Cloudboxes(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.CloudBox:
+    ) -> models.GetCloudBoxResponse:
         r"""Start Cloud Box
 
-        Restores a stopped Cloud Box from its saved state and returns it starting. Read a starting Cloud Box until it is running; one that cannot be restored is stopped again with error set. A workspace at its limit of running Cloud Boxes returns 429 box_quota_exceeded. A running, starting or stopping Cloud Box returns 409 cloudbox_not_stopped.
+        Restores a stopped Cloud Box from its saved state and returns it starting, with its connection. Read a starting Cloud Box until it is running; one that cannot be restored is stopped again with error set. A workspace at its limit of running Cloud Boxes returns 429 box_quota_exceeded. A running, starting or stopping Cloud Box returns 409 cloudbox_not_stopped.
 
         :param id: Cloud Box ID.
         :param retries: Override the default retry configuration for this method
@@ -1679,7 +1679,7 @@ class Cloudboxes(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "202", "application/json"):
-            return unmarshal_json_response(models.CloudBox, http_res)
+            return unmarshal_json_response(models.GetCloudBoxResponse, http_res)
         if utils.match_response(
             http_res, ["401", "404", "409", "429"], "application/problem+json"
         ):
@@ -1709,10 +1709,10 @@ class Cloudboxes(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.CloudBox:
+    ) -> models.GetCloudBoxResponse:
         r"""Start Cloud Box
 
-        Restores a stopped Cloud Box from its saved state and returns it starting. Read a starting Cloud Box until it is running; one that cannot be restored is stopped again with error set. A workspace at its limit of running Cloud Boxes returns 429 box_quota_exceeded. A running, starting or stopping Cloud Box returns 409 cloudbox_not_stopped.
+        Restores a stopped Cloud Box from its saved state and returns it starting, with its connection. Read a starting Cloud Box until it is running; one that cannot be restored is stopped again with error set. A workspace at its limit of running Cloud Boxes returns 429 box_quota_exceeded. A running, starting or stopping Cloud Box returns 409 cloudbox_not_stopped.
 
         :param id: Cloud Box ID.
         :param retries: Override the default retry configuration for this method
@@ -1778,7 +1778,7 @@ class Cloudboxes(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "202", "application/json"):
-            return unmarshal_json_response(models.CloudBox, http_res)
+            return unmarshal_json_response(models.GetCloudBoxResponse, http_res)
         if utils.match_response(
             http_res, ["401", "404", "409", "429"], "application/problem+json"
         ):

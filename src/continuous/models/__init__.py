@@ -297,6 +297,7 @@ if TYPE_CHECKING:
         ImportBoxRecordsRequestTypedDict,
         Mode,
     )
+    from .importrecordsactor import ImportRecordsActor, ImportRecordsActorTypedDict
     from .importrecordstime import ImportRecordsTime, ImportRecordsTimeTypedDict
     from .limitation import Limitation, LimitationTypedDict
     from .list_apibox_record_countsop import (
@@ -818,6 +819,8 @@ __all__ = [
     "ImportApiboxRecordsRequestTypedDict",
     "ImportBoxRecordsRequest",
     "ImportBoxRecordsRequestTypedDict",
+    "ImportRecordsActor",
+    "ImportRecordsActorTypedDict",
     "ImportRecordsTime",
     "ImportRecordsTimeTypedDict",
     "ImportWebboxRecordsRequest",
@@ -1260,6 +1263,8 @@ _dynamic_imports: dict[str, str] = {
     "ImportBoxRecordsRequest": ".importboxrecordsrequest",
     "ImportBoxRecordsRequestTypedDict": ".importboxrecordsrequest",
     "Mode": ".importboxrecordsrequest",
+    "ImportRecordsActor": ".importrecordsactor",
+    "ImportRecordsActorTypedDict": ".importrecordsactor",
     "ImportRecordsTime": ".importrecordstime",
     "ImportRecordsTimeTypedDict": ".importrecordstime",
     "Limitation": ".limitation",
