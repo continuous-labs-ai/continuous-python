@@ -11,6 +11,7 @@ Start API Boxes from API Box Snapshots. Each API Box serves its Snapshot's API a
 * [delete](#delete) - Delete API Box
 * [get](#get) - Get API Box
 * [update](#update) - Update API Box
+* [import_files](#import_files) - Import API Box files
 * [list_records](#list_records) - List API Box records
 * [import_records](#import_records) - Import API Box records
 * [list_record_counts](#list_record_counts) - List API Box record counts
@@ -239,6 +240,54 @@ with Continuous(
 | errors.APIError                   | 500, 503                          | application/problem+json          |
 | errors.ContinuousDefaultError     | 4XX, 5XX                          | \*/\*                             |
 
+## import_files
+
+Stores files on a running API Box's disk, outside its records, all or none. Import the files first, then records whose file fields name them by ref; an import of records that names a file the API Box does not hold is refused at that record. A file whose content does not have its sha256 writes nothing and returns 422 validation with each problem by JSON pointer in records.issues. It returns 409 apibox_stopped while the API Box is not running, 409 apibox_rebuild_required when its Snapshot was built before the data model or its runtime cannot import files, 409 apibox_customer_hosted when it is served at an edge that cannot import files yet, 409 files_unavailable when the API Box keeps no files, such as one started before its environment could keep them, 409 files_limit when the files are over the API Box's limits, and 413 payload_too_large for a request over 16 MiB.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="import-apibox-files" method="post" path="/v1/apibox/{id}/files" example="bad_request_body" -->
+```python
+from continuous import Continuous
+import os
+
+
+with Continuous(
+    api_key_auth=os.getenv("CONTINUOUS_API_KEY_AUTH", ""),
+) as c_client:
+
+    res = c_client.apiboxes.import_files(id="<id>", files=[
+        {
+            "content": "<value>",
+            "sha256": "<value>",
+        },
+    ])
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `id`                                                                | *str*                                                               | :heavy_check_mark:                                                  | Box ID.                                                             |
+| `files`                                                             | List[[models.ImportFile](../../models/importfile.md)]               | :heavy_check_mark:                                                  | The files to store, each with the SHA-256 of its bytes.             |
+| `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |
+
+### Response
+
+**[models.BoxFilesImport](../../models/boxfilesimport.md)**
+
+### Errors
+
+| Error Type                             | Status Code                            | Content Type                           |
+| -------------------------------------- | -------------------------------------- | -------------------------------------- |
+| errors.APIError                        | 400, 401, 404, 408, 409, 413, 415, 422 | application/problem+json               |
+| errors.APIError                        | 500, 503                               | application/problem+json               |
+| errors.ContinuousDefaultError          | 4XX, 5XX                               | \*/\*                                  |
+
 ## list_records
 
 Lists the records of one entity of a running API Box's model, in key order. Each record has the entity's fields. It returns 409 apibox_stopped while the API Box is not running, and 409 apibox_rebuild_required when its Snapshot was built before the data model.
@@ -389,7 +438,7 @@ with Continuous(
 
 ## save_snapshot
 
-Saves a running API Box's service and current state as an API Box Snapshot, ready when the response returns. The API Box keeps running, and a paused one is woken. API Boxes created from the Snapshot start with the saved state instead of a new workspace, so they refuse include_sample_data. The Snapshot outlives the API Box. A starting API Box returns 409 apibox_starting; a stopping or stopped one returns 409 apibox_stopped; one whose runtime cannot save its state returns 409 apibox_rebuild_required.
+Saves a running API Box's service, and its state when the save starts, as an API Box Snapshot. The API Box keeps running and serving while its state freezes, and a paused one is woken. The response returns the Snapshot ready when the save finishes within about 20 seconds, else building; get the Snapshot until it is ready or failed. A failed save has the error code save_failed, or state_too_large for a state over the 1 GiB state limit. API Boxes created from the Snapshot start with the saved state instead of a new workspace, so they refuse include_sample_data. The Snapshot outlives the API Box. A starting API Box returns 409 apibox_starting; a stopping or stopped one returns 409 apibox_stopped; one whose runtime cannot save its state returns 409 apibox_rebuild_required; one whose state another save is freezing returns 409 apibox_save_in_progress.
 
 ### Example Usage
 

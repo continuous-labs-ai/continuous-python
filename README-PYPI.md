@@ -216,6 +216,7 @@ with Continuous(
 * [delete](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxes/README.md#delete) - Delete API Box
 * [get](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxes/README.md#get) - Get API Box
 * [update](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxes/README.md#update) - Update API Box
+* [import_files](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxes/README.md#import_files) - Import API Box files
 * [list_records](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxes/README.md#list_records) - List API Box records
 * [import_records](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxes/README.md#import_records) - Import API Box records
 * [list_record_counts](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxes/README.md#list_record_counts) - List API Box record counts
@@ -294,6 +295,7 @@ with Continuous(
 * [delete](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/webboxes/README.md#delete) - Delete Web Box
 * [get](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/webboxes/README.md#get) - Get Web Box
 * [update](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/webboxes/README.md#update) - Update Web Box
+* [import_files](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/webboxes/README.md#import_files) - Import Web Box files
 * [list_records](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/webboxes/README.md#list_records) - List Web Box records
 * [import_records](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/webboxes/README.md#import_records) - Import Web Box records
 * [list_record_counts](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/webboxes/README.md#list_record_counts) - List Web Box record counts

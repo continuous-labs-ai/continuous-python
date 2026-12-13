@@ -1378,7 +1378,7 @@ class Cloudboxes(BaseSDK):
     ) -> models.CloudBoxSnapshot:
         r"""Save Cloud Box as Snapshot
 
-        Saves a running Cloud Box as a Snapshot and returns it with status creating; read the Snapshot until it is ready or failed. The Snapshot outlives the Cloud Box.
+        Saves a Cloud Box as a Snapshot. A running or idle Cloud Box's Snapshot returns with status creating; read it until it is ready or failed. A stopped Cloud Box's Snapshot keeps the state the stop saved and returns ready; a stopping one's returns creating and is ready once the stop ends. A stopped Cloud Box with no saved state answers 409 cloudbox_state_lost. The Snapshot outlives the Cloud Box.
 
         :param id: ID of the Box to save.
         :param idempotency_key: Optional key for retrying this save safely. A retry with the same key and request returns the Snapshot the first save created. The same key with a different request returns 409 idempotency_conflict.
@@ -1497,7 +1497,7 @@ class Cloudboxes(BaseSDK):
     ) -> models.CloudBoxSnapshot:
         r"""Save Cloud Box as Snapshot
 
-        Saves a running Cloud Box as a Snapshot and returns it with status creating; read the Snapshot until it is ready or failed. The Snapshot outlives the Cloud Box.
+        Saves a Cloud Box as a Snapshot. A running or idle Cloud Box's Snapshot returns with status creating; read it until it is ready or failed. A stopped Cloud Box's Snapshot keeps the state the stop saved and returns ready; a stopping one's returns creating and is ready once the stop ends. A stopped Cloud Box with no saved state answers 409 cloudbox_state_lost. The Snapshot outlives the Cloud Box.
 
         :param id: ID of the Box to save.
         :param idempotency_key: Optional key for retrying this save safely. A retry with the same key and request returns the Snapshot the first save created. The same key with a different request returns 409 idempotency_conflict.

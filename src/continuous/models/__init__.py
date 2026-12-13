@@ -16,6 +16,8 @@ if TYPE_CHECKING:
         APIBoxSnapshotTypedDict,
     )
     from .boxerror import BoxError, BoxErrorCode, BoxErrorTypedDict
+    from .boxfile import BoxFile, BoxFileTypedDict
+    from .boxfilesimport import BoxFilesImport, BoxFilesImportTypedDict
     from .boxrecordcount import BoxRecordCount, BoxRecordCountTypedDict
     from .boxrecordcounts import BoxRecordCounts, BoxRecordCountsTypedDict
     from .boxrecordsimport import BoxRecordsImport, BoxRecordsImportTypedDict
@@ -201,7 +203,12 @@ if TYPE_CHECKING:
         CredentialLoginUpdate,
         CredentialLoginUpdateTypedDict,
     )
-    from .credentialoauth import AuthMethod, CredentialOAuth, CredentialOAuthTypedDict
+    from .credentialoauth import (
+        AuthMethod,
+        CredentialOAuth,
+        CredentialOAuthTypedDict,
+        GrantType,
+    )
     from .credentialoauthrequest import (
         CredentialOAuthRequest,
         CredentialOAuthRequestTypedDict,
@@ -284,19 +291,32 @@ if TYPE_CHECKING:
         GetWebBoxResponseStatus,
         GetWebBoxResponseTypedDict,
     )
+    from .import_apibox_filesop import (
+        ImportApiboxFilesRequest,
+        ImportApiboxFilesRequestTypedDict,
+    )
     from .import_apibox_recordsop import (
         ImportApiboxRecordsRequest,
         ImportApiboxRecordsRequestTypedDict,
     )
+    from .import_webbox_filesop import (
+        ImportWebboxFilesRequest,
+        ImportWebboxFilesRequestTypedDict,
+    )
     from .import_webbox_recordsop import (
         ImportWebboxRecordsRequest,
         ImportWebboxRecordsRequestTypedDict,
+    )
+    from .importboxfilesrequest import (
+        ImportBoxFilesRequest,
+        ImportBoxFilesRequestTypedDict,
     )
     from .importboxrecordsrequest import (
         ImportBoxRecordsRequest,
         ImportBoxRecordsRequestTypedDict,
         Mode,
     )
+    from .importfile import ImportFile, ImportFileTypedDict
     from .importrecordsactor import ImportRecordsActor, ImportRecordsActorTypedDict
     from .importrecordstime import ImportRecordsTime, ImportRecordsTimeTypedDict
     from .limitation import Limitation, LimitationTypedDict
@@ -621,6 +641,10 @@ __all__ = [
     "BoxError",
     "BoxErrorCode",
     "BoxErrorTypedDict",
+    "BoxFile",
+    "BoxFileTypedDict",
+    "BoxFilesImport",
+    "BoxFilesImportTypedDict",
     "BoxRecordCount",
     "BoxRecordCountTypedDict",
     "BoxRecordCounts",
@@ -815,14 +839,23 @@ __all__ = [
     "GetWebboxSnapshotModelResponseTypedDict",
     "GetWebboxSnapshotRequest",
     "GetWebboxSnapshotRequestTypedDict",
+    "GrantType",
+    "ImportApiboxFilesRequest",
+    "ImportApiboxFilesRequestTypedDict",
     "ImportApiboxRecordsRequest",
     "ImportApiboxRecordsRequestTypedDict",
+    "ImportBoxFilesRequest",
+    "ImportBoxFilesRequestTypedDict",
     "ImportBoxRecordsRequest",
     "ImportBoxRecordsRequestTypedDict",
+    "ImportFile",
+    "ImportFileTypedDict",
     "ImportRecordsActor",
     "ImportRecordsActorTypedDict",
     "ImportRecordsTime",
     "ImportRecordsTimeTypedDict",
+    "ImportWebboxFilesRequest",
+    "ImportWebboxFilesRequestTypedDict",
     "ImportWebboxRecordsRequest",
     "ImportWebboxRecordsRequestTypedDict",
     "Kind",
@@ -1057,6 +1090,10 @@ _dynamic_imports: dict[str, str] = {
     "BoxError": ".boxerror",
     "BoxErrorCode": ".boxerror",
     "BoxErrorTypedDict": ".boxerror",
+    "BoxFile": ".boxfile",
+    "BoxFileTypedDict": ".boxfile",
+    "BoxFilesImport": ".boxfilesimport",
+    "BoxFilesImportTypedDict": ".boxfilesimport",
     "BoxRecordCount": ".boxrecordcount",
     "BoxRecordCountTypedDict": ".boxrecordcount",
     "BoxRecordCounts": ".boxrecordcounts",
@@ -1197,6 +1234,7 @@ _dynamic_imports: dict[str, str] = {
     "AuthMethod": ".credentialoauth",
     "CredentialOAuth": ".credentialoauth",
     "CredentialOAuthTypedDict": ".credentialoauth",
+    "GrantType": ".credentialoauth",
     "CredentialOAuthRequest": ".credentialoauthrequest",
     "CredentialOAuthRequestTypedDict": ".credentialoauthrequest",
     "DeleteApiboxSnapshotRequest": ".delete_apibox_snapshotop",
@@ -1256,13 +1294,21 @@ _dynamic_imports: dict[str, str] = {
     "GetWebBoxResponse": ".getwebboxresponse",
     "GetWebBoxResponseStatus": ".getwebboxresponse",
     "GetWebBoxResponseTypedDict": ".getwebboxresponse",
+    "ImportApiboxFilesRequest": ".import_apibox_filesop",
+    "ImportApiboxFilesRequestTypedDict": ".import_apibox_filesop",
     "ImportApiboxRecordsRequest": ".import_apibox_recordsop",
     "ImportApiboxRecordsRequestTypedDict": ".import_apibox_recordsop",
+    "ImportWebboxFilesRequest": ".import_webbox_filesop",
+    "ImportWebboxFilesRequestTypedDict": ".import_webbox_filesop",
     "ImportWebboxRecordsRequest": ".import_webbox_recordsop",
     "ImportWebboxRecordsRequestTypedDict": ".import_webbox_recordsop",
+    "ImportBoxFilesRequest": ".importboxfilesrequest",
+    "ImportBoxFilesRequestTypedDict": ".importboxfilesrequest",
     "ImportBoxRecordsRequest": ".importboxrecordsrequest",
     "ImportBoxRecordsRequestTypedDict": ".importboxrecordsrequest",
     "Mode": ".importboxrecordsrequest",
+    "ImportFile": ".importfile",
+    "ImportFileTypedDict": ".importfile",
     "ImportRecordsActor": ".importrecordsactor",
     "ImportRecordsActorTypedDict": ".importrecordsactor",
     "ImportRecordsTime": ".importrecordstime",

@@ -18,10 +18,12 @@ BuildErrorCode = Union[
         "specification_validation_failed",
         "live_credential_rejected",
         "live_rate_limited",
+        "save_failed",
+        "state_too_large",
     ],
     UnrecognizedStr,
 ]
-r"""Stable build error code. live_credential_rejected is a build that waited for its rejected live credentials and was not resumed within 7 days; live_rate_limited is one that waited for the live system's rate limit and was not resumed within 7 days."""
+r"""Stable build error code. live_credential_rejected is a build that waited for its rejected live credentials and was not resumed within 7 days; live_rate_limited is one that waited for the live system's rate limit and was not resumed within 7 days. save_failed is a save of a Box that could not finish, and state_too_large a save whose state is over the 1 GiB state limit."""
 
 
 Reason = Union[
@@ -41,7 +43,7 @@ class BuildErrorTypedDict(TypedDict):
     agent_message: Nullable[str]
     r"""Plain-text explanation from the build agent when it could not continue, or the problems the check of the build's index found, for debugging. At most 4096 UTF-8 bytes."""
     code: BuildErrorCode
-    r"""Stable build error code. live_credential_rejected is a build that waited for its rejected live credentials and was not resumed within 7 days; live_rate_limited is one that waited for the live system's rate limit and was not resumed within 7 days."""
+    r"""Stable build error code. live_credential_rejected is a build that waited for its rejected live credentials and was not resumed within 7 days; live_rate_limited is one that waited for the live system's rate limit and was not resumed within 7 days. save_failed is a save of a Box that could not finish, and state_too_large a save whose state is over the 1 GiB state limit."""
     detail: str
     r"""Safe human-readable error detail."""
     reason: Nullable[Reason]
@@ -56,7 +58,7 @@ class BuildError(BaseModel):
     r"""Plain-text explanation from the build agent when it could not continue, or the problems the check of the build's index found, for debugging. At most 4096 UTF-8 bytes."""
 
     code: BuildErrorCode
-    r"""Stable build error code. live_credential_rejected is a build that waited for its rejected live credentials and was not resumed within 7 days; live_rate_limited is one that waited for the live system's rate limit and was not resumed within 7 days."""
+    r"""Stable build error code. live_credential_rejected is a build that waited for its rejected live credentials and was not resumed within 7 days; live_rate_limited is one that waited for the live system's rate limit and was not resumed within 7 days. save_failed is a save of a Box that could not finish, and state_too_large a save whose state is over the 1 GiB state limit."""
 
     detail: str
     r"""Safe human-readable error detail."""

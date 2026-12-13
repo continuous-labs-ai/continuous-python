@@ -16,6 +16,16 @@ AuthMethod = Union[
 r"""How the client authenticates: client_secret, or private_key_jwt, a JWT assertion signed with its private key."""
 
 
+GrantType = Union[
+    Literal[
+        "client_credentials",
+        "refresh_token",
+    ],
+    UnrecognizedStr,
+]
+r"""How the API gets each access token: client_credentials, or refresh_token, with the refresh token a person's consent gave."""
+
+
 class CredentialOAuthTypedDict(TypedDict):
     algorithm: str
     r"""The JWS algorithm of a private_key_jwt client's assertion, or empty."""
@@ -23,10 +33,12 @@ class CredentialOAuthTypedDict(TypedDict):
     r"""How the client authenticates: client_secret, or private_key_jwt, a JWT assertion signed with its private key."""
     client_id: str
     r"""The OAuth 2.0 client ID."""
+    grant_type: GrantType
+    r"""How the API gets each access token: client_credentials, or refresh_token, with the refresh token a person's consent gave."""
     key_id: str
     r"""The kid of a private_key_jwt client's key, such as a NetSuite certificate ID, or empty."""
     scope: str
-    r"""The space-separated scopes the token is requested with, or empty for the client's default."""
+    r"""The space-separated scopes the token is requested with, or empty for the client's default. Empty with refresh_token, whose token carries the scopes the person granted."""
     token_url: str
     r"""The https URL of the OAuth 2.0 token endpoint."""
 
@@ -41,11 +53,14 @@ class CredentialOAuth(BaseModel):
     client_id: str
     r"""The OAuth 2.0 client ID."""
 
+    grant_type: GrantType
+    r"""How the API gets each access token: client_credentials, or refresh_token, with the refresh token a person's consent gave."""
+
     key_id: str
     r"""The kid of a private_key_jwt client's key, such as a NetSuite certificate ID, or empty."""
 
     scope: str
-    r"""The space-separated scopes the token is requested with, or empty for the client's default."""
+    r"""The space-separated scopes the token is requested with, or empty for the client's default. Empty with refresh_token, whose token carries the scopes the person granted."""
 
     token_url: str
     r"""The https URL of the OAuth 2.0 token endpoint."""
