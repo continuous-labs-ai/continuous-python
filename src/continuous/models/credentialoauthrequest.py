@@ -20,6 +20,8 @@ class CredentialOAuthRequestTypedDict(TypedDict):
     r"""The kid header of the assertion, such as the certificate ID NetSuite shows for the uploaded certificate. Only with private_key."""
     private_key: NotRequired[str]
     r"""The client's PEM private key (PKCS #8, PKCS #1 or SEC 1), which signs a JWT assertion for each token. Send exactly one of client_secret and private_key. The API never returns it."""
+    refresh_token: NotRequired[str]
+    r"""The refresh token the person's consent gave. The API uses the refresh_token grant and never returns it. Only with client_secret, and without scope."""
     scope: NotRequired[str]
     r"""Space-separated scopes to request. A private_key_jwt client sends them in its assertion's scope claim, as NetSuite reads them."""
 
@@ -43,13 +45,23 @@ class CredentialOAuthRequest(BaseModel):
     private_key: Optional[str] = None
     r"""The client's PEM private key (PKCS #8, PKCS #1 or SEC 1), which signs a JWT assertion for each token. Send exactly one of client_secret and private_key. The API never returns it."""
 
+    refresh_token: Optional[str] = None
+    r"""The refresh token the person's consent gave. The API uses the refresh_token grant and never returns it. Only with client_secret, and without scope."""
+
     scope: Optional[str] = None
     r"""Space-separated scopes to request. A private_key_jwt client sends them in its assertion's scope claim, as NetSuite reads them."""
 
     @model_serializer(mode="wrap")
     def serialize_model(self, handler):
         optional_fields = set(
-            ["algorithm", "client_secret", "key_id", "private_key", "scope"]
+            [
+                "algorithm",
+                "client_secret",
+                "key_id",
+                "private_key",
+                "refresh_token",
+                "scope",
+            ]
         )
         serialized = handler(self)
         m = {}

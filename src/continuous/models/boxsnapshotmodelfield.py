@@ -13,6 +13,8 @@ class BoxSnapshotModelFieldTypedDict(TypedDict):
     r"""Field name."""
     allowed_values: NotRequired[List[str]]
     r"""The values the contract allows the field, or each of its items for a repeated field. Absent when the contract lists none."""
+    computed: NotRequired[bool]
+    r"""True where the Box computes the field's value, such as a URL, a slug or a count: its build found that a record given another value does not keep it, so an import's record leaves it out, or gives the value the Box computes where the field is required. Absent otherwise, and for a Snapshot whose build did not record it; build on the Snapshot to add it."""
     description: NotRequired[str]
     r"""The first 500 characters of the field's description in the service's contract, or the build's for an entity the contract does not list. Absent when neither states one."""
     format_: NotRequired[str]
@@ -32,6 +34,9 @@ class BoxSnapshotModelField(BaseModel):
     allowed_values: Optional[List[str]] = None
     r"""The values the contract allows the field, or each of its items for a repeated field. Absent when the contract lists none."""
 
+    computed: Optional[bool] = None
+    r"""True where the Box computes the field's value, such as a URL, a slug or a count: its build found that a record given another value does not keep it, so an import's record leaves it out, or gives the value the Box computes where the field is required. Absent otherwise, and for a Snapshot whose build did not record it; build on the Snapshot to add it."""
+
     description: Optional[str] = None
     r"""The first 500 characters of the field's description in the service's contract, or the build's for an entity the contract does not list. Absent when neither states one."""
 
@@ -50,7 +55,15 @@ class BoxSnapshotModelField(BaseModel):
     @model_serializer(mode="wrap")
     def serialize_model(self, handler):
         optional_fields = set(
-            ["allowed_values", "description", "format", "nullable", "repeated", "type"]
+            [
+                "allowed_values",
+                "computed",
+                "description",
+                "format",
+                "nullable",
+                "repeated",
+                "type",
+            ]
         )
         serialized = handler(self)
         m = {}

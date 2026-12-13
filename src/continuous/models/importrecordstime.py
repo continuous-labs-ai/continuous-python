@@ -8,9 +8,9 @@ from typing_extensions import TypedDict
 
 class ImportRecordsTimeTypedDict(TypedDict):
     as_of: datetime
-    r"""The time the dataset's times are relative to. Every field whose format is date-time, date or unix-time moves by the Box's current time minus as_of."""
+    r"""The time the dataset's times are relative to. Every time in a record moves by the Box's current time minus as_of: each field whose format is date-time, date or unix-time, each RFC 3339 date-time at any depth, and each date or epoch time in seconds or milliseconds whose member is named as a time, such as created, ts, post_at, dueDate or internalDate."""
 
 
 class ImportRecordsTime(BaseModel):
     as_of: datetime
-    r"""The time the dataset's times are relative to. Every field whose format is date-time, date or unix-time moves by the Box's current time minus as_of."""
+    r"""The time the dataset's times are relative to. Every time in a record moves by the Box's current time minus as_of: each field whose format is date-time, date or unix-time, each RFC 3339 date-time at any depth, and each date or epoch time in seconds or milliseconds whose member is named as a time, such as created, ts, post_at, dueDate or internalDate."""
