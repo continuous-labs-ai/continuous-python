@@ -16,7 +16,7 @@ class Credentials(BaseSDK):
     def list(
         self,
         *,
-        limit: Optional[int] = None,
+        limit: Optional[int] = 50,
         cursor: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -148,7 +148,7 @@ class Credentials(BaseSDK):
     async def list_async(
         self,
         *,
-        limit: Optional[int] = None,
+        limit: Optional[int] = 50,
         cursor: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
