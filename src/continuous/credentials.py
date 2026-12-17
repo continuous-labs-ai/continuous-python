@@ -16,7 +16,7 @@ class Credentials(BaseSDK):
     def list(
         self,
         *,
-        limit: Optional[int] = 50,
+        limit: Optional[int] = None,
         cursor: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -124,9 +124,7 @@ class Credentials(BaseSDK):
                 ),
                 next=next_func,
             )
-        if utils.match_response(
-            http_res, ["400", "401", "422"], "application/problem+json"
-        ):
+        if utils.match_response(http_res, ["400", "401"], "application/problem+json"):
             response_data = unmarshal_json_response(errors.APIErrorData, http_res)
             raise errors.APIError(response_data, http_res)
         if utils.match_response(http_res, ["500", "503"], "application/problem+json"):
@@ -148,7 +146,7 @@ class Credentials(BaseSDK):
     async def list_async(
         self,
         *,
-        limit: Optional[int] = 50,
+        limit: Optional[int] = None,
         cursor: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -259,9 +257,7 @@ class Credentials(BaseSDK):
                 ),
                 next=next_func,
             )
-        if utils.match_response(
-            http_res, ["400", "401", "422"], "application/problem+json"
-        ):
+        if utils.match_response(http_res, ["400", "401"], "application/problem+json"):
             response_data = unmarshal_json_response(errors.APIErrorData, http_res)
             raise errors.APIError(response_data, http_res)
         if utils.match_response(http_res, ["500", "503"], "application/problem+json"):
@@ -390,9 +386,7 @@ class Credentials(BaseSDK):
         if utils.match_response(http_res, "201", "application/json"):
             return unmarshal_json_response(models.Credential, http_res)
         if utils.match_response(
-            http_res,
-            ["400", "401", "408", "413", "415", "422"],
-            "application/problem+json",
+            http_res, ["400", "401", "408", "413", "415"], "application/problem+json"
         ):
             response_data = unmarshal_json_response(errors.APIErrorData, http_res)
             raise errors.APIError(response_data, http_res)
@@ -522,9 +516,7 @@ class Credentials(BaseSDK):
         if utils.match_response(http_res, "201", "application/json"):
             return unmarshal_json_response(models.Credential, http_res)
         if utils.match_response(
-            http_res,
-            ["400", "401", "408", "413", "415", "422"],
-            "application/problem+json",
+            http_res, ["400", "401", "408", "413", "415"], "application/problem+json"
         ):
             response_data = unmarshal_json_response(errors.APIErrorData, http_res)
             raise errors.APIError(response_data, http_res)
@@ -1059,7 +1051,7 @@ class Credentials(BaseSDK):
             return unmarshal_json_response(models.Credential, http_res)
         if utils.match_response(
             http_res,
-            ["400", "401", "403", "404", "408", "413", "415", "422"],
+            ["400", "401", "403", "404", "408", "413", "415"],
             "application/problem+json",
         ):
             response_data = unmarshal_json_response(errors.APIErrorData, http_res)
@@ -1191,7 +1183,7 @@ class Credentials(BaseSDK):
             return unmarshal_json_response(models.Credential, http_res)
         if utils.match_response(
             http_res,
-            ["400", "401", "403", "404", "408", "413", "415", "422"],
+            ["400", "401", "403", "404", "408", "413", "415"],
             "application/problem+json",
         ):
             response_data = unmarshal_json_response(errors.APIErrorData, http_res)
