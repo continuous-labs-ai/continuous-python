@@ -1,4 +1,4 @@
-# StopCloudboxRequest
+# StopCloudBoxRequest
 
 
 ## Fields

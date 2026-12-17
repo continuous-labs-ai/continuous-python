@@ -1,4 +1,4 @@
-# ListApiboxRecordsRequest
+# ListAPIBoxRecordsRequest
 
 
 ## Fields

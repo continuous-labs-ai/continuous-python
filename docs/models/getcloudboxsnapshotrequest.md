@@ -1,4 +1,4 @@
-# GetCloudboxSnapshotRequest
+# GetCloudBoxSnapshotRequest
 
 
 ## Fields

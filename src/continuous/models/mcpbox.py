@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 from .boxerror import BoxError, BoxErrorTypedDict
+from .mcpboxconnection import MCPBoxConnection, MCPBoxConnectionTypedDict
 from continuous.types import BaseModel, Nullable, UNSET_SENTINEL, UnrecognizedStr
 from datetime import datetime
 from pydantic import model_serializer
-from typing import Any, Literal, Union
+from typing import Dict, Literal, Union
 from typing_extensions import TypedDict
 
 
@@ -15,50 +16,51 @@ MCPBoxStatus = Union[
         "running",
         "stopping",
         "stopped",
+        "deleted",
     ],
     UnrecognizedStr,
 ]
-r"""starting while its runtime boots; running while it serves MCP; stopping while it releases its runtime; stopped when it holds no runtime."""
+r"""starting while its runtime boots; running while it serves MCP; stopping while it releases its runtime; stopped when it holds no runtime; deleted in a list of deleted MCP Boxes."""
 
 
 class MCPBoxTypedDict(TypedDict):
-    apibox_id: str
-    r"""The API Box it fronts, whose state its tools read and change; empty for a deleted MCP Box."""
+    api_box_id: Nullable[str]
+    r"""The API Box it fronts, whose state its tools read and change, or null for a deleted MCP Box."""
+    connection: Nullable[MCPBoxConnectionTypedDict]
+    r"""How to reach the MCP Box. Null on each MCP Box of a list; get the MCP Box to read it."""
     created_at: datetime
     r"""MCP Box creation time."""
     deleted_at: Nullable[datetime]
-    r"""When the Box was deleted, in a list of deleted Boxes; null otherwise."""
-    endpoint: str
-    r"""Base URL of the MCP Box. Send MCP Streamable HTTP requests to it followed by /mcp, with the MCP Box's token in X-Continuous-Token."""
+    r"""When the MCP Box was deleted, or null."""
     error: Nullable[BoxErrorTypedDict]
     id: str
     r"""MCP Box ID."""
     last_active_at: datetime
-    r"""Time of the Box's last data-plane activity."""
-    metadata: Any
-    r"""Customer JSON metadata, or null."""
+    r"""Time of the MCP Box's last data-plane activity."""
+    metadata: Nullable[Dict[str, str]]
+    r"""Customer metadata, or null."""
     name: str
     r"""MCP Box name. The ID is its identity, and names need not be unique."""
-    snapshot_id: str
-    r"""The MCP Box Snapshot it serves; empty for a deleted MCP Box whose Snapshot is deleted too."""
+    snapshot_id: Nullable[str]
+    r"""The MCP Box Snapshot it serves, or null for a deleted MCP Box whose Snapshot is deleted too."""
     status: MCPBoxStatus
-    r"""starting while its runtime boots; running while it serves MCP; stopping while it releases its runtime; stopped when it holds no runtime."""
+    r"""starting while its runtime boots; running while it serves MCP; stopping while it releases its runtime; stopped when it holds no runtime; deleted in a list of deleted MCP Boxes."""
     status_changed_at: datetime
-    r"""When the Box entered its current status, such as how long it has been starting."""
+    r"""When the MCP Box entered its current status."""
 
 
 class MCPBox(BaseModel):
-    apibox_id: str
-    r"""The API Box it fronts, whose state its tools read and change; empty for a deleted MCP Box."""
+    api_box_id: Nullable[str]
+    r"""The API Box it fronts, whose state its tools read and change, or null for a deleted MCP Box."""
+
+    connection: Nullable[MCPBoxConnection]
+    r"""How to reach the MCP Box. Null on each MCP Box of a list; get the MCP Box to read it."""
 
     created_at: datetime
     r"""MCP Box creation time."""
 
     deleted_at: Nullable[datetime]
-    r"""When the Box was deleted, in a list of deleted Boxes; null otherwise."""
-
-    endpoint: str
-    r"""Base URL of the MCP Box. Send MCP Streamable HTTP requests to it followed by /mcp, with the MCP Box's token in X-Continuous-Token."""
+    r"""When the MCP Box was deleted, or null."""
 
     error: Nullable[BoxError]
 
@@ -66,22 +68,22 @@ class MCPBox(BaseModel):
     r"""MCP Box ID."""
 
     last_active_at: datetime
-    r"""Time of the Box's last data-plane activity."""
+    r"""Time of the MCP Box's last data-plane activity."""
 
-    metadata: Any
-    r"""Customer JSON metadata, or null."""
+    metadata: Nullable[Dict[str, str]]
+    r"""Customer metadata, or null."""
 
     name: str
     r"""MCP Box name. The ID is its identity, and names need not be unique."""
 
-    snapshot_id: str
-    r"""The MCP Box Snapshot it serves; empty for a deleted MCP Box whose Snapshot is deleted too."""
+    snapshot_id: Nullable[str]
+    r"""The MCP Box Snapshot it serves, or null for a deleted MCP Box whose Snapshot is deleted too."""
 
     status: MCPBoxStatus
-    r"""starting while its runtime boots; running while it serves MCP; stopping while it releases its runtime; stopped when it holds no runtime."""
+    r"""starting while its runtime boots; running while it serves MCP; stopping while it releases its runtime; stopped when it holds no runtime; deleted in a list of deleted MCP Boxes."""
 
     status_changed_at: datetime
-    r"""When the Box entered its current status, such as how long it has been starting."""
+    r"""When the MCP Box entered its current status."""
 
     @model_serializer(mode="wrap")
     def serialize_model(self, handler):

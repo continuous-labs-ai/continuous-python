@@ -2,16 +2,36 @@
 
 from __future__ import annotations
 from .cloudboxpublicaddress import CloudBoxPublicAddress, CloudBoxPublicAddressTypedDict
-from continuous.types import BaseModel
+from continuous.types import BaseModel, Nullable, UNSET_SENTINEL
+from pydantic import model_serializer
 from typing import List
 from typing_extensions import TypedDict
 
 
 class ListCloudBoxPublicAddressesResponseTypedDict(TypedDict):
-    public_addresses: List[CloudBoxPublicAddressTypedDict]
-    r"""The Cloud Box's internet-facing resources' addresses, sorted by route. Empty where the API serves no public addresses."""
+    data: List[CloudBoxPublicAddressTypedDict]
+    r"""Public addresses in this page."""
+    next_cursor: Nullable[str]
+    r"""Cursor for the next page, or null."""
 
 
 class ListCloudBoxPublicAddressesResponse(BaseModel):
-    public_addresses: List[CloudBoxPublicAddress]
-    r"""The Cloud Box's internet-facing resources' addresses, sorted by route. Empty where the API serves no public addresses."""
+    data: List[CloudBoxPublicAddress]
+    r"""Public addresses in this page."""
+
+    next_cursor: Nullable[str]
+    r"""Cursor for the next page, or null."""
+
+    @model_serializer(mode="wrap")
+    def serialize_model(self, handler):
+        serialized = handler(self)
+        m = {}
+
+        for n, f in type(self).model_fields.items():
+            k = f.alias or n
+            val = serialized.get(k, serialized.get(n))
+
+            if val != UNSET_SENTINEL:
+                m[k] = val
+
+        return m

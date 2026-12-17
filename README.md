@@ -121,10 +121,10 @@ import os
 
 
 with Continuous(
-    api_key_auth=os.getenv("CONTINUOUS_API_KEY_AUTH", ""),
+    api_key=os.getenv("CONTINUOUS_API_KEY", ""),
 ) as c_client:
 
-    res = c_client.apiboxes.list(limit=50)
+    res = c_client.api_box_builds.list(limit=50)
 
     while res is not None:
         # Handle items
@@ -145,10 +145,10 @@ import os
 async def main():
 
     async with Continuous(
-        api_key_auth=os.getenv("CONTINUOUS_API_KEY_AUTH", ""),
+        api_key=os.getenv("CONTINUOUS_API_KEY", ""),
     ) as c_client:
 
-        res = await c_client.apiboxes.list_async(limit=50)
+        res = await c_client.api_box_builds.list_async(limit=50)
 
         while res is not None:
             # Handle items
@@ -166,21 +166,21 @@ asyncio.run(main())
 
 This SDK supports the following security scheme globally:
 
-| Name           | Type | Scheme      | Environment Variable      |
-| -------------- | ---- | ----------- | ------------------------- |
-| `api_key_auth` | http | HTTP Bearer | `CONTINUOUS_API_KEY_AUTH` |
+| Name      | Type | Scheme      | Environment Variable |
+| --------- | ---- | ----------- | -------------------- |
+| `api_key` | http | HTTP Bearer | `CONTINUOUS_API_KEY` |
 
-To authenticate with the API the `api_key_auth` parameter must be set when initializing the SDK client instance. For example:
+To authenticate with the API the `api_key` parameter must be set when initializing the SDK client instance. For example:
 ```python
 from continuous import Continuous
 import os
 
 
 with Continuous(
-    api_key_auth=os.getenv("CONTINUOUS_API_KEY_AUTH", ""),
+    api_key=os.getenv("CONTINUOUS_API_KEY", ""),
 ) as c_client:
 
-    res = c_client.apiboxes.list(limit=50)
+    res = c_client.api_box_builds.list(limit=50)
 
     while res is not None:
         # Handle items
@@ -196,20 +196,24 @@ with Continuous(
 <details open>
 <summary>Available methods</summary>
 
-### [ApiboxSnapshots](docs/sdks/apiboxsnapshots/README.md)
+### [ApiBoxBuilds](docs/sdks/apiboxbuilds/README.md)
+
+* [list](docs/sdks/apiboxbuilds/README.md#list) - List API Box builds
+* [create](docs/sdks/apiboxbuilds/README.md#create) - Create API Box build
+* [get](docs/sdks/apiboxbuilds/README.md#get) - Get API Box build
+* [cancel](docs/sdks/apiboxbuilds/README.md#cancel) - Cancel API Box build
+* [pause](docs/sdks/apiboxbuilds/README.md#pause) - Pause API Box build
+* [resume](docs/sdks/apiboxbuilds/README.md#resume) - Resume API Box build
+
+### [ApiBoxSnapshots](docs/sdks/apiboxsnapshots/README.md)
 
 * [list](docs/sdks/apiboxsnapshots/README.md#list) - List API Box Snapshots
-* [create](docs/sdks/apiboxsnapshots/README.md#create) - Create API Box Snapshot
 * [delete](docs/sdks/apiboxsnapshots/README.md#delete) - Delete API Box Snapshot
 * [get](docs/sdks/apiboxsnapshots/README.md#get) - Get API Box Snapshot
 * [update](docs/sdks/apiboxsnapshots/README.md#update) - Update API Box Snapshot
-* [cancel](docs/sdks/apiboxsnapshots/README.md#cancel) - Cancel API Box Snapshot build
 * [clone](docs/sdks/apiboxsnapshots/README.md#clone) - Clone API Box Snapshot
-* [get_model](docs/sdks/apiboxsnapshots/README.md#get_model) - Get API Box Snapshot model
-* [pause](docs/sdks/apiboxsnapshots/README.md#pause) - Pause API Box Snapshot build
-* [resume](docs/sdks/apiboxsnapshots/README.md#resume) - Resume API Box Snapshot build
 
-### [Apiboxes](docs/sdks/apiboxes/README.md)
+### [ApiBoxes](docs/sdks/apiboxes/README.md)
 
 * [list](docs/sdks/apiboxes/README.md#list) - List API Boxes
 * [create](docs/sdks/apiboxes/README.md#create) - Create API Box
@@ -220,19 +224,19 @@ with Continuous(
 * [list_records](docs/sdks/apiboxes/README.md#list_records) - List API Box records
 * [import_records](docs/sdks/apiboxes/README.md#import_records) - Import API Box records
 * [list_record_counts](docs/sdks/apiboxes/README.md#list_record_counts) - List API Box record counts
-* [save_snapshot](docs/sdks/apiboxes/README.md#save_snapshot) - Save API Box as Snapshot
+* [save](docs/sdks/apiboxes/README.md#save) - Save API Box as Snapshot
 * [start](docs/sdks/apiboxes/README.md#start) - Start API Box
 * [list_steps](docs/sdks/apiboxes/README.md#list_steps) - List API Box steps
 * [stop](docs/sdks/apiboxes/README.md#stop) - Stop API Box
 
-### [CloudboxSnapshots](docs/sdks/cloudboxsnapshots/README.md)
+### [CloudBoxSnapshots](docs/sdks/cloudboxsnapshots/README.md)
 
 * [list](docs/sdks/cloudboxsnapshots/README.md#list) - List Cloud Box Snapshots
 * [delete](docs/sdks/cloudboxsnapshots/README.md#delete) - Delete Cloud Box Snapshot
 * [get](docs/sdks/cloudboxsnapshots/README.md#get) - Get Cloud Box Snapshot
 * [update](docs/sdks/cloudboxsnapshots/README.md#update) - Update Cloud Box Snapshot
 
-### [Cloudboxes](docs/sdks/cloudboxes/README.md)
+### [CloudBoxes](docs/sdks/cloudboxes/README.md)
 
 * [list](docs/sdks/cloudboxes/README.md#list) - List Cloud Boxes
 * [create](docs/sdks/cloudboxes/README.md#create) - Create Cloud Box
@@ -240,7 +244,7 @@ with Continuous(
 * [get](docs/sdks/cloudboxes/README.md#get) - Get Cloud Box
 * [update](docs/sdks/cloudboxes/README.md#update) - Update Cloud Box
 * [list_public_addresses](docs/sdks/cloudboxes/README.md#list_public_addresses) - List Cloud Box public addresses
-* [save_snapshot](docs/sdks/cloudboxes/README.md#save_snapshot) - Save Cloud Box as Snapshot
+* [save](docs/sdks/cloudboxes/README.md#save) - Save Cloud Box as Snapshot
 * [start](docs/sdks/cloudboxes/README.md#start) - Start Cloud Box
 * [stop](docs/sdks/cloudboxes/README.md#stop) - Stop Cloud Box
 
@@ -252,43 +256,52 @@ with Continuous(
 * [get](docs/sdks/credentials/README.md#get) - Get credential
 * [update](docs/sdks/credentials/README.md#update) - Update credential
 
-### [McpboxSnapshots](docs/sdks/mcpboxsnapshots/README.md)
+### [McpBoxBuilds](docs/sdks/mcpboxbuilds/README.md)
+
+* [list](docs/sdks/mcpboxbuilds/README.md#list) - List MCP Box builds
+* [create](docs/sdks/mcpboxbuilds/README.md#create) - Create MCP Box build
+* [get](docs/sdks/mcpboxbuilds/README.md#get) - Get MCP Box build
+* [cancel](docs/sdks/mcpboxbuilds/README.md#cancel) - Cancel MCP Box build
+* [pause](docs/sdks/mcpboxbuilds/README.md#pause) - Pause MCP Box build
+* [resume](docs/sdks/mcpboxbuilds/README.md#resume) - Resume MCP Box build
+
+### [McpBoxSnapshots](docs/sdks/mcpboxsnapshots/README.md)
 
 * [list](docs/sdks/mcpboxsnapshots/README.md#list) - List MCP Box Snapshots
-* [create](docs/sdks/mcpboxsnapshots/README.md#create) - Create MCP Box Snapshot
 * [delete](docs/sdks/mcpboxsnapshots/README.md#delete) - Delete MCP Box Snapshot
 * [get](docs/sdks/mcpboxsnapshots/README.md#get) - Get MCP Box Snapshot
 * [update](docs/sdks/mcpboxsnapshots/README.md#update) - Update MCP Box Snapshot
-* [cancel](docs/sdks/mcpboxsnapshots/README.md#cancel) - Cancel MCP Box Snapshot build
 * [clone](docs/sdks/mcpboxsnapshots/README.md#clone) - Clone MCP Box Snapshot
-* [pause](docs/sdks/mcpboxsnapshots/README.md#pause) - Pause MCP Box Snapshot build
-* [resume](docs/sdks/mcpboxsnapshots/README.md#resume) - Resume MCP Box Snapshot build
 
-### [Mcpboxes](docs/sdks/mcpboxes/README.md)
+### [McpBoxes](docs/sdks/mcpboxes/README.md)
 
 * [list](docs/sdks/mcpboxes/README.md#list) - List MCP Boxes
 * [create](docs/sdks/mcpboxes/README.md#create) - Create MCP Box
 * [delete](docs/sdks/mcpboxes/README.md#delete) - Delete MCP Box
 * [get](docs/sdks/mcpboxes/README.md#get) - Get MCP Box
 * [update](docs/sdks/mcpboxes/README.md#update) - Update MCP Box
-* [save_snapshot](docs/sdks/mcpboxes/README.md#save_snapshot) - Save MCP Box as Snapshot
+* [save](docs/sdks/mcpboxes/README.md#save) - Save MCP Box as Snapshot
 * [start](docs/sdks/mcpboxes/README.md#start) - Start MCP Box
 * [stop](docs/sdks/mcpboxes/README.md#stop) - Stop MCP Box
 
-### [WebboxSnapshots](docs/sdks/webboxsnapshots/README.md)
+### [WebBoxBuilds](docs/sdks/webboxbuilds/README.md)
+
+* [list](docs/sdks/webboxbuilds/README.md#list) - List Web Box builds
+* [create](docs/sdks/webboxbuilds/README.md#create) - Create Web Box build
+* [get](docs/sdks/webboxbuilds/README.md#get) - Get Web Box build
+* [cancel](docs/sdks/webboxbuilds/README.md#cancel) - Cancel Web Box build
+* [pause](docs/sdks/webboxbuilds/README.md#pause) - Pause Web Box build
+* [resume](docs/sdks/webboxbuilds/README.md#resume) - Resume Web Box build
+
+### [WebBoxSnapshots](docs/sdks/webboxsnapshots/README.md)
 
 * [list](docs/sdks/webboxsnapshots/README.md#list) - List Web Box Snapshots
-* [create](docs/sdks/webboxsnapshots/README.md#create) - Create Web Box Snapshot
 * [delete](docs/sdks/webboxsnapshots/README.md#delete) - Delete Web Box Snapshot
 * [get](docs/sdks/webboxsnapshots/README.md#get) - Get Web Box Snapshot
 * [update](docs/sdks/webboxsnapshots/README.md#update) - Update Web Box Snapshot
-* [cancel](docs/sdks/webboxsnapshots/README.md#cancel) - Cancel Web Box Snapshot build
 * [clone](docs/sdks/webboxsnapshots/README.md#clone) - Clone Web Box Snapshot
-* [get_model](docs/sdks/webboxsnapshots/README.md#get_model) - Get Web Box Snapshot model
-* [pause](docs/sdks/webboxsnapshots/README.md#pause) - Pause Web Box Snapshot build
-* [resume](docs/sdks/webboxsnapshots/README.md#resume) - Resume Web Box Snapshot build
 
-### [Webboxes](docs/sdks/webboxes/README.md)
+### [WebBoxes](docs/sdks/webboxes/README.md)
 
 * [list](docs/sdks/webboxes/README.md#list) - List Web Boxes
 * [create](docs/sdks/webboxes/README.md#create) - Create Web Box
@@ -299,7 +312,7 @@ with Continuous(
 * [list_records](docs/sdks/webboxes/README.md#list_records) - List Web Box records
 * [import_records](docs/sdks/webboxes/README.md#import_records) - Import Web Box records
 * [list_record_counts](docs/sdks/webboxes/README.md#list_record_counts) - List Web Box record counts
-* [save_snapshot](docs/sdks/webboxes/README.md#save_snapshot) - Save Web Box as Snapshot
+* [save](docs/sdks/webboxes/README.md#save) - Save Web Box as Snapshot
 * [start](docs/sdks/webboxes/README.md#start) - Start Web Box
 * [list_steps](docs/sdks/webboxes/README.md#list_steps) - List Web Box steps
 * [stop](docs/sdks/webboxes/README.md#stop) - Stop Web Box
@@ -321,10 +334,10 @@ import os
 
 
 with Continuous(
-    api_key_auth=os.getenv("CONTINUOUS_API_KEY_AUTH", ""),
+    api_key=os.getenv("CONTINUOUS_API_KEY", ""),
 ) as c_client:
 
-    res = c_client.apiboxes.list(limit=50)
+    res = c_client.api_box_builds.list(limit=50)
 
     while res is not None:
         # Handle items
@@ -350,10 +363,10 @@ import os
 
 
 with Continuous(
-    api_key_auth=os.getenv("CONTINUOUS_API_KEY_AUTH", ""),
+    api_key=os.getenv("CONTINUOUS_API_KEY", ""),
 ) as c_client:
 
-    res = c_client.apibox_snapshots.create(request={})
+    res = c_client.api_box_builds.create(request={})
 
     # Handle response
     print(res)
@@ -374,10 +387,10 @@ import os
 
 
 with Continuous(
-    api_key_auth=os.getenv("CONTINUOUS_API_KEY_AUTH", ""),
+    api_key=os.getenv("CONTINUOUS_API_KEY", ""),
 ) as c_client:
 
-    res = c_client.apiboxes.list(limit=50,
+    res = c_client.api_box_builds.list(limit=50,
         RetryConfig("backoff", BackoffStrategy(1, 50, 1.1, 100), False))
 
     while res is not None:
@@ -396,10 +409,10 @@ import os
 
 with Continuous(
     retry_config=RetryConfig("backoff", BackoffStrategy(1, 50, 1.1, 100), False),
-    api_key_auth=os.getenv("CONTINUOUS_API_KEY_AUTH", ""),
+    api_key=os.getenv("CONTINUOUS_API_KEY", ""),
 ) as c_client:
 
-    res = c_client.apiboxes.list(limit=50)
+    res = c_client.api_box_builds.list(limit=50)
 
     while res is not None:
         # Handle items
@@ -430,12 +443,12 @@ import os
 
 
 with Continuous(
-    api_key_auth=os.getenv("CONTINUOUS_API_KEY_AUTH", ""),
+    api_key=os.getenv("CONTINUOUS_API_KEY", ""),
 ) as c_client:
     res = None
     try:
 
-        res = c_client.apiboxes.list(limit=50)
+        res = c_client.api_box_builds.list(limit=50)
 
         while res is not None:
             # Handle items
@@ -455,14 +468,14 @@ with Continuous(
         if isinstance(e, errors.APIError):
             print(e.data.code)  # str
             print(e.data.detail)  # str
-            print(e.data.records)  # Nullable[models.RecordsRefusal]
-            print(e.data.validation)  # Nullable[models.SpecificationValidation]
+            print(e.data.records)  # OptionalNullable[models.RecordsRefusal]
+            print(e.data.validation)  # OptionalNullable[models.SpecificationValidation]
 ```
 
 ### Error Classes
 **Primary errors:**
 * [`ContinuousError`](./src/continuous/errors/continuouserror.py): The base class for HTTP error responses.
-  * [`APIError`](./src/continuous/errors/apierror.py): Generic error.
+  * [`APIError`](./src/continuous/errors/apierror.py): Bad Request.
 
 <details><summary>Less common errors (5)</summary>
 
@@ -493,10 +506,10 @@ import os
 
 with Continuous(
     server_url="https://api.continuouslabs.ai",
-    api_key_auth=os.getenv("CONTINUOUS_API_KEY_AUTH", ""),
+    api_key=os.getenv("CONTINUOUS_API_KEY", ""),
 ) as c_client:
 
-    res = c_client.apiboxes.list(limit=50)
+    res = c_client.api_box_builds.list(limit=50)
 
     while res is not None:
         # Handle items
@@ -614,7 +627,7 @@ import os
 def main():
 
     with Continuous(
-        api_key_auth=os.getenv("CONTINUOUS_API_KEY_AUTH", ""),
+        api_key=os.getenv("CONTINUOUS_API_KEY", ""),
     ) as c_client:
         # Rest of application here...
 
@@ -623,7 +636,7 @@ def main():
 async def amain():
 
     async with Continuous(
-        api_key_auth=os.getenv("CONTINUOUS_API_KEY_AUTH", ""),
+        api_key=os.getenv("CONTINUOUS_API_KEY", ""),
     ) as c_client:
         # Rest of application here...
 ```

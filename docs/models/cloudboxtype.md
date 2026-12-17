@@ -1,6 +1,6 @@
 # CloudBoxType
 
-Platform the Cloud Box is compatible with, copied from its Snapshot.
+Cloud Box type: the cloud it emulates.
 
 ## Example Usage
 

@@ -1,4 +1,4 @@
-# ListApiboxesResponseResponse
+# ListAPIBoxesResponseResponse
 
 
 ## Fields

@@ -1,4 +1,4 @@
-# ListApiboxSnapshotsResponseResponse
+# ListAPIBoxSnapshotsResponseResponse
 
 
 ## Fields

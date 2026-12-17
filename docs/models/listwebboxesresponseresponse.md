@@ -1,4 +1,4 @@
-# ListWebboxesResponseResponse
+# ListWebBoxesResponseResponse
 
 
 ## Fields

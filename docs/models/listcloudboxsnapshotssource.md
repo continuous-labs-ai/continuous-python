@@ -1,14 +1,14 @@
-# ListCloudboxSnapshotsSource
+# ListCloudBoxSnapshotsSource
 
-Optional source filter.
+Only Snapshots with this source.
 
 ## Example Usage
 
 ```python
-from continuous.models import ListCloudboxSnapshotsSource
+from continuous.models import ListCloudBoxSnapshotsSource
 
 # Open enum: unrecognized values are captured as UnrecognizedStr
-value: ListCloudboxSnapshotsSource = "catalog"
+value: ListCloudBoxSnapshotsSource = "catalog"
 ```
 
 

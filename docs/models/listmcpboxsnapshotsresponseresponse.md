@@ -1,4 +1,4 @@
-# ListMcpboxSnapshotsResponseResponse
+# ListMcpBoxSnapshotsResponseResponse
 
 
 ## Fields

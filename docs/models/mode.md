@@ -6,11 +6,15 @@ merge, the default, writes each record in place of the record of its key and kee
 
 ```python
 from continuous.models import Mode
+
+# Open enum: unrecognized values are captured as UnrecognizedStr
 value: Mode = "merge"
 ```
 
 
 ## Values
+
+This is an open enum. Unrecognized values will not fail type checks.
 
 - `"merge"`
 - `"replace"`

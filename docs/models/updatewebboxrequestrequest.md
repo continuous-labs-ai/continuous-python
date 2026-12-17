@@ -1,4 +1,4 @@
-# UpdateWebboxRequestRequest
+# UpdateWebBoxRequestRequest
 
 
 ## Fields

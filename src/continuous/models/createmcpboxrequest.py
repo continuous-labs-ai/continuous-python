@@ -3,30 +3,30 @@
 from __future__ import annotations
 from continuous.types import BaseModel, UNSET_SENTINEL
 from pydantic import model_serializer
-from typing import Any, Optional
+from typing import Dict, Optional
 from typing_extensions import NotRequired, TypedDict
 
 
 class CreateMCPBoxRequestTypedDict(TypedDict):
-    apibox_id: str
+    api_box_id: str
     r"""An API Box of the workspace, started from the API Box Snapshot the MCP Box Snapshot was built against."""
     snapshot_id: str
     r"""A ready MCP Box Snapshot of the workspace or the catalog."""
-    metadata: NotRequired[Any]
-    r"""Customer JSON metadata, up to 16 KiB and 64 nesting levels."""
+    metadata: NotRequired[Dict[str, str]]
+    r"""Customer metadata. A string to string map: up to 50 keys, keys up to 40 characters, values up to 500 characters, and 16 KiB in all."""
     name: NotRequired[str]
     r"""Name for the MCP Box. Omission generates a name."""
 
 
 class CreateMCPBoxRequest(BaseModel):
-    apibox_id: str
+    api_box_id: str
     r"""An API Box of the workspace, started from the API Box Snapshot the MCP Box Snapshot was built against."""
 
     snapshot_id: str
     r"""A ready MCP Box Snapshot of the workspace or the catalog."""
 
-    metadata: Optional[Any] = None
-    r"""Customer JSON metadata, up to 16 KiB and 64 nesting levels."""
+    metadata: Optional[Dict[str, str]] = None
+    r"""Customer metadata. A string to string map: up to 50 keys, keys up to 40 characters, values up to 500 characters, and 16 KiB in all."""
 
     name: Optional[str] = None
     r"""Name for the MCP Box. Omission generates a name."""

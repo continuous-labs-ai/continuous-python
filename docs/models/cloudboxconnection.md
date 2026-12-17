@@ -1,11 +1,10 @@
 # CloudBoxConnection
 
 
-## Supported Types
+## Fields
 
-### `models.CloudBoxConnectionAWS`
-
-```python
-value: models.CloudBoxConnectionAWS = /* values here */
-```
-
+| Field                                                                                       | Type                                                                                        | Required                                                                                    | Description                                                                                 |
+| ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `console_url`                                                                               | *str*                                                                                       | :heavy_check_mark:                                                                          | Opens the Cloud Box's web console in a browser.                                             |
+| `env`                                                                                       | Dict[str, *str*]                                                                            | :heavy_check_mark:                                                                          | Environment variables ready to export: the endpoint, region and the Cloud Box's credential. |
+| `type`                                                                                      | [models.CloudBoxConnectionType](../models/cloudboxconnectiontype.md)                        | :heavy_check_mark:                                                                          | How a client connects: with an AWS SDK or CLI.                                              |

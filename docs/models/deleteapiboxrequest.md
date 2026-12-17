@@ -1,4 +1,4 @@
-# DeleteApiboxRequest
+# DeleteAPIBoxRequest
 
 
 ## Fields

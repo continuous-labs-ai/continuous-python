@@ -1,0 +1,275 @@
+# McpBoxBuilds
+
+## Overview
+
+Build MCP Box Snapshots of an MCP server's tools against a ready API Box Snapshot. Pause, resume and cancel builds.
+
+### Available Operations
+
+* [list](#list) - List MCP Box builds
+* [create](#create) - Create MCP Box build
+* [get](#get) - Get MCP Box build
+* [cancel](#cancel) - Cancel MCP Box build
+* [pause](#pause) - Pause MCP Box build
+* [resume](#resume) - Resume MCP Box build
+
+## list
+
+Returns the workspace's MCP Box builds, newest first. Results can be filtered by status and by the Snapshot a build started from.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="list-mcp-box-builds" method="get" path="/v1/mcp-box-builds" -->
+```python
+from continuous import Continuous
+import os
+
+
+with Continuous(
+    api_key=os.getenv("CONTINUOUS_API_KEY", ""),
+) as c_client:
+
+    res = c_client.mcp_box_builds.list(limit=50)
+
+    while res is not None:
+        # Handle items
+
+        res = res.next()
+
+```
+
+### Parameters
+
+| Parameter                                                                         | Type                                                                              | Required                                                                          | Description                                                                       |
+| --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| `status`                                                                          | [Optional[models.ListMcpBoxBuildsStatus]](../../models/listmcpboxbuildsstatus.md) | :heavy_minus_sign:                                                                | Only builds with this status.                                                     |
+| `parent_snapshot_id`                                                              | *Optional[str]*                                                                   | :heavy_minus_sign:                                                                | Only builds that started from this Snapshot.                                      |
+| `limit`                                                                           | *Optional[int]*                                                                   | :heavy_minus_sign:                                                                | Page size. Values below 1 use 50. Values above 200 use 200.                       |
+| `cursor`                                                                          | *Optional[str]*                                                                   | :heavy_minus_sign:                                                                | Opaque next_cursor value from a previous page.                                    |
+| `retries`                                                                         | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                  | :heavy_minus_sign:                                                                | Configuration to override the default retry behavior of the client.               |
+
+### Response
+
+**[models.ListMcpBoxBuildsResponse](../../models/listmcpboxbuildsresponse.md)**
+
+### Errors
+
+| Error Type                    | Status Code                   | Content Type                  |
+| ----------------------------- | ----------------------------- | ----------------------------- |
+| errors.APIError               | 400, 401                      | application/problem+json      |
+| errors.APIError               | 500, 503                      | application/problem+json      |
+| errors.ContinuousDefaultError | 4XX, 5XX                      | \*/\*                         |
+
+## create
+
+Starts a build and returns it; a request repeated with its Idempotency-Key returns the same build. Get the build until its status is succeeded, failed or canceled; snapshot_id then names the Snapshot a succeeded build made. The build makes an MCP server that answers from the API Box Snapshot it names: with a credential, it copies the live MCP server at the credential's base_url; without one, the server its instructions or research name. Send multipart/form-data with a JSON part named request and optional file parts named document with vendor documentation. To build on an MCP Box Snapshot, set parent_snapshot_id. Builds of every kind share one queue and the daily quota.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="create-mcp-box-build" method="post" path="/v1/mcp-box-builds" -->
+```python
+from continuous import Continuous
+import os
+
+
+with Continuous(
+    api_key=os.getenv("CONTINUOUS_API_KEY", ""),
+) as c_client:
+
+    res = c_client.mcp_box_builds.create(request={})
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                                                                                                                                                                                         | Type                                                                                                                                                                                                                                                                                                                                              | Required                                                                                                                                                                                                                                                                                                                                          | Description                                                                                                                                                                                                                                                                                                                                       |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `request`                                                                                                                                                                                                                                                                                                                                         | [models.MCPBoxBuildRequest](../../models/mcpboxbuildrequest.md)                                                                                                                                                                                                                                                                                   | :heavy_check_mark:                                                                                                                                                                                                                                                                                                                                | N/A                                                                                                                                                                                                                                                                                                                                               |
+| `idempotency_key`                                                                                                                                                                                                                                                                                                                                 | *Optional[str]*                                                                                                                                                                                                                                                                                                                                   | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                | Optional key for retrying this create safely. A retry with the same key and request returns the original result with its status; the same key with a different request returns 409 idempotency_conflict. Without a key, each request creates a new resource. The key is recorded before the build starts, so a retry never starts a second build. |
+| `document`                                                                                                                                                                                                                                                                                                                                        | List[[models.CreateMcpBoxBuildDocument](../../models/createmcpboxbuilddocument.md)]                                                                                                                                                                                                                                                               | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                | Vendor documentation the builder and reviewer read before they start, as repeated file parts: UTF-8 text (.md, .txt, .html, .json, .yaml, .xml, .csv) or PDF (.pdf). The documents share the request body limit.                                                                                                                                  |
+| `retries`                                                                                                                                                                                                                                                                                                                                         | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                                                                                                                                                                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                                                                                                                                                                                                | Configuration to override the default retry behavior of the client.                                                                                                                                                                                                                                                                               |
+
+### Response
+
+**[models.BoxBuild](../../models/boxbuild.md)**
+
+### Errors
+
+| Error Type                             | Status Code                            | Content Type                           |
+| -------------------------------------- | -------------------------------------- | -------------------------------------- |
+| errors.APIError                        | 400, 401, 404, 408, 409, 413, 415, 429 | application/problem+json               |
+| errors.APIError                        | 500, 503                               | application/problem+json               |
+| errors.ContinuousDefaultError          | 4XX, 5XX                               | \*/\*                                  |
+
+## get
+
+Returns a build. Poll it until its status is succeeded, failed or canceled; snapshot_id then names the Snapshot a succeeded build made.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="get-mcp-box-build" method="get" path="/v1/mcp-box-builds/{id}" -->
+```python
+from continuous import Continuous
+import os
+
+
+with Continuous(
+    api_key=os.getenv("CONTINUOUS_API_KEY", ""),
+) as c_client:
+
+    res = c_client.mcp_box_builds.get(id="<id>")
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `id`                                                                | *str*                                                               | :heavy_check_mark:                                                  | Build ID.                                                           |
+| `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |
+
+### Response
+
+**[models.BoxBuild](../../models/boxbuild.md)**
+
+### Errors
+
+| Error Type                    | Status Code                   | Content Type                  |
+| ----------------------------- | ----------------------------- | ----------------------------- |
+| errors.APIError               | 401, 404                      | application/problem+json      |
+| errors.APIError               | 500, 503                      | application/problem+json      |
+| errors.ContinuousDefaultError | 4XX, 5XX                      | \*/\*                         |
+
+## cancel
+
+Cancels a build and returns it once it is canceled. A canceled build is returned unchanged. A build that succeeded or failed, including one that ended before the cancel took effect, returns 409 build_ended.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="cancel-mcp-box-build" method="post" path="/v1/mcp-box-builds/{id}/cancel" -->
+```python
+from continuous import Continuous
+import os
+
+
+with Continuous(
+    api_key=os.getenv("CONTINUOUS_API_KEY", ""),
+) as c_client:
+
+    res = c_client.mcp_box_builds.cancel(id="<id>")
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `id`                                                                | *str*                                                               | :heavy_check_mark:                                                  | Build ID.                                                           |
+| `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |
+
+### Response
+
+**[models.BoxBuild](../../models/boxbuild.md)**
+
+### Errors
+
+| Error Type                    | Status Code                   | Content Type                  |
+| ----------------------------- | ----------------------------- | ----------------------------- |
+| errors.APIError               | 401, 404, 409                 | application/problem+json      |
+| errors.APIError               | 500, 503                      | application/problem+json      |
+| errors.ContinuousDefaultError | 4XX, 5XX                      | \*/\*                         |
+
+## pause
+
+Asks a build to pause and returns it at once. The build pauses once the tool it runs returns; poll it until its status is waiting, then resume it. A build that already waits is returned unchanged. A build that has ended returns 409 build_ended.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="pause-mcp-box-build" method="post" path="/v1/mcp-box-builds/{id}/pause" -->
+```python
+from continuous import Continuous
+import os
+
+
+with Continuous(
+    api_key=os.getenv("CONTINUOUS_API_KEY", ""),
+) as c_client:
+
+    res = c_client.mcp_box_builds.pause(id="<id>")
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `id`                                                                | *str*                                                               | :heavy_check_mark:                                                  | Build ID.                                                           |
+| `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |
+
+### Response
+
+**[models.BoxBuild](../../models/boxbuild.md)**
+
+### Errors
+
+| Error Type                    | Status Code                   | Content Type                  |
+| ----------------------------- | ----------------------------- | ----------------------------- |
+| errors.APIError               | 401, 404, 409                 | application/problem+json      |
+| errors.APIError               | 500, 503                      | application/problem+json      |
+| errors.ContinuousDefaultError | 4XX, 5XX                      | \*/\*                         |
+
+## resume
+
+Ends a build's wait, or a pause it has not yet taken, and returns the build once it runs again. A build that waits for more time needs add_seconds. A build that runs is returned unchanged. A build that has ended returns 409 build_ended.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="resume-mcp-box-build" method="post" path="/v1/mcp-box-builds/{id}/resume" -->
+```python
+from continuous import Continuous
+import os
+
+
+with Continuous(
+    api_key=os.getenv("CONTINUOUS_API_KEY", ""),
+) as c_client:
+
+    res = c_client.mcp_box_builds.resume(id="<id>")
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                                                                                                                                        | Type                                                                                                                                                                                                                                                                                             | Required                                                                                                                                                                                                                                                                                         | Description                                                                                                                                                                                                                                                                                      |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `id`                                                                                                                                                                                                                                                                                             | *str*                                                                                                                                                                                                                                                                                            | :heavy_check_mark:                                                                                                                                                                                                                                                                               | Build ID.                                                                                                                                                                                                                                                                                        |
+| `add_seconds`                                                                                                                                                                                                                                                                                    | *Optional[int]*                                                                                                                                                                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                                                                                                                                               | Seconds to add to a build that waits for more time, from 1 to the largest timeout_seconds a build request accepts. Required for a build whose build.waiting.type is time_limit, and refused for any other wait. The build's time limit with every addition is at most 259200 seconds (72 hours). |
+| `message`                                                                                                                                                                                                                                                                                        | *Optional[str]*                                                                                                                                                                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                                                                                                                                               | A message for the build, such as what changed while it waited. The agent of the stage that resumes, such as the builder, research, review or QA, reads it once, at its next turn. At most 16,384 characters and 65,536 UTF-8 bytes; must not be blank or contain U+0000.                         |
+| `retries`                                                                                                                                                                                                                                                                                        | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                                                                                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                                                                                                                                               | Configuration to override the default retry behavior of the client.                                                                                                                                                                                                                              |
+
+### Response
+
+**[models.BoxBuild](../../models/boxbuild.md)**
+
+### Errors
+
+| Error Type                        | Status Code                       | Content Type                      |
+| --------------------------------- | --------------------------------- | --------------------------------- |
+| errors.APIError                   | 400, 401, 404, 408, 409, 413, 415 | application/problem+json          |
+| errors.APIError                   | 500, 503                          | application/problem+json          |
+| errors.ContinuousDefaultError     | 4XX, 5XX                          | \*/\*                             |

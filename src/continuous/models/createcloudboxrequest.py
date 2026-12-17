@@ -3,28 +3,28 @@
 from __future__ import annotations
 from continuous.types import BaseModel, UNSET_SENTINEL
 from pydantic import model_serializer
-from typing import Any, Optional
+from typing import Dict, Optional
 from typing_extensions import NotRequired, TypedDict
 
 
 class CreateCloudBoxRequestTypedDict(TypedDict):
     snapshot_id: str
-    r"""ID of a ready Snapshot. A Cloud Box from a saved Snapshot keeps the account of the Cloud Box it was saved from."""
-    metadata: NotRequired[Any]
-    r"""Customer JSON metadata, up to 16 KiB and 64 nesting levels. Omission uses null."""
+    r"""A ready Cloud Box Snapshot of the workspace or the catalog."""
+    metadata: NotRequired[Dict[str, str]]
+    r"""Customer metadata. A string to string map: up to 50 keys, keys up to 40 characters, values up to 500 characters, and 16 KiB in all."""
     name: NotRequired[str]
-    r"""Cloud Box name. Omission generates a name."""
+    r"""Name for the Cloud Box. Omission generates a name."""
 
 
 class CreateCloudBoxRequest(BaseModel):
     snapshot_id: str
-    r"""ID of a ready Snapshot. A Cloud Box from a saved Snapshot keeps the account of the Cloud Box it was saved from."""
+    r"""A ready Cloud Box Snapshot of the workspace or the catalog."""
 
-    metadata: Optional[Any] = None
-    r"""Customer JSON metadata, up to 16 KiB and 64 nesting levels. Omission uses null."""
+    metadata: Optional[Dict[str, str]] = None
+    r"""Customer metadata. A string to string map: up to 50 keys, keys up to 40 characters, values up to 500 characters, and 16 KiB in all."""
 
     name: Optional[str] = None
-    r"""Cloud Box name. Omission generates a name."""
+    r"""Name for the Cloud Box. Omission generates a name."""
 
     @model_serializer(mode="wrap")
     def serialize_model(self, handler):

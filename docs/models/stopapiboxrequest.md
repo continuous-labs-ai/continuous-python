@@ -1,4 +1,4 @@
-# StopApiboxRequest
+# StopAPIBoxRequest
 
 
 ## Fields

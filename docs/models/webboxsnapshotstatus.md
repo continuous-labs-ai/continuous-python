@@ -1,6 +1,6 @@
 # WebBoxSnapshotStatus
 
-pending while waiting for capacity; building while the build runs; ready when boxes can start from it; failed when the build failed; canceled when a cancel request took effect.
+Always ready: Boxes can start from every Snapshot these paths return.
 
 ## Example Usage
 
@@ -8,7 +8,7 @@ pending while waiting for capacity; building while the build runs; ready when bo
 from continuous.models import WebBoxSnapshotStatus
 
 # Open enum: unrecognized values are captured as UnrecognizedStr
-value: WebBoxSnapshotStatus = "pending"
+value: WebBoxSnapshotStatus = "ready"
 ```
 
 
@@ -16,8 +16,4 @@ value: WebBoxSnapshotStatus = "pending"
 
 This is an open enum. Unrecognized values will not fail type checks.
 
-- `"pending"`
-- `"building"`
 - `"ready"`
-- `"failed"`
-- `"canceled"`

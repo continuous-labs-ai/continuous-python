@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 from .boxerror import BoxError, BoxErrorTypedDict
+from .webboxconnection import WebBoxConnection, WebBoxConnectionTypedDict
 from continuous.types import BaseModel, Nullable, UNSET_SENTINEL, UnrecognizedStr
 from datetime import datetime
 from pydantic import model_serializer
-from typing import Any, Literal, Union
+from typing import Dict, Literal, Union
 from typing_extensions import TypedDict
 
 
@@ -15,49 +16,53 @@ WebBoxStatus = Union[
         "running",
         "stopping",
         "stopped",
+        "deleted",
     ],
     UnrecognizedStr,
 ]
-r"""starting while its runtime boots; running while it serves its app; stopping while it saves its state; stopped when it holds no runtime. A start resumes the saved state."""
+r"""starting while its runtime boots; running while it serves its app; stopping while it saves its state; stopped when it holds no runtime; deleted in a list of deleted Web Boxes. A start resumes the saved state."""
 
 
 class WebBoxTypedDict(TypedDict):
-    apibox_id: str
-    r"""The API Box it fronts, which owns its state and runtime and serves the same data over the API; empty for a Web Box with a runtime of its own, and for a deleted Web Box. While that API Box is stopped, the Web Box's URL answers 409."""
+    api_box_id: Nullable[str]
+    r"""The API Box it fronts, which owns its state and runtime and serves the same data over the API. Null for a Web Box with a runtime of its own, and for a deleted Web Box. While that API Box is stopped, the Web Box's URL answers 409."""
+    connection: Nullable[WebBoxConnectionTypedDict]
+    r"""How to reach the Web Box. Null on each Web Box of a list, and where the API serves no Web Box hosts; get the Web Box to read it."""
     created_at: datetime
     r"""Web Box creation time."""
     deleted_at: Nullable[datetime]
-    r"""When the Box was deleted, in a list of deleted Boxes; null otherwise."""
+    r"""When the Web Box was deleted, or null."""
     error: Nullable[BoxErrorTypedDict]
     id: str
     r"""Web Box ID."""
     include_sample_data: bool
     r"""Whether the Web Box started with the Snapshot's sample data."""
     last_active_at: datetime
-    r"""Time of the Box's last data-plane activity."""
-    metadata: Any
-    r"""Customer JSON metadata, or null."""
+    r"""Time of the Web Box's last data-plane activity."""
+    metadata: Nullable[Dict[str, str]]
+    r"""Customer metadata, or null."""
     name: str
     r"""Web Box name. The ID is its identity, and names need not be unique."""
-    snapshot_id: str
-    r"""The Web Box Snapshot it started from; empty for a deleted Web Box whose Snapshot is deleted too."""
+    snapshot_id: Nullable[str]
+    r"""The Web Box Snapshot it started from, or null for a deleted Web Box whose Snapshot is deleted too."""
     status: WebBoxStatus
-    r"""starting while its runtime boots; running while it serves its app; stopping while it saves its state; stopped when it holds no runtime. A start resumes the saved state."""
+    r"""starting while its runtime boots; running while it serves its app; stopping while it saves its state; stopped when it holds no runtime; deleted in a list of deleted Web Boxes. A start resumes the saved state."""
     status_changed_at: datetime
-    r"""When the Box entered its current status, such as how long it has been starting."""
-    url: str
-    r"""URL that opens the Web Box's app, at a host of its own."""
+    r"""When the Web Box entered its current status."""
 
 
 class WebBox(BaseModel):
-    apibox_id: str
-    r"""The API Box it fronts, which owns its state and runtime and serves the same data over the API; empty for a Web Box with a runtime of its own, and for a deleted Web Box. While that API Box is stopped, the Web Box's URL answers 409."""
+    api_box_id: Nullable[str]
+    r"""The API Box it fronts, which owns its state and runtime and serves the same data over the API. Null for a Web Box with a runtime of its own, and for a deleted Web Box. While that API Box is stopped, the Web Box's URL answers 409."""
+
+    connection: Nullable[WebBoxConnection]
+    r"""How to reach the Web Box. Null on each Web Box of a list, and where the API serves no Web Box hosts; get the Web Box to read it."""
 
     created_at: datetime
     r"""Web Box creation time."""
 
     deleted_at: Nullable[datetime]
-    r"""When the Box was deleted, in a list of deleted Boxes; null otherwise."""
+    r"""When the Web Box was deleted, or null."""
 
     error: Nullable[BoxError]
 
@@ -68,25 +73,22 @@ class WebBox(BaseModel):
     r"""Whether the Web Box started with the Snapshot's sample data."""
 
     last_active_at: datetime
-    r"""Time of the Box's last data-plane activity."""
+    r"""Time of the Web Box's last data-plane activity."""
 
-    metadata: Any
-    r"""Customer JSON metadata, or null."""
+    metadata: Nullable[Dict[str, str]]
+    r"""Customer metadata, or null."""
 
     name: str
     r"""Web Box name. The ID is its identity, and names need not be unique."""
 
-    snapshot_id: str
-    r"""The Web Box Snapshot it started from; empty for a deleted Web Box whose Snapshot is deleted too."""
+    snapshot_id: Nullable[str]
+    r"""The Web Box Snapshot it started from, or null for a deleted Web Box whose Snapshot is deleted too."""
 
     status: WebBoxStatus
-    r"""starting while its runtime boots; running while it serves its app; stopping while it saves its state; stopped when it holds no runtime. A start resumes the saved state."""
+    r"""starting while its runtime boots; running while it serves its app; stopping while it saves its state; stopped when it holds no runtime; deleted in a list of deleted Web Boxes. A start resumes the saved state."""
 
     status_changed_at: datetime
-    r"""When the Box entered its current status, such as how long it has been starting."""
-
-    url: str
-    r"""URL that opens the Web Box's app, at a host of its own."""
+    r"""When the Web Box entered its current status."""
 
     @model_serializer(mode="wrap")
     def serialize_model(self, handler):

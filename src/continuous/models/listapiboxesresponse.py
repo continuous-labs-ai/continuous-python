@@ -9,14 +9,14 @@ from typing_extensions import TypedDict
 
 
 class ListAPIBoxesResponseTypedDict(TypedDict):
-    apiboxes: List[APIBoxTypedDict]
+    data: List[APIBoxTypedDict]
     r"""API Boxes in this page."""
     next_cursor: Nullable[str]
     r"""Cursor for the next page, or null."""
 
 
 class ListAPIBoxesResponse(BaseModel):
-    apiboxes: List[APIBox]
+    data: List[APIBox]
     r"""API Boxes in this page."""
 
     next_cursor: Nullable[str]

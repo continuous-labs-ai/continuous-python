@@ -9,18 +9,18 @@ from typing_extensions import TypedDict
 
 
 class ListWebBoxesResponseTypedDict(TypedDict):
+    data: List[WebBoxTypedDict]
+    r"""Web Boxes in this page."""
     next_cursor: Nullable[str]
     r"""Cursor for the next page, or null."""
-    webboxes: List[WebBoxTypedDict]
-    r"""Web Boxes in this page."""
 
 
 class ListWebBoxesResponse(BaseModel):
+    data: List[WebBox]
+    r"""Web Boxes in this page."""
+
     next_cursor: Nullable[str]
     r"""Cursor for the next page, or null."""
-
-    webboxes: List[WebBox]
-    r"""Web Boxes in this page."""
 
     @model_serializer(mode="wrap")
     def serialize_model(self, handler):

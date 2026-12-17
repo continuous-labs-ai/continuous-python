@@ -1,4 +1,4 @@
-# DeleteWebboxRequest
+# DeleteWebBoxRequest
 
 
 ## Fields

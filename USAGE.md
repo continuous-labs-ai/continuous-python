@@ -6,10 +6,10 @@ import os
 
 
 with Continuous(
-    api_key_auth=os.getenv("CONTINUOUS_API_KEY_AUTH", ""),
+    api_key=os.getenv("CONTINUOUS_API_KEY", ""),
 ) as c_client:
 
-    res = c_client.apiboxes.list(limit=50)
+    res = c_client.api_box_builds.list(limit=50)
 
     while res is not None:
         # Handle items
@@ -30,10 +30,10 @@ import os
 async def main():
 
     async with Continuous(
-        api_key_auth=os.getenv("CONTINUOUS_API_KEY_AUTH", ""),
+        api_key=os.getenv("CONTINUOUS_API_KEY", ""),
     ) as c_client:
 
-        res = await c_client.apiboxes.list_async(limit=50)
+        res = await c_client.api_box_builds.list_async(limit=50)
 
         while res is not None:
             # Handle items

@@ -1,4 +1,4 @@
-# GetMcpboxRequest
+# GetMcpBoxRequest
 
 
 ## Fields

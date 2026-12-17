@@ -1,4 +1,4 @@
-# UpdateCloudboxRequestRequest
+# UpdateCloudBoxRequestRequest
 
 
 ## Fields

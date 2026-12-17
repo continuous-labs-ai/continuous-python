@@ -1,4 +1,4 @@
-# ListWebboxSnapshotsResponseResponse
+# ListWebBoxSnapshotsResponseResponse
 
 
 ## Fields

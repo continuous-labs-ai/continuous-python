@@ -1,6 +1,6 @@
 # CloudBoxSnapshotType
 
-Platform the Snapshot is compatible with. Cloud Boxes take their Snapshot's type.
+The cloud the Snapshot emulates. Cloud Boxes take their Snapshot's type.
 
 ## Example Usage
 

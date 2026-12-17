@@ -1,6 +1,6 @@
 # APIBoxSnapshotSource
 
-catalog for a Snapshot Continuous publishes, build for one built in the workspace, box for one saved from an API Box. A clone keeps the source of the Snapshot it copies.
+catalog for a Snapshot Continuous publishes, build for one a build made in the workspace, box for one saved from a Box. A clone keeps the source of the Snapshot it copies.
 
 ## Example Usage
 

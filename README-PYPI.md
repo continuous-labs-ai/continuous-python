@@ -121,10 +121,10 @@ import os
 
 
 with Continuous(
-    api_key_auth=os.getenv("CONTINUOUS_API_KEY_AUTH", ""),
+    api_key=os.getenv("CONTINUOUS_API_KEY", ""),
 ) as c_client:
 
-    res = c_client.apiboxes.list(limit=50)
+    res = c_client.api_box_builds.list(limit=50)
 
     while res is not None:
         # Handle items
@@ -145,10 +145,10 @@ import os
 async def main():
 
     async with Continuous(
-        api_key_auth=os.getenv("CONTINUOUS_API_KEY_AUTH", ""),
+        api_key=os.getenv("CONTINUOUS_API_KEY", ""),
     ) as c_client:
 
-        res = await c_client.apiboxes.list_async(limit=50)
+        res = await c_client.api_box_builds.list_async(limit=50)
 
         while res is not None:
             # Handle items
@@ -166,21 +166,21 @@ asyncio.run(main())
 
 This SDK supports the following security scheme globally:
 
-| Name           | Type | Scheme      | Environment Variable      |
-| -------------- | ---- | ----------- | ------------------------- |
-| `api_key_auth` | http | HTTP Bearer | `CONTINUOUS_API_KEY_AUTH` |
+| Name      | Type | Scheme      | Environment Variable |
+| --------- | ---- | ----------- | -------------------- |
+| `api_key` | http | HTTP Bearer | `CONTINUOUS_API_KEY` |
 
-To authenticate with the API the `api_key_auth` parameter must be set when initializing the SDK client instance. For example:
+To authenticate with the API the `api_key` parameter must be set when initializing the SDK client instance. For example:
 ```python
 from continuous import Continuous
 import os
 
 
 with Continuous(
-    api_key_auth=os.getenv("CONTINUOUS_API_KEY_AUTH", ""),
+    api_key=os.getenv("CONTINUOUS_API_KEY", ""),
 ) as c_client:
 
-    res = c_client.apiboxes.list(limit=50)
+    res = c_client.api_box_builds.list(limit=50)
 
     while res is not None:
         # Handle items
@@ -196,20 +196,24 @@ with Continuous(
 <details open>
 <summary>Available methods</summary>
 
-### [ApiboxSnapshots](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxsnapshots/README.md)
+### [ApiBoxBuilds](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxbuilds/README.md)
+
+* [list](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxbuilds/README.md#list) - List API Box builds
+* [create](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxbuilds/README.md#create) - Create API Box build
+* [get](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxbuilds/README.md#get) - Get API Box build
+* [cancel](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxbuilds/README.md#cancel) - Cancel API Box build
+* [pause](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxbuilds/README.md#pause) - Pause API Box build
+* [resume](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxbuilds/README.md#resume) - Resume API Box build
+
+### [ApiBoxSnapshots](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxsnapshots/README.md)
 
 * [list](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxsnapshots/README.md#list) - List API Box Snapshots
-* [create](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxsnapshots/README.md#create) - Create API Box Snapshot
 * [delete](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxsnapshots/README.md#delete) - Delete API Box Snapshot
 * [get](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxsnapshots/README.md#get) - Get API Box Snapshot
 * [update](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxsnapshots/README.md#update) - Update API Box Snapshot
-* [cancel](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxsnapshots/README.md#cancel) - Cancel API Box Snapshot build
 * [clone](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxsnapshots/README.md#clone) - Clone API Box Snapshot
-* [get_model](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxsnapshots/README.md#get_model) - Get API Box Snapshot model
-* [pause](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxsnapshots/README.md#pause) - Pause API Box Snapshot build
-* [resume](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxsnapshots/README.md#resume) - Resume API Box Snapshot build
 
-### [Apiboxes](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxes/README.md)
+### [ApiBoxes](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxes/README.md)
 
 * [list](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxes/README.md#list) - List API Boxes
 * [create](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxes/README.md#create) - Create API Box
@@ -220,19 +224,19 @@ with Continuous(
 * [list_records](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxes/README.md#list_records) - List API Box records
 * [import_records](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxes/README.md#import_records) - Import API Box records
 * [list_record_counts](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxes/README.md#list_record_counts) - List API Box record counts
-* [save_snapshot](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxes/README.md#save_snapshot) - Save API Box as Snapshot
+* [save](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxes/README.md#save) - Save API Box as Snapshot
 * [start](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxes/README.md#start) - Start API Box
 * [list_steps](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxes/README.md#list_steps) - List API Box steps
 * [stop](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxes/README.md#stop) - Stop API Box
 
-### [CloudboxSnapshots](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/cloudboxsnapshots/README.md)
+### [CloudBoxSnapshots](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/cloudboxsnapshots/README.md)
 
 * [list](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/cloudboxsnapshots/README.md#list) - List Cloud Box Snapshots
 * [delete](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/cloudboxsnapshots/README.md#delete) - Delete Cloud Box Snapshot
 * [get](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/cloudboxsnapshots/README.md#get) - Get Cloud Box Snapshot
 * [update](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/cloudboxsnapshots/README.md#update) - Update Cloud Box Snapshot
 
-### [Cloudboxes](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/cloudboxes/README.md)
+### [CloudBoxes](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/cloudboxes/README.md)
 
 * [list](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/cloudboxes/README.md#list) - List Cloud Boxes
 * [create](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/cloudboxes/README.md#create) - Create Cloud Box
@@ -240,7 +244,7 @@ with Continuous(
 * [get](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/cloudboxes/README.md#get) - Get Cloud Box
 * [update](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/cloudboxes/README.md#update) - Update Cloud Box
 * [list_public_addresses](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/cloudboxes/README.md#list_public_addresses) - List Cloud Box public addresses
-* [save_snapshot](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/cloudboxes/README.md#save_snapshot) - Save Cloud Box as Snapshot
+* [save](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/cloudboxes/README.md#save) - Save Cloud Box as Snapshot
 * [start](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/cloudboxes/README.md#start) - Start Cloud Box
 * [stop](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/cloudboxes/README.md#stop) - Stop Cloud Box
 
@@ -252,43 +256,52 @@ with Continuous(
 * [get](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/credentials/README.md#get) - Get credential
 * [update](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/credentials/README.md#update) - Update credential
 
-### [McpboxSnapshots](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/mcpboxsnapshots/README.md)
+### [McpBoxBuilds](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/mcpboxbuilds/README.md)
+
+* [list](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/mcpboxbuilds/README.md#list) - List MCP Box builds
+* [create](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/mcpboxbuilds/README.md#create) - Create MCP Box build
+* [get](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/mcpboxbuilds/README.md#get) - Get MCP Box build
+* [cancel](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/mcpboxbuilds/README.md#cancel) - Cancel MCP Box build
+* [pause](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/mcpboxbuilds/README.md#pause) - Pause MCP Box build
+* [resume](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/mcpboxbuilds/README.md#resume) - Resume MCP Box build
+
+### [McpBoxSnapshots](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/mcpboxsnapshots/README.md)
 
 * [list](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/mcpboxsnapshots/README.md#list) - List MCP Box Snapshots
-* [create](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/mcpboxsnapshots/README.md#create) - Create MCP Box Snapshot
 * [delete](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/mcpboxsnapshots/README.md#delete) - Delete MCP Box Snapshot
 * [get](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/mcpboxsnapshots/README.md#get) - Get MCP Box Snapshot
 * [update](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/mcpboxsnapshots/README.md#update) - Update MCP Box Snapshot
-* [cancel](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/mcpboxsnapshots/README.md#cancel) - Cancel MCP Box Snapshot build
 * [clone](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/mcpboxsnapshots/README.md#clone) - Clone MCP Box Snapshot
-* [pause](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/mcpboxsnapshots/README.md#pause) - Pause MCP Box Snapshot build
-* [resume](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/mcpboxsnapshots/README.md#resume) - Resume MCP Box Snapshot build
 
-### [Mcpboxes](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/mcpboxes/README.md)
+### [McpBoxes](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/mcpboxes/README.md)
 
 * [list](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/mcpboxes/README.md#list) - List MCP Boxes
 * [create](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/mcpboxes/README.md#create) - Create MCP Box
 * [delete](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/mcpboxes/README.md#delete) - Delete MCP Box
 * [get](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/mcpboxes/README.md#get) - Get MCP Box
 * [update](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/mcpboxes/README.md#update) - Update MCP Box
-* [save_snapshot](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/mcpboxes/README.md#save_snapshot) - Save MCP Box as Snapshot
+* [save](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/mcpboxes/README.md#save) - Save MCP Box as Snapshot
 * [start](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/mcpboxes/README.md#start) - Start MCP Box
 * [stop](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/mcpboxes/README.md#stop) - Stop MCP Box
 
-### [WebboxSnapshots](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/webboxsnapshots/README.md)
+### [WebBoxBuilds](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/webboxbuilds/README.md)
+
+* [list](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/webboxbuilds/README.md#list) - List Web Box builds
+* [create](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/webboxbuilds/README.md#create) - Create Web Box build
+* [get](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/webboxbuilds/README.md#get) - Get Web Box build
+* [cancel](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/webboxbuilds/README.md#cancel) - Cancel Web Box build
+* [pause](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/webboxbuilds/README.md#pause) - Pause Web Box build
+* [resume](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/webboxbuilds/README.md#resume) - Resume Web Box build
+
+### [WebBoxSnapshots](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/webboxsnapshots/README.md)
 
 * [list](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/webboxsnapshots/README.md#list) - List Web Box Snapshots
-* [create](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/webboxsnapshots/README.md#create) - Create Web Box Snapshot
 * [delete](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/webboxsnapshots/README.md#delete) - Delete Web Box Snapshot
 * [get](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/webboxsnapshots/README.md#get) - Get Web Box Snapshot
 * [update](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/webboxsnapshots/README.md#update) - Update Web Box Snapshot
-* [cancel](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/webboxsnapshots/README.md#cancel) - Cancel Web Box Snapshot build
 * [clone](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/webboxsnapshots/README.md#clone) - Clone Web Box Snapshot
-* [get_model](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/webboxsnapshots/README.md#get_model) - Get Web Box Snapshot model
-* [pause](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/webboxsnapshots/README.md#pause) - Pause Web Box Snapshot build
-* [resume](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/webboxsnapshots/README.md#resume) - Resume Web Box Snapshot build
 
-### [Webboxes](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/webboxes/README.md)
+### [WebBoxes](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/webboxes/README.md)
 
 * [list](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/webboxes/README.md#list) - List Web Boxes
 * [create](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/webboxes/README.md#create) - Create Web Box
@@ -299,7 +312,7 @@ with Continuous(
 * [list_records](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/webboxes/README.md#list_records) - List Web Box records
 * [import_records](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/webboxes/README.md#import_records) - Import Web Box records
 * [list_record_counts](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/webboxes/README.md#list_record_counts) - List Web Box record counts
-* [save_snapshot](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/webboxes/README.md#save_snapshot) - Save Web Box as Snapshot
+* [save](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/webboxes/README.md#save) - Save Web Box as Snapshot
 * [start](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/webboxes/README.md#start) - Start Web Box
 * [list_steps](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/webboxes/README.md#list_steps) - List Web Box steps
 * [stop](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/webboxes/README.md#stop) - Stop Web Box
@@ -321,10 +334,10 @@ import os
 
 
 with Continuous(
-    api_key_auth=os.getenv("CONTINUOUS_API_KEY_AUTH", ""),
+    api_key=os.getenv("CONTINUOUS_API_KEY", ""),
 ) as c_client:
 
-    res = c_client.apiboxes.list(limit=50)
+    res = c_client.api_box_builds.list(limit=50)
 
     while res is not None:
         # Handle items
@@ -350,10 +363,10 @@ import os
 
 
 with Continuous(
-    api_key_auth=os.getenv("CONTINUOUS_API_KEY_AUTH", ""),
+    api_key=os.getenv("CONTINUOUS_API_KEY", ""),
 ) as c_client:
 
-    res = c_client.apibox_snapshots.create(request={})
+    res = c_client.api_box_builds.create(request={})
 
     # Handle response
     print(res)
@@ -374,10 +387,10 @@ import os
 
 
 with Continuous(
-    api_key_auth=os.getenv("CONTINUOUS_API_KEY_AUTH", ""),
+    api_key=os.getenv("CONTINUOUS_API_KEY", ""),
 ) as c_client:
 
-    res = c_client.apiboxes.list(limit=50,
+    res = c_client.api_box_builds.list(limit=50,
         RetryConfig("backoff", BackoffStrategy(1, 50, 1.1, 100), False))
 
     while res is not None:
@@ -396,10 +409,10 @@ import os
 
 with Continuous(
     retry_config=RetryConfig("backoff", BackoffStrategy(1, 50, 1.1, 100), False),
-    api_key_auth=os.getenv("CONTINUOUS_API_KEY_AUTH", ""),
+    api_key=os.getenv("CONTINUOUS_API_KEY", ""),
 ) as c_client:
 
-    res = c_client.apiboxes.list(limit=50)
+    res = c_client.api_box_builds.list(limit=50)
 
     while res is not None:
         # Handle items
@@ -430,12 +443,12 @@ import os
 
 
 with Continuous(
-    api_key_auth=os.getenv("CONTINUOUS_API_KEY_AUTH", ""),
+    api_key=os.getenv("CONTINUOUS_API_KEY", ""),
 ) as c_client:
     res = None
     try:
 
-        res = c_client.apiboxes.list(limit=50)
+        res = c_client.api_box_builds.list(limit=50)
 
         while res is not None:
             # Handle items
@@ -455,14 +468,14 @@ with Continuous(
         if isinstance(e, errors.APIError):
             print(e.data.code)  # str
             print(e.data.detail)  # str
-            print(e.data.records)  # Nullable[models.RecordsRefusal]
-            print(e.data.validation)  # Nullable[models.SpecificationValidation]
+            print(e.data.records)  # OptionalNullable[models.RecordsRefusal]
+            print(e.data.validation)  # OptionalNullable[models.SpecificationValidation]
 ```
 
 ### Error Classes
 **Primary errors:**
 * [`ContinuousError`](https://github.com/continuous-labs-ai/continuous-python/blob/master/./src/continuous/errors/continuouserror.py): The base class for HTTP error responses.
-  * [`APIError`](https://github.com/continuous-labs-ai/continuous-python/blob/master/./src/continuous/errors/apierror.py): Generic error.
+  * [`APIError`](https://github.com/continuous-labs-ai/continuous-python/blob/master/./src/continuous/errors/apierror.py): Bad Request.
 
 <details><summary>Less common errors (5)</summary>
 
@@ -493,10 +506,10 @@ import os
 
 with Continuous(
     server_url="https://api.continuouslabs.ai",
-    api_key_auth=os.getenv("CONTINUOUS_API_KEY_AUTH", ""),
+    api_key=os.getenv("CONTINUOUS_API_KEY", ""),
 ) as c_client:
 
-    res = c_client.apiboxes.list(limit=50)
+    res = c_client.api_box_builds.list(limit=50)
 
     while res is not None:
         # Handle items
@@ -614,7 +627,7 @@ import os
 def main():
 
     with Continuous(
-        api_key_auth=os.getenv("CONTINUOUS_API_KEY_AUTH", ""),
+        api_key=os.getenv("CONTINUOUS_API_KEY", ""),
     ) as c_client:
         # Rest of application here...
 
@@ -623,7 +636,7 @@ def main():
 async def amain():
 
     async with Continuous(
-        api_key_auth=os.getenv("CONTINUOUS_API_KEY_AUTH", ""),
+        api_key=os.getenv("CONTINUOUS_API_KEY", ""),
     ) as c_client:
         # Rest of application here...
 ```

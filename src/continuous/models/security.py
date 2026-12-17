@@ -9,11 +9,11 @@ from typing_extensions import Annotated, NotRequired, TypedDict
 
 
 class SecurityTypedDict(TypedDict):
-    api_key_auth: NotRequired[str]
+    api_key: NotRequired[str]
 
 
 class Security(BaseModel):
-    api_key_auth: Annotated[
+    api_key: Annotated[
         Optional[str],
         FieldMetadata(
             security=SecurityMetadata(
@@ -27,7 +27,7 @@ class Security(BaseModel):
 
     @model_serializer(mode="wrap")
     def serialize_model(self, handler):
-        optional_fields = set(["apiKeyAuth"])
+        optional_fields = set(["apiKey"])
         serialized = handler(self)
         m = {}
 
