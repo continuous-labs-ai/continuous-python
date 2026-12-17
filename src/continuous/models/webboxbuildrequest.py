@@ -38,7 +38,7 @@ class WebBoxBuildRequest(BaseModel):
     parent_snapshot_id: Optional[str] = None
     r"""A Web Box Snapshot of the workspace or the catalog to build on. The build starts from its source, documents and tests. What the request does not set comes from the parent: its documents, which an upload of the same name replaces. The build's credential is only one credential_ids names. The parent's login has no say in the build's: a build on any parent may send a login for any app, or none to build from screenshots. Its API Box Snapshot comes from the parent too, unless api_box_snapshot_id names another. timeout_seconds keeps its default."""
 
-    timeout_seconds: Optional[int] = 43200
+    timeout_seconds: Optional[int] = None
     r"""Time limit for generation and validation in seconds, from 1 to 172800. Defaults to 43200 (twelve hours). Excludes queue wait, finalization, and any wait for the requester. Retries share the same deadline."""
 
     @model_serializer(mode="wrap")

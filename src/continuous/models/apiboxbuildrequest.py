@@ -55,7 +55,7 @@ class APIBoxBuildRequest(BaseModel):
     spec_kind: Optional[APIBoxBuildRequestSpecKind] = None
     r"""Source specification format. Omission detects the format; GraphQL SDL needs graphql, and a GraphQL introspection result is stored as SDL."""
 
-    timeout_seconds: Optional[int] = 43200
+    timeout_seconds: Optional[int] = None
     r"""Time limit for generation and validation in seconds, from 1 to 172800. Defaults to 43200 (twelve hours). Excludes queue wait, finalization, and any wait for the requester. Retries share the same deadline."""
 
     @model_serializer(mode="wrap")

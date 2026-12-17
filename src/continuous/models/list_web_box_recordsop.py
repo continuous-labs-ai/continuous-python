@@ -40,7 +40,7 @@ class ListWebBoxRecordsRequest(BaseModel):
     limit: Annotated[
         Optional[int],
         FieldMetadata(query=QueryParamMetadata(style="form", explode=False)),
-    ] = 50
+    ] = None
     r"""Page size. Values below 1 use 50. Values above 200 use 200."""
 
     @model_serializer(mode="wrap")

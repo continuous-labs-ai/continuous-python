@@ -189,7 +189,6 @@ components:
           type: string
           x-speakeasy-unknown-values: allow
         timeout_seconds:
-          default: 43200
           description: Time limit for generation and validation in seconds, from 1 to 172800. Defaults to 43200 (twelve hours). Excludes queue wait, finalization, and any wait for the requester. Retries share the same deadline.
           format: int64
           maximum: 172800
@@ -1512,7 +1511,6 @@ components:
           pattern: ^mbs_[0-9A-HJKMNP-TV-Z]{26}$
           type: string
         timeout_seconds:
-          default: 43200
           description: Time limit for generation and validation in seconds, from 1 to 172800. Defaults to 43200 (twelve hours). Excludes queue wait, finalization, and any wait for the requester. Retries share the same deadline.
           format: int64
           maximum: 172800
@@ -2037,7 +2035,6 @@ components:
           pattern: ^wbs_[0-9A-HJKMNP-TV-Z]{26}$
           type: string
         timeout_seconds:
-          default: 43200
           description: Time limit for generation and validation in seconds, from 1 to 172800. Defaults to 43200 (twelve hours). Excludes queue wait, finalization, and any wait for the requester. Retries share the same deadline.
           format: int64
           maximum: 172800
@@ -2237,7 +2234,6 @@ paths:
           in: query
           name: limit
           schema:
-            default: 50
             format: int64
             type: integer
         - description: Opaque next_cursor value from a previous page.
@@ -2563,7 +2559,6 @@ paths:
           in: query
           name: limit
           schema:
-            default: 50
             format: int64
             type: integer
         - description: Opaque next_cursor value from a previous page.
@@ -2833,7 +2828,6 @@ paths:
           in: query
           name: limit
           schema:
-            default: 50
             format: int64
             type: integer
         - description: Opaque next_cursor value from a previous page.
@@ -3144,7 +3138,6 @@ paths:
           in: query
           name: limit
           schema:
-            default: 50
             format: int64
             type: integer
       responses:
@@ -3269,7 +3262,6 @@ paths:
           in: query
           name: limit
           schema:
-            default: 50
             format: int64
             type: integer
       responses:
@@ -3431,7 +3423,6 @@ paths:
           in: query
           name: limit
           schema:
-            default: 50
             format: int64
             type: integer
       responses:
@@ -3549,7 +3540,6 @@ paths:
           in: query
           name: limit
           schema:
-            default: 50
             format: int64
             type: integer
         - description: Opaque next_cursor value from a previous page.
@@ -3762,7 +3752,6 @@ paths:
           in: query
           name: limit
           schema:
-            default: 50
             format: int64
             type: integer
         - description: Opaque next_cursor value from a previous page.
@@ -4003,7 +3992,6 @@ paths:
           in: query
           name: limit
           schema:
-            default: 50
             format: int64
             type: integer
         - description: Opaque next_cursor value from a previous page.
@@ -4191,7 +4179,6 @@ paths:
           in: query
           name: limit
           schema:
-            default: 50
             format: int64
             type: integer
         - description: Opaque next_cursor value from a previous page.
@@ -4445,7 +4432,6 @@ paths:
           in: query
           name: limit
           schema:
-            default: 50
             format: int64
             type: integer
         - description: Opaque next_cursor value from a previous page.
@@ -4763,7 +4749,6 @@ paths:
           in: query
           name: limit
           schema:
-            default: 50
             format: int64
             type: integer
         - description: Opaque next_cursor value from a previous page.
@@ -5033,7 +5018,6 @@ paths:
           in: query
           name: limit
           schema:
-            default: 50
             format: int64
             type: integer
         - description: Opaque next_cursor value from a previous page.
@@ -5413,7 +5397,6 @@ paths:
           in: query
           name: limit
           schema:
-            default: 50
             format: int64
             type: integer
         - description: Opaque next_cursor value from a previous page.
@@ -5731,7 +5714,6 @@ paths:
           in: query
           name: limit
           schema:
-            default: 50
             format: int64
             type: integer
         - description: Opaque next_cursor value from a previous page.
@@ -6001,7 +5983,6 @@ paths:
           in: query
           name: limit
           schema:
-            default: 50
             format: int64
             type: integer
         - description: Opaque next_cursor value from a previous page.
@@ -6312,7 +6293,6 @@ paths:
           in: query
           name: limit
           schema:
-            default: 50
             format: int64
             type: integer
       responses:
@@ -6437,7 +6417,6 @@ paths:
           in: query
           name: limit
           schema:
-            default: 50
             format: int64
             type: integer
       responses:
@@ -6599,7 +6578,6 @@ paths:
           in: query
           name: limit
           schema:
-            default: 50
             format: int64
             type: integer
       responses:
@@ -6722,3 +6700,18 @@ tags:
   - description: "Store connections to real systems: a base URL, the header that carries the credential, and its value. The API never returns a value."
     name: credentials
     x-group: Credentials
+x-speakeasy-cli-commands:
+  version: 1
+  commands:
+    api-box-builds wait:
+      summary: Wait for an API Box build to finish
+      description: Polls the API Box build until it succeeded, failed or was canceled, or waits for you, and prints it. Exits 1 when the build failed or was canceled, and 4 when it waits for you, with the reason and the resume command on stderr.
+      custom: true
+    mcp-box-builds wait:
+      summary: Wait for an MCP Box build to finish
+      description: Polls the MCP Box build until it succeeded, failed or was canceled, or waits for you, and prints it. Exits 1 when the build failed or was canceled, and 4 when it waits for you, with the reason and the resume command on stderr.
+      custom: true
+    web-box-builds wait:
+      summary: Wait for a Web Box build to finish
+      description: Polls the Web Box build until it succeeded, failed or was canceled, or waits for you, and prints it. Exits 1 when the build failed or was canceled, and 4 when it waits for you, with the reason and the resume command on stderr.
+      custom: true
