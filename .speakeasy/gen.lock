@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 6943685a-c58e-447d-864e-771144f9b720
 management:
-  docChecksum: b5a0143b63617f98d079489c3344c23b
+  docChecksum: 5ad2cb7ea93ea9dec2387556945d8add
   docVersion: v1
   speakeasyVersion: 1.796.4
   generationVersion: 2.935.1
-  releaseVersion: 0.13.0
-  configChecksum: 8752cf21dd9ebfc829b2f6898a26efa5
+  releaseVersion: 0.13.1
+  configChecksum: 83d4b5fe569f02da6a996e08703d5174
   repoURL: https://github.com/continuous-labs-ai/continuous-python.git
   installationURL: https://github.com/continuous-labs-ai/continuous-python.git
   published: true
 persistentEdits:
-  generation_id: 23a6e4fd-c635-46ed-ab00-9fa9f187b7a8
-  pristine_commit_hash: befb4cde70150020312f12157a2c8f25901158bd
-  pristine_tree_hash: eb0d76f2ce272a07191011a13a1adb6946a48254
+  generation_id: b7efff65-3827-4aa2-8c28-1841159fa0da
+  pristine_commit_hash: 8a6c9c8e6f2426cafda8448802b0d723a46b1057
+  pristine_tree_hash: 7ad3a1a27cbf676c68960635345706e73e577293
 features:
   python:
     additionalDependencies: 1.1.0
@@ -327,8 +327,8 @@ trackedFiles:
     pristine_git_object: 4318769f4e87f43d41d8bbe63993ba2247e298b0
   docs/models/credential.md:
     id: 937b5ba83c61
-    last_write_checksum: sha1:467ee2ffe0e7cd029935d6c5ff36da1781dc4da1
-    pristine_git_object: 9ae8b050a54b83893f454ca1581bde0cf78800b2
+    last_write_checksum: sha1:c096974191940ef2d768d584dab146e5fd2277c9
+    pristine_git_object: b6037936400c6cff93bb598caef83b7c9d310d3a
   docs/models/credentiallogin.md:
     id: acdef07c4108
     last_write_checksum: sha1:286fe6140840d8151ed2fc7c84417d4a691da1df
@@ -603,8 +603,8 @@ trackedFiles:
     pristine_git_object: 7ecb5ead3b99ecd54d3ea2ff446bb2960486c4de
   docs/models/listcredentialsresponse.md:
     id: bee9dce45c77
-    last_write_checksum: sha1:6ec5e534aeb7526cb7563828d381b5e57df8ccee
-    pristine_git_object: ce6a4516a66e6865bbd4d20966df50abd1feb42e
+    last_write_checksum: sha1:2fe605b8923d005a849fecfaf24eb147573d2ffc
+    pristine_git_object: fe14ad4ca37cd51b62222e4f67f33ede5f078b24
   docs/models/listcredentialsresponseresponse.md:
     id: 6133132894c4
     last_write_checksum: sha1:36edc5069d995e0b04792a4bbf8ed415cb7f6771
@@ -1007,8 +1007,8 @@ trackedFiles:
     pristine_git_object: 6c3eadc7f95fcb45971c066c5860008df472ae53
   docs/sdks/credentials/README.md:
     id: fb7e49751327
-    last_write_checksum: sha1:014d5a00ddd3a7a8788c9c3ff052015347cf282c
-    pristine_git_object: d1872b57fc2e2cdcde4e23097f85a6a4e5c44189
+    last_write_checksum: sha1:5d5a0fd7040b4c14948096fb3c27ed47e57cec6e
+    pristine_git_object: 1de03a97ef0d35d0559e38dcfda865b9f60a8e7a
   docs/sdks/mcpboxbuilds/README.md:
     id: ed08371c9650
     last_write_checksum: sha1:c18ed2369e34bd91b9cfb6daf1ecd42ebde95453
@@ -1043,8 +1043,8 @@ trackedFiles:
     pristine_git_object: c00200cfd072e9febac5d6be783da1925d11dac0
   pyproject.toml:
     id: 5d07e7d72637
-    last_write_checksum: sha1:1028744004d2109209a2b6309f2e45b66233bd00
-    pristine_git_object: 4ac5b1f16456605968d3d3d0a17c821494f04130
+    last_write_checksum: sha1:14f5c2ebb97d96463fbe48e26561ccc45be30265
+    pristine_git_object: a8f1094452b06c56987e0da415162ada21268e40
   scripts/prepare_readme.py:
     id: e0c5957a6035
     last_write_checksum: sha1:9340406eac785ac94864007bd24fce0a7e1bc32c
@@ -1071,8 +1071,8 @@ trackedFiles:
     pristine_git_object: b69410a276bda6430c0077b7c065cceda3278699
   src/continuous/_version.py:
     id: 17542278a0df
-    last_write_checksum: sha1:8925f55fbee90110a05da26650adb7d652873176
-    pristine_git_object: f4087edd2cef19de208f599ef223a430e9d1fe5e
+    last_write_checksum: sha1:5d83e5e993f5e16a037385dd9f75717c029c0186
+    pristine_git_object: ff3eea4b526a1bd784b7e41cd4dc09e7ade572c8
   src/continuous/api_box_builds.py:
     id: 2ba78e2c538a
     last_write_checksum: sha1:4d22a998f96bccf268f2e9f5f6fdac444a93fa68
@@ -1099,8 +1099,8 @@ trackedFiles:
     pristine_git_object: c3ec04a8b21921e5d12b4c8e5589b0a6655e9b44
   src/continuous/credentials.py:
     id: 7dd4bfb79162
-    last_write_checksum: sha1:159b9342c25922bb28a6aba76176dbbcfbed717d
-    pristine_git_object: 1080f1077e5292af01d669f68f63e03951d1822d
+    last_write_checksum: sha1:c57cc7978bfc4d5e9c646312a9175c7f1fb267ad
+    pristine_git_object: c637aefe13e84c5ce59b815249a8c9b61eb27739
   src/continuous/errors/__init__.py:
     id: 521959dbf78a
     last_write_checksum: sha1:74c4058465eb126d8e3180e485d53a5a68754246
@@ -1315,8 +1315,8 @@ trackedFiles:
     pristine_git_object: f87b50a842799ccf2e2a802ca18c6b7e2b18ddfb
   src/continuous/models/credential.py:
     id: 1f12a4dd076b
-    last_write_checksum: sha1:d6cbf3c577ecbdd17a01c2d7f235c602e54e8b53
-    pristine_git_object: c9f1f1e3ffe7e6e9de76b338ad11823316a069d3
+    last_write_checksum: sha1:84c5b4f47cd5b411ac239e532bbefa281c297de9
+    pristine_git_object: bf67bea90c902fb6f8654d35708bb3fd0d6cc779
   src/continuous/models/credentiallogin.py:
     id: 44fa7b419907
     last_write_checksum: sha1:3beb6383b451ce3aa3d64014bdbe33e0ad8007ca
@@ -1563,8 +1563,8 @@ trackedFiles:
     pristine_git_object: f7331133adb75c3734a813f89c3ac47bb51b7c41
   src/continuous/models/listcredentialsresponse.py:
     id: 030d6e28abff
-    last_write_checksum: sha1:ab28a3c4cf918ae0a9e1d423a9c70bb5927c2deb
-    pristine_git_object: 261a124ac04ad9016cf2d4d1ffe78393c2b55b21
+    last_write_checksum: sha1:a461384a6ce6a0d1c2840d31742e9244f82084ef
+    pristine_git_object: 1426e6a0ce36f367545cb937a75bbc3418b2534d
   src/continuous/models/listmcpboxesresponse.py:
     id: c5f7b48f6c8b
     last_write_checksum: sha1:1469ce3d74ffe4fd0ae1360bd18f87f572a5816f
@@ -1906,7 +1906,7 @@ examples:
           limit: 50
       responses:
         "200":
-          application/json: {"credentials": [{"base_url": "https://api.stripe.com", "created_at": "2026-01-15T12:00:00Z", "header": "Authorization", "id": "crd_01J8Z5X4K7M2N9P0Q1R2S3T4VA", "login": {"signed_in_at": "2024-04-26T11:06:30.206Z", "url": "https://each-characterization.net"}, "name": "stripe-test", "oauth": {"algorithm": "<value>", "auth_method": "client_secret", "client_id": "<id>", "grant_type": "refresh_token", "key_id": "<id>", "scope": "<value>", "token_url": "https://each-characterization.net"}}], "next_cursor": "<value>"}
+          application/json: {"data": [{"base_url": "https://each-characterization.net", "created_at": "2026-08-06T06:27:01.592Z", "header": "<value>", "id": "<id>", "login": {"signed_in_at": null, "url": "https://cheap-fax.biz"}, "name": "<value>", "oauth": null}], "next_cursor": "<value>"}
         "400":
           application/problem+json: {"code": "<value>", "detail": "<value>"}
         "500":
@@ -5369,166 +5369,4 @@ examples:
         "500":
           application/problem+json: {"code": "<value>", "detail": "<value>"}
 examplesVersion: 1.0.2
-releaseNotes: |
-  ## Python SDK Changes:
-  * `continuous.credentials.create()`:  `error` **Changed** (Breaking ⚠️)
-  * `continuous.api_box_builds.list()`: **Added**
-  * `continuous.api_box_builds.create()`: **Added**
-  * `continuous.api_box_builds.get()`: **Added**
-  * `continuous.api_box_builds.cancel()`: **Added**
-  * `continuous.api_box_builds.pause()`: **Added**
-  * `continuous.api_box_builds.resume()`: **Added**
-  * `continuous.api_box_snapshots.list()`: **Added**
-  * `continuous.api_box_snapshots.delete()`: **Added**
-  * `continuous.api_box_snapshots.get()`: **Added**
-  * `continuous.api_box_snapshots.update()`: **Added**
-  * `continuous.api_box_snapshots.clone()`: **Added**
-  * `continuous.api_boxes.list()`: **Added**
-  * `continuous.api_boxes.create()`: **Added**
-  * `continuous.api_boxes.delete()`: **Added**
-  * `continuous.api_boxes.get()`: **Added**
-  * `continuous.api_boxes.update()`: **Added**
-  * `continuous.api_boxes.import_files()`: **Added**
-  * `continuous.api_boxes.list_records()`: **Added**
-  * `continuous.api_boxes.import_records()`: **Added**
-  * `continuous.api_boxes.list_record_counts()`: **Added**
-  * `continuous.api_boxes.save()`: **Added**
-  * `continuous.api_boxes.start()`: **Added**
-  * `continuous.api_boxes.list_steps()`: **Added**
-  * `continuous.api_boxes.stop()`: **Added**
-  * `continuous.cloud_box_snapshots.list()`: **Added**
-  * `continuous.cloud_box_snapshots.delete()`: **Added**
-  * `continuous.cloud_box_snapshots.get()`: **Added**
-  * `continuous.cloud_box_snapshots.update()`: **Added**
-  * `continuous.cloud_boxes.list()`: **Added**
-  * `continuous.cloud_boxes.create()`: **Added**
-  * `continuous.cloud_boxes.delete()`: **Added**
-  * `continuous.cloud_boxes.get()`: **Added**
-  * `continuous.cloud_boxes.update()`: **Added**
-  * `continuous.cloud_boxes.list_public_addresses()`: **Added**
-  * `continuous.cloud_boxes.save()`: **Added**
-  * `continuous.cloud_boxes.start()`: **Added**
-  * `continuous.cloud_boxes.stop()`: **Added**
-  * `continuous.mcp_box_builds.list()`: **Added**
-  * `continuous.mcp_box_builds.create()`: **Added**
-  * `continuous.mcp_box_builds.get()`: **Added**
-  * `continuous.mcp_box_builds.cancel()`: **Added**
-  * `continuous.mcp_box_builds.pause()`: **Added**
-  * `continuous.mcp_box_builds.resume()`: **Added**
-  * `continuous.mcp_box_snapshots.list()`: **Added**
-  * `continuous.mcp_box_snapshots.delete()`: **Added**
-  * `continuous.mcp_box_snapshots.get()`: **Added**
-  * `continuous.mcp_box_snapshots.update()`: **Added**
-  * `continuous.mcp_box_snapshots.clone()`: **Added**
-  * `continuous.mcp_boxes.list()`: **Added**
-  * `continuous.mcp_boxes.create()`: **Added**
-  * `continuous.mcp_boxes.delete()`: **Added**
-  * `continuous.mcp_boxes.get()`: **Added**
-  * `continuous.mcp_boxes.update()`: **Added**
-  * `continuous.mcp_boxes.save()`: **Added**
-  * `continuous.mcp_boxes.start()`: **Added**
-  * `continuous.mcp_boxes.stop()`: **Added**
-  * `continuous.web_box_builds.list()`: **Added**
-  * `continuous.web_box_builds.create()`: **Added**
-  * `continuous.web_box_builds.get()`: **Added**
-  * `continuous.web_box_builds.cancel()`: **Added**
-  * `continuous.web_box_builds.pause()`: **Added**
-  * `continuous.web_box_builds.resume()`: **Added**
-  * `continuous.web_box_snapshots.list()`: **Added**
-  * `continuous.web_box_snapshots.delete()`: **Added**
-  * `continuous.web_box_snapshots.get()`: **Added**
-  * `continuous.web_box_snapshots.update()`: **Added**
-  * `continuous.web_box_snapshots.clone()`: **Added**
-  * `continuous.web_boxes.list()`: **Added**
-  * `continuous.web_boxes.create()`: **Added**
-  * `continuous.web_boxes.delete()`: **Added**
-  * `continuous.web_boxes.get()`: **Added**
-  * `continuous.web_boxes.update()`: **Added**
-  * `continuous.web_boxes.import_files()`: **Added**
-  * `continuous.web_boxes.list_records()`: **Added**
-  * `continuous.web_boxes.import_records()`: **Added**
-  * `continuous.web_boxes.list_record_counts()`: **Added**
-  * `continuous.web_boxes.save()`: **Added**
-  * `continuous.web_boxes.start()`: **Added**
-  * `continuous.web_boxes.list_steps()`: **Added**
-  * `continuous.web_boxes.stop()`: **Added**
-  * `continuous.apiboxes.list()`: **Removed** (Breaking ⚠️)
-  * `continuous.apiboxes.create()`: **Removed** (Breaking ⚠️)
-  * `continuous.apiboxes.delete()`: **Removed** (Breaking ⚠️)
-  * `continuous.apiboxes.get()`: **Removed** (Breaking ⚠️)
-  * `continuous.apiboxes.update()`: **Removed** (Breaking ⚠️)
-  * `continuous.apiboxes.import_files()`: **Removed** (Breaking ⚠️)
-  * `continuous.apiboxes.list_records()`: **Removed** (Breaking ⚠️)
-  * `continuous.apiboxes.import_records()`: **Removed** (Breaking ⚠️)
-  * `continuous.apiboxes.list_record_counts()`: **Removed** (Breaking ⚠️)
-  * `continuous.apiboxes.save_snapshot()`: **Removed** (Breaking ⚠️)
-  * `continuous.apiboxes.start()`: **Removed** (Breaking ⚠️)
-  * `continuous.apiboxes.list_steps()`: **Removed** (Breaking ⚠️)
-  * `continuous.apiboxes.stop()`: **Removed** (Breaking ⚠️)
-  * `continuous.apibox_snapshots.list()`: **Removed** (Breaking ⚠️)
-  * `continuous.apibox_snapshots.create()`: **Removed** (Breaking ⚠️)
-  * `continuous.apibox_snapshots.delete()`: **Removed** (Breaking ⚠️)
-  * `continuous.apibox_snapshots.get()`: **Removed** (Breaking ⚠️)
-  * `continuous.apibox_snapshots.update()`: **Removed** (Breaking ⚠️)
-  * `continuous.apibox_snapshots.cancel()`: **Removed** (Breaking ⚠️)
-  * `continuous.apibox_snapshots.clone()`: **Removed** (Breaking ⚠️)
-  * `continuous.apibox_snapshots.get_model()`: **Removed** (Breaking ⚠️)
-  * `continuous.apibox_snapshots.pause()`: **Removed** (Breaking ⚠️)
-  * `continuous.apibox_snapshots.resume()`: **Removed** (Breaking ⚠️)
-  * `continuous.cloudboxes.list()`: **Removed** (Breaking ⚠️)
-  * `continuous.cloudboxes.create()`: **Removed** (Breaking ⚠️)
-  * `continuous.cloudboxes.delete()`: **Removed** (Breaking ⚠️)
-  * `continuous.cloudboxes.get()`: **Removed** (Breaking ⚠️)
-  * `continuous.cloudboxes.update()`: **Removed** (Breaking ⚠️)
-  * `continuous.cloudboxes.list_public_addresses()`: **Removed** (Breaking ⚠️)
-  * `continuous.cloudboxes.save_snapshot()`: **Removed** (Breaking ⚠️)
-  * `continuous.cloudboxes.start()`: **Removed** (Breaking ⚠️)
-  * `continuous.cloudboxes.stop()`: **Removed** (Breaking ⚠️)
-  * `continuous.cloudbox_snapshots.list()`: **Removed** (Breaking ⚠️)
-  * `continuous.cloudbox_snapshots.delete()`: **Removed** (Breaking ⚠️)
-  * `continuous.cloudbox_snapshots.get()`: **Removed** (Breaking ⚠️)
-  * `continuous.cloudbox_snapshots.update()`: **Removed** (Breaking ⚠️)
-  * `continuous.mcpboxes.list()`: **Removed** (Breaking ⚠️)
-  * `continuous.mcpboxes.create()`: **Removed** (Breaking ⚠️)
-  * `continuous.mcpboxes.delete()`: **Removed** (Breaking ⚠️)
-  * `continuous.mcpboxes.get()`: **Removed** (Breaking ⚠️)
-  * `continuous.mcpboxes.update()`: **Removed** (Breaking ⚠️)
-  * `continuous.mcpboxes.save_snapshot()`: **Removed** (Breaking ⚠️)
-  * `continuous.mcpboxes.start()`: **Removed** (Breaking ⚠️)
-  * `continuous.mcpboxes.stop()`: **Removed** (Breaking ⚠️)
-  * `continuous.mcpbox_snapshots.list()`: **Removed** (Breaking ⚠️)
-  * `continuous.mcpbox_snapshots.create()`: **Removed** (Breaking ⚠️)
-  * `continuous.mcpbox_snapshots.delete()`: **Removed** (Breaking ⚠️)
-  * `continuous.mcpbox_snapshots.get()`: **Removed** (Breaking ⚠️)
-  * `continuous.mcpbox_snapshots.update()`: **Removed** (Breaking ⚠️)
-  * `continuous.mcpbox_snapshots.cancel()`: **Removed** (Breaking ⚠️)
-  * `continuous.mcpbox_snapshots.clone()`: **Removed** (Breaking ⚠️)
-  * `continuous.mcpbox_snapshots.pause()`: **Removed** (Breaking ⚠️)
-  * `continuous.mcpbox_snapshots.resume()`: **Removed** (Breaking ⚠️)
-  * `continuous.webboxes.list()`: **Removed** (Breaking ⚠️)
-  * `continuous.webboxes.create()`: **Removed** (Breaking ⚠️)
-  * `continuous.webboxes.delete()`: **Removed** (Breaking ⚠️)
-  * `continuous.webboxes.get()`: **Removed** (Breaking ⚠️)
-  * `continuous.webboxes.update()`: **Removed** (Breaking ⚠️)
-  * `continuous.webboxes.import_files()`: **Removed** (Breaking ⚠️)
-  * `continuous.webboxes.list_records()`: **Removed** (Breaking ⚠️)
-  * `continuous.webboxes.import_records()`: **Removed** (Breaking ⚠️)
-  * `continuous.webboxes.list_record_counts()`: **Removed** (Breaking ⚠️)
-  * `continuous.webboxes.save_snapshot()`: **Removed** (Breaking ⚠️)
-  * `continuous.webboxes.start()`: **Removed** (Breaking ⚠️)
-  * `continuous.webboxes.list_steps()`: **Removed** (Breaking ⚠️)
-  * `continuous.webboxes.stop()`: **Removed** (Breaking ⚠️)
-  * `continuous.webbox_snapshots.list()`: **Removed** (Breaking ⚠️)
-  * `continuous.webbox_snapshots.create()`: **Removed** (Breaking ⚠️)
-  * `continuous.webbox_snapshots.delete()`: **Removed** (Breaking ⚠️)
-  * `continuous.webbox_snapshots.get()`: **Removed** (Breaking ⚠️)
-  * `continuous.webbox_snapshots.update()`: **Removed** (Breaking ⚠️)
-  * `continuous.webbox_snapshots.cancel()`: **Removed** (Breaking ⚠️)
-  * `continuous.webbox_snapshots.clone()`: **Removed** (Breaking ⚠️)
-  * `continuous.webbox_snapshots.get_model()`: **Removed** (Breaking ⚠️)
-  * `continuous.webbox_snapshots.pause()`: **Removed** (Breaking ⚠️)
-  * `continuous.webbox_snapshots.resume()`: **Removed** (Breaking ⚠️)
-  * `continuous.credentials.list()`:  `error` **Changed**
-  * `continuous.credentials.delete()`:  `error` **Changed**
-  * `continuous.credentials.get()`:  `error` **Changed**
-  * `continuous.credentials.update()`:  `error` **Changed**
+releaseNotes: "## Python SDK Changes:\n* `continuous.credentials.list()`: \n  *  `response` **Changed** (Breaking ⚠️)\n  *  `error.status[422]` **Removed** (Breaking ⚠️)\n* `continuous.credentials.create()`: \n  *  `response.header` **Changed** (Breaking ⚠️)\n  *  `error.status[422]` **Removed** (Breaking ⚠️)\n* `continuous.credentials.get()`:  `response.header` **Changed** (Breaking ⚠️)\n* `continuous.credentials.update()`: \n  *  `response.header` **Changed** (Breaking ⚠️)\n  *  `error.status[422]` **Removed** (Breaking ⚠️)\n"
