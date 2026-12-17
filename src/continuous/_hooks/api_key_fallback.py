@@ -17,5 +17,7 @@ class APIKeyFallbackHook(BeforeRequestHook):
             return request
         key = os.getenv("CONTINUOUS_API_KEY_AUTH")
         if key:
-            request.headers["Authorization"] = f"Bearer {key}"
+            request.headers["Authorization"] = (
+                key if key[:7].lower() == "bearer " else f"Bearer {key}"
+            )
         return request
