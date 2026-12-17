@@ -1,4 +1,4 @@
-# ListCloudboxesResponseResponse
+# ListCloudBoxesResponseResponse
 
 
 ## Fields

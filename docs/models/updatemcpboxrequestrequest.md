@@ -1,4 +1,4 @@
-# UpdateMcpboxRequestRequest
+# UpdateMcpBoxRequestRequest
 
 
 ## Fields

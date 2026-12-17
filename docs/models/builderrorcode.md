@@ -1,6 +1,6 @@
 # BuildErrorCode
 
-Stable build error code. live_credential_rejected is a build that waited for its rejected live credentials and was not resumed within 7 days; live_rate_limited is one that waited for the live system's rate limit and was not resumed within 7 days. save_failed is a save of a Box that could not finish, and state_too_large a save whose state is over the 1 GiB state limit.
+Stable failure code. live_credential_rejected and live_rate_limited are builds that waited for their live system and were not resumed within 7 days.
 
 ## Example Usage
 
@@ -8,7 +8,7 @@ Stable build error code. live_credential_rejected is a build that waited for its
 from continuous.models import BuildErrorCode
 
 # Open enum: unrecognized values are captured as UnrecognizedStr
-value: BuildErrorCode = "build_failed"
+value: BuildErrorCode = "specification_invalid"
 ```
 
 
@@ -16,10 +16,9 @@ value: BuildErrorCode = "build_failed"
 
 This is an open enum. Unrecognized values will not fail type checks.
 
-- `"build_failed"`
-- `"build_canceled"`
-- `"specification_validation_failed"`
+- `"specification_invalid"`
 - `"live_credential_rejected"`
 - `"live_rate_limited"`
-- `"save_failed"`
-- `"state_too_large"`
+- `"service_unavailable"`
+- `"time_limit"`
+- `"build_failed"`

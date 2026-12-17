@@ -9,15 +9,15 @@ from typing_extensions import TypedDict
 
 
 class ListCloudBoxesResponseTypedDict(TypedDict):
-    cloudboxes: List[CloudBoxTypedDict]
-    r"""Cloud Boxes in this page, newest first."""
+    data: List[CloudBoxTypedDict]
+    r"""Cloud Boxes in this page."""
     next_cursor: Nullable[str]
     r"""Cursor for the next page, or null."""
 
 
 class ListCloudBoxesResponse(BaseModel):
-    cloudboxes: List[CloudBox]
-    r"""Cloud Boxes in this page, newest first."""
+    data: List[CloudBox]
+    r"""Cloud Boxes in this page."""
 
     next_cursor: Nullable[str]
     r"""Cursor for the next page, or null."""

@@ -6,7 +6,7 @@ from continuous.models import (
     recordsrefusal as models_recordsrefusal,
     specificationvalidation as models_specificationvalidation,
 )
-from continuous.types import BaseModel, Nullable
+from continuous.types import BaseModel, OptionalNullable, UNSET
 from dataclasses import dataclass, field
 import httpx
 from typing import Optional
@@ -14,15 +14,19 @@ from typing import Optional
 
 class APIErrorData(BaseModel):
     code: str
-    r"""Stable machine-readable error code."""
+    r"""Stable machine-readable error code. It names the condition, not the Box family."""
     detail: str
     r"""Safe human-readable error detail."""
-    records: Nullable[models_recordsrefusal.RecordsRefusal]
-    validation: Nullable[models_specificationvalidation.SpecificationValidation]
+    records: OptionalNullable[models_recordsrefusal.RecordsRefusal] = UNSET
+    validation: OptionalNullable[
+        models_specificationvalidation.SpecificationValidation
+    ] = UNSET
 
 
 @dataclass(unsafe_hash=True)
 class APIError(ContinuousError):
+    r"""Bad Request"""
+
     data: APIErrorData = field(hash=False)
 
     def __init__(

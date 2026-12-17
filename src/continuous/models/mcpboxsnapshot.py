@@ -2,15 +2,13 @@
 
 from __future__ import annotations
 from .actor import Actor, ActorTypedDict
-from .builderror import BuildError, BuildErrorTypedDict
-from .buildprogress import BuildProgress, BuildProgressTypedDict
-from .buildresearch import BuildResearch, BuildResearchTypedDict
 from .limitation import Limitation, LimitationTypedDict
 from .snapshotcomposition import SnapshotComposition, SnapshotCompositionTypedDict
+from .specificationwarning import SpecificationWarning, SpecificationWarningTypedDict
 from continuous.types import BaseModel, Nullable, UNSET_SENTINEL, UnrecognizedStr
 from datetime import datetime
 from pydantic import model_serializer
-from typing import Any, List, Literal, Union
+from typing import Dict, List, Literal, Union
 from typing_extensions import TypedDict
 
 
@@ -22,7 +20,7 @@ MCPBoxSnapshotSource = Union[
     ],
     UnrecognizedStr,
 ]
-r"""catalog for a Snapshot Continuous publishes, build for one built in the workspace, box for one saved from an MCP Box. A clone keeps the source of the Snapshot it copies."""
+r"""catalog for a Snapshot Continuous publishes, build for one a build made in the workspace, box for one saved from a Box. A clone keeps the source of the Snapshot it copies."""
 
 
 MCPBoxSnapshotSpecKind = Union[
@@ -32,86 +30,74 @@ MCPBoxSnapshotSpecKind = Union[
     ],
     UnrecognizedStr,
 ]
-r"""The specification of the API Box Snapshot it was built against, or null until the build has read it."""
+r"""The specification of the API Box Snapshot it was built against, or null when it records none."""
 
 
-MCPBoxSnapshotStatus = Union[
-    Literal[
-        "pending",
-        "building",
-        "ready",
-        "failed",
-        "canceled",
-    ],
-    UnrecognizedStr,
-]
-r"""pending while waiting for capacity; building while the build runs; ready when boxes can start from it; failed when the build failed; canceled when a cancel request took effect."""
+MCPBoxSnapshotStatus = Union[Literal["ready",], UnrecognizedStr]
+r"""Always ready: Boxes can start from every Snapshot these paths return."""
 
 
 class MCPBoxSnapshotTypedDict(TypedDict):
     actors: List[ActorTypedDict]
-    r"""The callers a request to a Box started from the Snapshot can act as by sending an actor's id in the X-Continuous-Actor header. Without the header, a request acts as the default actor, until an import of records into the Box names another with actor. An MCP Box Snapshot lists its API Box Snapshot's actors. A Web Box Snapshot lists its one actor, which no header selects: the account every page is served as, until an import of records into the Web Box names another with actor. Empty before the Snapshot is ready, when its build names none, or in a list until the Snapshot's actors are first read."""
-    apibox_snapshot_id: str
-    r"""The API Box Snapshot the MCP Box was built against, whose API it calls."""
-    build: Nullable[BuildProgressTypedDict]
-    r"""The build's latest progress report, or null before the first report. A settled Snapshot keeps its last report. A waiting build resumes when the Snapshot's resume is requested."""
+    r"""The callers a request to a Box started from the Snapshot can act as. Empty when its build names none, or in a list until the Snapshot's actors are first read."""
+    api_box_snapshot_id: Nullable[str]
+    r"""The API Box Snapshot it was built against, whose API it calls."""
+    build_id: Nullable[str]
+    r"""The build that made the Snapshot, or null for a Snapshot saved from a Box, cloned, published or in the catalog. Treat it as opaque."""
     composition: Nullable[SnapshotCompositionTypedDict]
-    r"""What a ready Snapshot serves, or null."""
+    r"""What the Snapshot serves, or null when it records none."""
     created_at: datetime
     r"""Snapshot creation time."""
     credential_ids: List[str]
-    r"""Workspace credentials the build used, such as a web app login or credentials it was allowed to call real systems with. Empty when none."""
-    error: Nullable[BuildErrorTypedDict]
+    r"""Workspace credentials its build used. Empty when none."""
     hidden_limitations: int
     r"""Limitations the Snapshot records beyond those listed in limitations."""
     id: str
     r"""MCP Box Snapshot ID."""
     instructions: str
-    r"""The instructions the build followed, or empty when none were given."""
+    r"""The instructions its build followed, or empty when none were given."""
     limitations: List[LimitationTypedDict]
     r"""Behavior the Snapshot does not serve like the real system, most important first. Empty when none."""
-    metadata: Any
-    r"""Customer JSON metadata, or null."""
+    metadata: Nullable[Dict[str, str]]
+    r"""Customer metadata, or null."""
     name: str
     r"""Snapshot name. The ID is its identity, and names need not be unique."""
-    parent_id: Nullable[str]
-    r"""The Snapshot an incremental build started from, or null for any other Snapshot or once that Snapshot is deleted."""
-    research: Nullable[BuildResearchTypedDict]
-    r"""The build's research stage, or null when research did not run."""
+    parent_snapshot_id: Nullable[str]
+    r"""The Snapshot its build started from, or null for any other Snapshot or once that Snapshot is deleted."""
     source: MCPBoxSnapshotSource
-    r"""catalog for a Snapshot Continuous publishes, build for one built in the workspace, box for one saved from an MCP Box. A clone keeps the source of the Snapshot it copies."""
+    r"""catalog for a Snapshot Continuous publishes, build for one a build made in the workspace, box for one saved from a Box. A clone keeps the source of the Snapshot it copies."""
     source_box_id: Nullable[str]
-    r"""The box the Snapshot was saved from, or null for a Snapshot not saved from a box."""
+    r"""The Box the Snapshot was saved from, or null."""
     source_snapshot_id: Nullable[str]
-    r"""The Snapshot the box it was saved from started from, or null for a Snapshot not saved from a box, or once that Snapshot is deleted."""
+    r"""The Snapshot the Box it was saved from started from, or null for a Snapshot not saved from a Box, or once that Snapshot is deleted."""
     source_url: str
-    r"""The source MCP server whose tools the MCP Box serves, or empty when the build called no live source."""
+    r"""The source MCP server whose tools it serves, or empty when its build called no live source."""
     spec_kind: Nullable[MCPBoxSnapshotSpecKind]
-    r"""The specification of the API Box Snapshot it was built against, or null until the build has read it."""
+    r"""The specification of the API Box Snapshot it was built against, or null when it records none."""
     status: MCPBoxSnapshotStatus
-    r"""pending while waiting for capacity; building while the build runs; ready when boxes can start from it; failed when the build failed; canceled when a cancel request took effect."""
+    r"""Always ready: Boxes can start from every Snapshot these paths return."""
+    warnings: List[SpecificationWarningTypedDict]
+    r"""What its build found in the specification and how it handled it. Empty when none."""
 
 
 class MCPBoxSnapshot(BaseModel):
     actors: List[Actor]
-    r"""The callers a request to a Box started from the Snapshot can act as by sending an actor's id in the X-Continuous-Actor header. Without the header, a request acts as the default actor, until an import of records into the Box names another with actor. An MCP Box Snapshot lists its API Box Snapshot's actors. A Web Box Snapshot lists its one actor, which no header selects: the account every page is served as, until an import of records into the Web Box names another with actor. Empty before the Snapshot is ready, when its build names none, or in a list until the Snapshot's actors are first read."""
+    r"""The callers a request to a Box started from the Snapshot can act as. Empty when its build names none, or in a list until the Snapshot's actors are first read."""
 
-    apibox_snapshot_id: str
-    r"""The API Box Snapshot the MCP Box was built against, whose API it calls."""
+    api_box_snapshot_id: Nullable[str]
+    r"""The API Box Snapshot it was built against, whose API it calls."""
 
-    build: Nullable[BuildProgress]
-    r"""The build's latest progress report, or null before the first report. A settled Snapshot keeps its last report. A waiting build resumes when the Snapshot's resume is requested."""
+    build_id: Nullable[str]
+    r"""The build that made the Snapshot, or null for a Snapshot saved from a Box, cloned, published or in the catalog. Treat it as opaque."""
 
     composition: Nullable[SnapshotComposition]
-    r"""What a ready Snapshot serves, or null."""
+    r"""What the Snapshot serves, or null when it records none."""
 
     created_at: datetime
     r"""Snapshot creation time."""
 
     credential_ids: List[str]
-    r"""Workspace credentials the build used, such as a web app login or credentials it was allowed to call real systems with. Empty when none."""
-
-    error: Nullable[BuildError]
+    r"""Workspace credentials its build used. Empty when none."""
 
     hidden_limitations: int
     r"""Limitations the Snapshot records beyond those listed in limitations."""
@@ -120,40 +106,40 @@ class MCPBoxSnapshot(BaseModel):
     r"""MCP Box Snapshot ID."""
 
     instructions: str
-    r"""The instructions the build followed, or empty when none were given."""
+    r"""The instructions its build followed, or empty when none were given."""
 
     limitations: List[Limitation]
     r"""Behavior the Snapshot does not serve like the real system, most important first. Empty when none."""
 
-    metadata: Any
-    r"""Customer JSON metadata, or null."""
+    metadata: Nullable[Dict[str, str]]
+    r"""Customer metadata, or null."""
 
     name: str
     r"""Snapshot name. The ID is its identity, and names need not be unique."""
 
-    parent_id: Nullable[str]
-    r"""The Snapshot an incremental build started from, or null for any other Snapshot or once that Snapshot is deleted."""
-
-    research: Nullable[BuildResearch]
-    r"""The build's research stage, or null when research did not run."""
+    parent_snapshot_id: Nullable[str]
+    r"""The Snapshot its build started from, or null for any other Snapshot or once that Snapshot is deleted."""
 
     source: MCPBoxSnapshotSource
-    r"""catalog for a Snapshot Continuous publishes, build for one built in the workspace, box for one saved from an MCP Box. A clone keeps the source of the Snapshot it copies."""
+    r"""catalog for a Snapshot Continuous publishes, build for one a build made in the workspace, box for one saved from a Box. A clone keeps the source of the Snapshot it copies."""
 
     source_box_id: Nullable[str]
-    r"""The box the Snapshot was saved from, or null for a Snapshot not saved from a box."""
+    r"""The Box the Snapshot was saved from, or null."""
 
     source_snapshot_id: Nullable[str]
-    r"""The Snapshot the box it was saved from started from, or null for a Snapshot not saved from a box, or once that Snapshot is deleted."""
+    r"""The Snapshot the Box it was saved from started from, or null for a Snapshot not saved from a Box, or once that Snapshot is deleted."""
 
     source_url: str
-    r"""The source MCP server whose tools the MCP Box serves, or empty when the build called no live source."""
+    r"""The source MCP server whose tools it serves, or empty when its build called no live source."""
 
     spec_kind: Nullable[MCPBoxSnapshotSpecKind]
-    r"""The specification of the API Box Snapshot it was built against, or null until the build has read it."""
+    r"""The specification of the API Box Snapshot it was built against, or null when it records none."""
 
     status: MCPBoxSnapshotStatus
-    r"""pending while waiting for capacity; building while the build runs; ready when boxes can start from it; failed when the build failed; canceled when a cancel request took effect."""
+    r"""Always ready: Boxes can start from every Snapshot these paths return."""
+
+    warnings: List[SpecificationWarning]
+    r"""What its build found in the specification and how it handled it. Empty when none."""
 
     @model_serializer(mode="wrap")
     def serialize_model(self, handler):

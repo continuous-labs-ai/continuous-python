@@ -1,4 +1,4 @@
-# UpdateApiboxRequestRequest
+# UpdateAPIBoxRequestRequest
 
 
 ## Fields

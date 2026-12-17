@@ -9,14 +9,14 @@ from typing_extensions import TypedDict
 
 
 class ListMCPBoxesResponseTypedDict(TypedDict):
-    mcpboxes: List[MCPBoxTypedDict]
+    data: List[MCPBoxTypedDict]
     r"""MCP Boxes in this page."""
     next_cursor: Nullable[str]
     r"""Cursor for the next page, or null."""
 
 
 class ListMCPBoxesResponse(BaseModel):
-    mcpboxes: List[MCPBox]
+    data: List[MCPBox]
     r"""MCP Boxes in this page."""
 
     next_cursor: Nullable[str]

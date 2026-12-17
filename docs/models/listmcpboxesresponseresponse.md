@@ -1,4 +1,4 @@
-# ListMcpboxesResponseResponse
+# ListMcpBoxesResponseResponse
 
 
 ## Fields

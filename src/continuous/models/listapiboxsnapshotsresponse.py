@@ -9,18 +9,18 @@ from typing_extensions import TypedDict
 
 
 class ListAPIBoxSnapshotsResponseTypedDict(TypedDict):
+    data: List[APIBoxSnapshotTypedDict]
+    r"""Snapshots in this page."""
     next_cursor: Nullable[str]
     r"""Cursor for the next page, or null."""
-    snapshots: List[APIBoxSnapshotTypedDict]
-    r"""API Box Snapshots in this page."""
 
 
 class ListAPIBoxSnapshotsResponse(BaseModel):
+    data: List[APIBoxSnapshot]
+    r"""Snapshots in this page."""
+
     next_cursor: Nullable[str]
     r"""Cursor for the next page, or null."""
-
-    snapshots: List[APIBoxSnapshot]
-    r"""API Box Snapshots in this page."""
 
     @model_serializer(mode="wrap")
     def serialize_model(self, handler):

@@ -1,4 +1,4 @@
-# GetCloudboxRequest
+# GetCloudBoxRequest
 
 
 ## Fields

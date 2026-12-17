@@ -25,7 +25,7 @@ import os
 
 
 with Continuous(
-    api_key_auth=os.getenv("CONTINUOUS_API_KEY_AUTH", ""),
+    api_key=os.getenv("CONTINUOUS_API_KEY", ""),
 ) as c_client:
 
     res = c_client.credentials.list(limit=50)
@@ -70,7 +70,7 @@ import os
 
 
 with Continuous(
-    api_key_auth=os.getenv("CONTINUOUS_API_KEY_AUTH", ""),
+    api_key=os.getenv("CONTINUOUS_API_KEY", ""),
 ) as c_client:
 
     res = c_client.credentials.create(name="stripe-test", base_url="https://api.stripe.com", header="Authorization", value="Bearer <redacted>")
@@ -99,11 +99,11 @@ with Continuous(
 
 ### Errors
 
-| Error Type                        | Status Code                       | Content Type                      |
-| --------------------------------- | --------------------------------- | --------------------------------- |
-| errors.APIError                   | 400, 401, 408, 409, 413, 415, 422 | application/problem+json          |
-| errors.APIError                   | 500, 503                          | application/problem+json          |
-| errors.ContinuousDefaultError     | 4XX, 5XX                          | \*/\*                             |
+| Error Type                    | Status Code                   | Content Type                  |
+| ----------------------------- | ----------------------------- | ----------------------------- |
+| errors.APIError               | 400, 401, 408, 413, 415, 422  | application/problem+json      |
+| errors.APIError               | 500, 503                      | application/problem+json      |
+| errors.ContinuousDefaultError | 4XX, 5XX                      | \*/\*                         |
 
 ## delete
 
@@ -118,7 +118,7 @@ import os
 
 
 with Continuous(
-    api_key_auth=os.getenv("CONTINUOUS_API_KEY_AUTH", ""),
+    api_key=os.getenv("CONTINUOUS_API_KEY", ""),
 ) as c_client:
 
     c_client.credentials.delete(id="<id>")
@@ -155,7 +155,7 @@ import os
 
 
 with Continuous(
-    api_key_auth=os.getenv("CONTINUOUS_API_KEY_AUTH", ""),
+    api_key=os.getenv("CONTINUOUS_API_KEY", ""),
 ) as c_client:
 
     res = c_client.credentials.get(id="<id>")
@@ -197,7 +197,7 @@ import os
 
 
 with Continuous(
-    api_key_auth=os.getenv("CONTINUOUS_API_KEY_AUTH", ""),
+    api_key=os.getenv("CONTINUOUS_API_KEY", ""),
 ) as c_client:
 
     res = c_client.credentials.update(id="<id>")

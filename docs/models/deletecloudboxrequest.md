@@ -1,4 +1,4 @@
-# DeleteCloudboxRequest
+# DeleteCloudBoxRequest
 
 
 ## Fields

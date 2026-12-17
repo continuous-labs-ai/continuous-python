@@ -9,18 +9,18 @@ from typing_extensions import TypedDict
 
 
 class ListMCPBoxSnapshotsResponseTypedDict(TypedDict):
+    data: List[MCPBoxSnapshotTypedDict]
+    r"""Snapshots in this page."""
     next_cursor: Nullable[str]
     r"""Cursor for the next page, or null."""
-    snapshots: List[MCPBoxSnapshotTypedDict]
-    r"""MCP Box Snapshots in this page."""
 
 
 class ListMCPBoxSnapshotsResponse(BaseModel):
+    data: List[MCPBoxSnapshot]
+    r"""Snapshots in this page."""
+
     next_cursor: Nullable[str]
     r"""Cursor for the next page, or null."""
-
-    snapshots: List[MCPBoxSnapshot]
-    r"""MCP Box Snapshots in this page."""
 
     @model_serializer(mode="wrap")
     def serialize_model(self, handler):

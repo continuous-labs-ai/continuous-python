@@ -15,55 +15,65 @@ from typing import Any, Callable, Dict, Optional, TYPE_CHECKING, Union, cast
 import weakref
 
 if TYPE_CHECKING:
-    from continuous.apibox_snapshots import ApiboxSnapshots
-    from continuous.apiboxes import Apiboxes
-    from continuous.cloudbox_snapshots import CloudboxSnapshots
-    from continuous.cloudboxes import Cloudboxes
+    from continuous.api_box_builds import APIBoxBuilds
+    from continuous.api_box_snapshots import APIBoxSnapshots
+    from continuous.api_boxes import APIBoxes
+    from continuous.cloud_box_snapshots import CloudBoxSnapshots
+    from continuous.cloud_boxes import CloudBoxes
     from continuous.credentials import Credentials
-    from continuous.mcpbox_snapshots import McpboxSnapshots
-    from continuous.mcpboxes import Mcpboxes
-    from continuous.webbox_snapshots import WebboxSnapshots
-    from continuous.webboxes import Webboxes
+    from continuous.mcp_box_builds import McpBoxBuilds
+    from continuous.mcp_box_snapshots import McpBoxSnapshots
+    from continuous.mcp_boxes import McpBoxes
+    from continuous.web_box_builds import WebBoxBuilds
+    from continuous.web_box_snapshots import WebBoxSnapshots
+    from continuous.web_boxes import WebBoxes
 
 
 class Continuous(BaseSDK):
     r"""Continuous API: Start API Boxes, Web Boxes, MCP Boxes and Cloud Boxes from Snapshots. Authenticate every request with an API key sent as a Bearer token."""
 
-    apiboxes: "Apiboxes"
+    api_box_builds: "APIBoxBuilds"
+    r"""Build API Box Snapshots from an OpenAPI, WSDL or GraphQL document. Pause, resume and cancel builds."""
+    api_box_snapshots: "APIBoxSnapshots"
+    r"""API Box Snapshots are what API Boxes start from: the catalog's, a build's, or a saved API Box."""
+    api_boxes: "APIBoxes"
     r"""Start API Boxes from API Box Snapshots. Each API Box serves its Snapshot's API at its own endpoint, with its own state, in real time. Stop, start and delete them."""
-    apibox_snapshots: "ApiboxSnapshots"
-    r"""Build API Box Snapshots from an OpenAPI, WSDL or GraphQL document, or use the catalog's. API Boxes start from a ready Snapshot."""
-    cloudboxes: "Cloudboxes"
-    r"""Create Cloud Boxes from Cloud Box Snapshots. Each Cloud Box is an AWS-compatible environment with its own state, reached with standard AWS tools. Stop, start and delete them."""
-    cloudbox_snapshots: "CloudboxSnapshots"
+    cloud_box_snapshots: "CloudBoxSnapshots"
     r"""Save a Cloud Box's state as a Cloud Box Snapshot, or use the catalog's. Cloud Boxes start from a ready Snapshot."""
+    cloud_boxes: "CloudBoxes"
+    r"""Create Cloud Boxes from Cloud Box Snapshots. Each Cloud Box is an AWS-compatible environment with its own state, reached with standard AWS tools. Stop, start and delete them."""
     credentials: "Credentials"
     r"""Store connections to real systems: a base URL, the header that carries the credential, and its value. The API never returns a value."""
-    mcpboxes: "Mcpboxes"
+    mcp_box_builds: "McpBoxBuilds"
+    r"""Build MCP Box Snapshots of an MCP server's tools against a ready API Box Snapshot. Pause, resume and cancel builds."""
+    mcp_box_snapshots: "McpBoxSnapshots"
+    r"""MCP Box Snapshots are what MCP Boxes start from: the catalog's, a build's, or a saved MCP Box."""
+    mcp_boxes: "McpBoxes"
     r"""Start MCP Boxes from MCP Box Snapshots. Each MCP Box serves its Snapshot's tools over MCP in front of an API Box. Stop, start and delete them."""
-    mcpbox_snapshots: "McpboxSnapshots"
-    r"""Build MCP Box Snapshots of an MCP server's tools against a ready API Box Snapshot. MCP Boxes serve a ready Snapshot."""
-    webboxes: "Webboxes"
+    web_box_builds: "WebBoxBuilds"
+    r"""Build Web Box Snapshots from a vendor's live web app. Pause, resume and cancel builds."""
+    web_box_snapshots: "WebBoxSnapshots"
+    r"""Web Box Snapshots are what Web Boxes start from: the catalog's, a build's, or a saved Web Box."""
+    web_boxes: "WebBoxes"
     r"""Start Web Boxes from Web Box Snapshots. Each Web Box serves its Snapshot's web app at a host of its own, with its own state, in real time. Stop, start and delete them."""
-    webbox_snapshots: "WebboxSnapshots"
-    r"""Build Web Box Snapshots from a vendor's live web app, or use the catalog's. Web Boxes start from a ready Snapshot."""
     _sub_sdk_map = {
-        "apiboxes": ("continuous.apiboxes", "Apiboxes"),
-        "apibox_snapshots": ("continuous.apibox_snapshots", "ApiboxSnapshots"),
-        "cloudboxes": ("continuous.cloudboxes", "Cloudboxes"),
-        "cloudbox_snapshots": ("continuous.cloudbox_snapshots", "CloudboxSnapshots"),
+        "api_box_builds": ("continuous.api_box_builds", "APIBoxBuilds"),
+        "api_box_snapshots": ("continuous.api_box_snapshots", "APIBoxSnapshots"),
+        "api_boxes": ("continuous.api_boxes", "APIBoxes"),
+        "cloud_box_snapshots": ("continuous.cloud_box_snapshots", "CloudBoxSnapshots"),
+        "cloud_boxes": ("continuous.cloud_boxes", "CloudBoxes"),
         "credentials": ("continuous.credentials", "Credentials"),
-        "mcpboxes": ("continuous.mcpboxes", "Mcpboxes"),
-        "mcpbox_snapshots": ("continuous.mcpbox_snapshots", "McpboxSnapshots"),
-        "webboxes": ("continuous.webboxes", "Webboxes"),
-        "webbox_snapshots": ("continuous.webbox_snapshots", "WebboxSnapshots"),
+        "mcp_box_builds": ("continuous.mcp_box_builds", "McpBoxBuilds"),
+        "mcp_box_snapshots": ("continuous.mcp_box_snapshots", "McpBoxSnapshots"),
+        "mcp_boxes": ("continuous.mcp_boxes", "McpBoxes"),
+        "web_box_builds": ("continuous.web_box_builds", "WebBoxBuilds"),
+        "web_box_snapshots": ("continuous.web_box_snapshots", "WebBoxSnapshots"),
+        "web_boxes": ("continuous.web_boxes", "WebBoxes"),
     }
 
     def __init__(
         self,
-        api_key_auth: Optional[
-            Union[Optional[str], Callable[[], Optional[str]]]
-        ] = None,
+        api_key: Optional[Union[Optional[str], Callable[[], Optional[str]]]] = None,
         server_idx: Optional[int] = None,
         url_params: Optional[Dict[str, str]] = None,
         server_url: Optional[str] = None,
@@ -75,7 +85,7 @@ class Continuous(BaseSDK):
     ) -> None:
         r"""Instantiates the SDK configuring it with the provided parameters.
 
-        :param api_key_auth: The api_key_auth required for authentication
+        :param api_key: The api_key required for authentication
         :param server_idx: The index of the server to use for all methods
         :param server_url: The server URL to use for all methods
         :param url_params: Parameters to optionally template the server URL with
@@ -106,13 +116,13 @@ class Continuous(BaseSDK):
         ), "The provided async_client must implement the AsyncHttpClient protocol."
 
         security: Any = None
-        if api_key_auth is None:
+        if api_key is None:
             security = None
-        elif callable(api_key_auth):
+        elif callable(api_key):
             # pylint: disable=unnecessary-lambda-assignment
-            security = lambda: models.Security(api_key_auth=api_key_auth())
+            security = lambda: models.Security(api_key=api_key())
         else:
-            security = models.Security(api_key_auth=api_key_auth)
+            security = models.Security(api_key=api_key)
 
         if server_url is not None:
             if url_params is not None:

@@ -1,14 +1,14 @@
-# ListCloudboxesStatus
+# ListCloudBoxesStatus
 
-Optional status filter.
+Only Cloud Boxes with this status.
 
 ## Example Usage
 
 ```python
-from continuous.models import ListCloudboxesStatus
+from continuous.models import ListCloudBoxesStatus
 
 # Open enum: unrecognized values are captured as UnrecognizedStr
-value: ListCloudboxesStatus = "starting"
+value: ListCloudBoxesStatus = "starting"
 ```
 
 

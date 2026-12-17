@@ -1,8 +1,8 @@
-# ListApiboxStepsResponse
+# ListAPIBoxStepsResponse
 
 
 ## Fields
 
-| Field                                                            | Type                                                             | Required                                                         | Description                                                      |
-| ---------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- |
-| `result`                                                         | [models.ListBoxStepsResponse](../models/listboxstepsresponse.md) | :heavy_check_mark:                                               | N/A                                                              |
+| Field                                            | Type                                             | Required                                         | Description                                      |
+| ------------------------------------------------ | ------------------------------------------------ | ------------------------------------------------ | ------------------------------------------------ |
+| `result`                                         | [models.BoxStepsPage](../models/boxstepspage.md) | :heavy_check_mark:                               | N/A                                              |

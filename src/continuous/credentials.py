@@ -391,7 +391,7 @@ class Credentials(BaseSDK):
             return unmarshal_json_response(models.Credential, http_res)
         if utils.match_response(
             http_res,
-            ["400", "401", "408", "409", "413", "415", "422"],
+            ["400", "401", "408", "413", "415", "422"],
             "application/problem+json",
         ):
             response_data = unmarshal_json_response(errors.APIErrorData, http_res)
@@ -523,7 +523,7 @@ class Credentials(BaseSDK):
             return unmarshal_json_response(models.Credential, http_res)
         if utils.match_response(
             http_res,
-            ["400", "401", "408", "409", "413", "415", "422"],
+            ["400", "401", "408", "413", "415", "422"],
             "application/problem+json",
         ):
             response_data = unmarshal_json_response(errors.APIErrorData, http_res)

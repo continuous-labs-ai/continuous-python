@@ -1,8 +1,8 @@
-# GetMcpboxSnapshotRequest
+# GetMcpBoxSnapshotRequest
 
 
 ## Fields
 
-| Field                | Type                 | Required             | Description          |
-| -------------------- | -------------------- | -------------------- | -------------------- |
-| `id`                 | *str*                | :heavy_check_mark:   | MCP Box Snapshot ID. |
+| Field              | Type               | Required           | Description        |
+| ------------------ | ------------------ | ------------------ | ------------------ |
+| `id`               | *str*              | :heavy_check_mark: | Snapshot ID.       |

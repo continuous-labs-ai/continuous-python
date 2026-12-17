@@ -3,7 +3,7 @@
 from __future__ import annotations
 from continuous.types import BaseModel, UNSET_SENTINEL
 from pydantic import model_serializer
-from typing import Any, Optional
+from typing import Dict, Optional
 from typing_extensions import NotRequired, TypedDict
 
 
@@ -12,8 +12,8 @@ class CreateWebBoxRequestTypedDict(TypedDict):
     r"""A ready Web Box Snapshot of the workspace or the catalog."""
     include_sample_data: NotRequired[bool]
     r"""Start with the Snapshot's sample data: a realistic account loaded on top of its seed before the first request. Defaults to false, a brand-new workspace. Requires a Snapshot that carries sample data; see its composition."""
-    metadata: NotRequired[Any]
-    r"""Customer JSON metadata, up to 16 KiB and 64 nesting levels."""
+    metadata: NotRequired[Dict[str, str]]
+    r"""Customer metadata. A string to string map: up to 50 keys, keys up to 40 characters, values up to 500 characters, and 16 KiB in all."""
     name: NotRequired[str]
     r"""Name for the Web Box. Omission generates a name."""
 
@@ -25,8 +25,8 @@ class CreateWebBoxRequest(BaseModel):
     include_sample_data: Optional[bool] = None
     r"""Start with the Snapshot's sample data: a realistic account loaded on top of its seed before the first request. Defaults to false, a brand-new workspace. Requires a Snapshot that carries sample data; see its composition."""
 
-    metadata: Optional[Any] = None
-    r"""Customer JSON metadata, up to 16 KiB and 64 nesting levels."""
+    metadata: Optional[Dict[str, str]] = None
+    r"""Customer metadata. A string to string map: up to 50 keys, keys up to 40 characters, values up to 500 characters, and 16 KiB in all."""
 
     name: Optional[str] = None
     r"""Name for the Web Box. Omission generates a name."""

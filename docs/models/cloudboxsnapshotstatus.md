@@ -1,6 +1,6 @@
 # CloudBoxSnapshotStatus
 
-creating while a save runs. A Cloud Box can start from a ready Snapshot. unavailable is a catalog Snapshot a newer revision replaced.
+Always ready: Cloud Boxes can start from every Snapshot these paths return.
 
 ## Example Usage
 
@@ -8,7 +8,7 @@ creating while a save runs. A Cloud Box can start from a ready Snapshot. unavail
 from continuous.models import CloudBoxSnapshotStatus
 
 # Open enum: unrecognized values are captured as UnrecognizedStr
-value: CloudBoxSnapshotStatus = "creating"
+value: CloudBoxSnapshotStatus = "ready"
 ```
 
 
@@ -16,7 +16,4 @@ value: CloudBoxSnapshotStatus = "creating"
 
 This is an open enum. Unrecognized values will not fail type checks.
 
-- `"creating"`
 - `"ready"`
-- `"failed"`
-- `"unavailable"`

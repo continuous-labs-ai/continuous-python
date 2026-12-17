@@ -1,4 +1,4 @@
-# GetWebboxRequest
+# GetWebBoxRequest
 
 
 ## Fields

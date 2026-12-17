@@ -1,6 +1,6 @@
 # APIBoxSnapshotSpecKind
 
-The specification the Snapshot was built from, or null until the build has read it.
+The specification the Snapshot was built from, or null when it records none.
 
 ## Example Usage
 

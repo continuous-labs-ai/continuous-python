@@ -1,6 +1,6 @@
 # Reference
 
-What the Snapshot was built from: live_app, the vendor's live web app through a login, or screenshots, those in its documents, of an app with no website.
+What the Snapshot was built from: live_app, the vendor's live web app through a login, or screenshots, those in its documents.
 
 ## Example Usage
 

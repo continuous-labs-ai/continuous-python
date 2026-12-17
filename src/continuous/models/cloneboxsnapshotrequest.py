@@ -11,7 +11,7 @@ class CloneBoxSnapshotRequestTypedDict(TypedDict):
     target_workspace_id: str
     r"""Workspace that receives the clone. It must differ from the source workspace."""
     name: NotRequired[str]
-    r"""Name for the clone. Defaults to the source Snapshot's name."""
+    r"""Name for the clone. Omission keeps the source Snapshot's name."""
 
 
 class CloneBoxSnapshotRequest(BaseModel):
@@ -19,7 +19,7 @@ class CloneBoxSnapshotRequest(BaseModel):
     r"""Workspace that receives the clone. It must differ from the source workspace."""
 
     name: Optional[str] = None
-    r"""Name for the clone. Defaults to the source Snapshot's name."""
+    r"""Name for the clone. Omission keeps the source Snapshot's name."""
 
     @model_serializer(mode="wrap")
     def serialize_model(self, handler):

@@ -1,6 +1,6 @@
 # MCPBoxSnapshotSpecKind
 
-The specification of the API Box Snapshot it was built against, or null until the build has read it.
+The specification of the API Box Snapshot it was built against, or null when it records none.
 
 ## Example Usage
 
