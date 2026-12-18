@@ -27,7 +27,7 @@ class MCPBoxTypedDict(TypedDict):
     api_box_id: Nullable[str]
     r"""The API Box it fronts, whose state its tools read and change, or null for a deleted MCP Box."""
     connection: Nullable[MCPBoxConnectionTypedDict]
-    r"""How to reach the MCP Box. Null on each MCP Box of a list; get the MCP Box to read it."""
+    r"""How to reach the MCP Box."""
     created_at: datetime
     r"""MCP Box creation time."""
     deleted_at: Nullable[datetime]
@@ -37,8 +37,8 @@ class MCPBoxTypedDict(TypedDict):
     r"""MCP Box ID."""
     last_active_at: datetime
     r"""Time of the MCP Box's last data-plane activity."""
-    metadata: Nullable[Dict[str, str]]
-    r"""Customer metadata, or null."""
+    metadata: Dict[str, str]
+    r"""Customer metadata, empty when none."""
     name: str
     r"""MCP Box name. The ID is its identity, and names need not be unique."""
     snapshot_id: Nullable[str]
@@ -54,7 +54,7 @@ class MCPBox(BaseModel):
     r"""The API Box it fronts, whose state its tools read and change, or null for a deleted MCP Box."""
 
     connection: Nullable[MCPBoxConnection]
-    r"""How to reach the MCP Box. Null on each MCP Box of a list; get the MCP Box to read it."""
+    r"""How to reach the MCP Box."""
 
     created_at: datetime
     r"""MCP Box creation time."""
@@ -70,8 +70,8 @@ class MCPBox(BaseModel):
     last_active_at: datetime
     r"""Time of the MCP Box's last data-plane activity."""
 
-    metadata: Nullable[Dict[str, str]]
-    r"""Customer metadata, or null."""
+    metadata: Dict[str, str]
+    r"""Customer metadata, empty when none."""
 
     name: str
     r"""MCP Box name. The ID is its identity, and names need not be unique."""

@@ -54,12 +54,12 @@ class MCPBoxSnapshotTypedDict(TypedDict):
     r"""Limitations the Snapshot records beyond those listed in limitations."""
     id: str
     r"""MCP Box Snapshot ID."""
-    instructions: str
-    r"""The instructions its build followed, or empty when none were given."""
+    instructions: Nullable[str]
+    r"""The instructions its build followed. Null or empty when none were given."""
     limitations: List[LimitationTypedDict]
     r"""Behavior the Snapshot does not serve like the real system, most important first. Empty when none."""
-    metadata: Nullable[Dict[str, str]]
-    r"""Customer metadata, or null."""
+    metadata: Dict[str, str]
+    r"""Customer metadata, empty when none."""
     name: str
     r"""Snapshot name. The ID is its identity, and names need not be unique."""
     parent_snapshot_id: Nullable[str]
@@ -70,8 +70,8 @@ class MCPBoxSnapshotTypedDict(TypedDict):
     r"""The Box the Snapshot was saved from, or null."""
     source_snapshot_id: Nullable[str]
     r"""The Snapshot the Box it was saved from started from, or null for a Snapshot not saved from a Box, or once that Snapshot is deleted."""
-    source_url: str
-    r"""The source MCP server whose tools it serves, or empty when its build called no live source."""
+    source_url: Nullable[str]
+    r"""The source MCP server whose tools it serves. Null or empty when its build called no live source."""
     spec_kind: Nullable[MCPBoxSnapshotSpecKind]
     r"""The specification of the API Box Snapshot it was built against, or null when it records none."""
     status: MCPBoxSnapshotStatus
@@ -105,14 +105,14 @@ class MCPBoxSnapshot(BaseModel):
     id: str
     r"""MCP Box Snapshot ID."""
 
-    instructions: str
-    r"""The instructions its build followed, or empty when none were given."""
+    instructions: Nullable[str]
+    r"""The instructions its build followed. Null or empty when none were given."""
 
     limitations: List[Limitation]
     r"""Behavior the Snapshot does not serve like the real system, most important first. Empty when none."""
 
-    metadata: Nullable[Dict[str, str]]
-    r"""Customer metadata, or null."""
+    metadata: Dict[str, str]
+    r"""Customer metadata, empty when none."""
 
     name: str
     r"""Snapshot name. The ID is its identity, and names need not be unique."""
@@ -129,8 +129,8 @@ class MCPBoxSnapshot(BaseModel):
     source_snapshot_id: Nullable[str]
     r"""The Snapshot the Box it was saved from started from, or null for a Snapshot not saved from a Box, or once that Snapshot is deleted."""
 
-    source_url: str
-    r"""The source MCP server whose tools it serves, or empty when its build called no live source."""
+    source_url: Nullable[str]
+    r"""The source MCP server whose tools it serves. Null or empty when its build called no live source."""
 
     spec_kind: Nullable[MCPBoxSnapshotSpecKind]
     r"""The specification of the API Box Snapshot it was built against, or null when it records none."""

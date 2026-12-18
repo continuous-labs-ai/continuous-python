@@ -25,7 +25,7 @@ r"""starting while its runtime boots; running while it serves requests; stopping
 
 class APIBoxTypedDict(TypedDict):
     connection: Nullable[APIBoxConnectionTypedDict]
-    r"""How to reach the API Box. Null on each API Box of a list; get the API Box to read it."""
+    r"""How to reach the API Box."""
     created_at: datetime
     r"""API Box creation time."""
     deleted_at: Nullable[datetime]
@@ -37,8 +37,8 @@ class APIBoxTypedDict(TypedDict):
     r"""Whether the API Box started with the Snapshot's sample data."""
     last_active_at: datetime
     r"""Time of the API Box's last data-plane activity."""
-    metadata: Nullable[Dict[str, str]]
-    r"""Customer metadata, or null."""
+    metadata: Dict[str, str]
+    r"""Customer metadata, empty when none."""
     name: str
     r"""API Box name. The ID is its identity, and names need not be unique."""
     snapshot_id: Nullable[str]
@@ -51,7 +51,7 @@ class APIBoxTypedDict(TypedDict):
 
 class APIBox(BaseModel):
     connection: Nullable[APIBoxConnection]
-    r"""How to reach the API Box. Null on each API Box of a list; get the API Box to read it."""
+    r"""How to reach the API Box."""
 
     created_at: datetime
     r"""API Box creation time."""
@@ -70,8 +70,8 @@ class APIBox(BaseModel):
     last_active_at: datetime
     r"""Time of the API Box's last data-plane activity."""
 
-    metadata: Nullable[Dict[str, str]]
-    r"""Customer metadata, or null."""
+    metadata: Dict[str, str]
+    r"""Customer metadata, empty when none."""
 
     name: str
     r"""API Box name. The ID is its identity, and names need not be unique."""

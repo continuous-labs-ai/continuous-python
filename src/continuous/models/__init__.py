@@ -24,6 +24,11 @@ if TYPE_CHECKING:
         APIBoxSnapshotStatus,
         APIBoxSnapshotTypedDict,
     )
+    from .apiboxsummary import (
+        APIBoxSummary,
+        APIBoxSummaryStatus,
+        APIBoxSummaryTypedDict,
+    )
     from .boxbuild import BoxBuild, BoxBuildStatus, BoxBuildTypedDict, Phase
     from .boxerror import BoxError, BoxErrorTypedDict
     from .boxfile import BoxFile, BoxFileTypedDict
@@ -85,6 +90,12 @@ if TYPE_CHECKING:
         CloudBoxSnapshotStatus,
         CloudBoxSnapshotType,
         CloudBoxSnapshotTypedDict,
+    )
+    from .cloudboxsummary import (
+        CloudBoxSummary,
+        CloudBoxSummaryStatus,
+        CloudBoxSummaryType,
+        CloudBoxSummaryTypedDict,
     )
     from .create_api_box_buildop import (
         CreateAPIBoxBuildDocument,
@@ -435,6 +446,11 @@ if TYPE_CHECKING:
         MCPBoxSnapshotStatus,
         MCPBoxSnapshotTypedDict,
     )
+    from .mcpboxsummary import (
+        MCPBoxSummary,
+        MCPBoxSummaryStatus,
+        MCPBoxSummaryTypedDict,
+    )
     from .pause_api_box_buildop import (
         PauseAPIBoxBuildRequest,
         PauseAPIBoxBuildRequestTypedDict,
@@ -557,6 +573,11 @@ if TYPE_CHECKING:
         WebBoxSnapshotStatus,
         WebBoxSnapshotTypedDict,
     )
+    from .webboxsummary import (
+        WebBoxSummary,
+        WebBoxSummaryStatus,
+        WebBoxSummaryTypedDict,
+    )
 
 __all__ = [
     "APIBox",
@@ -572,6 +593,9 @@ __all__ = [
     "APIBoxSnapshotStatus",
     "APIBoxSnapshotTypedDict",
     "APIBoxStatus",
+    "APIBoxSummary",
+    "APIBoxSummaryStatus",
+    "APIBoxSummaryTypedDict",
     "APIBoxTypedDict",
     "Actor",
     "ActorTypedDict",
@@ -632,6 +656,10 @@ __all__ = [
     "CloudBoxSnapshotType",
     "CloudBoxSnapshotTypedDict",
     "CloudBoxStatus",
+    "CloudBoxSummary",
+    "CloudBoxSummaryStatus",
+    "CloudBoxSummaryType",
+    "CloudBoxSummaryTypedDict",
     "CloudBoxType",
     "CloudBoxTypedDict",
     "CreateAPIBoxBuildDocument",
@@ -869,6 +897,9 @@ __all__ = [
     "MCPBoxSnapshotStatus",
     "MCPBoxSnapshotTypedDict",
     "MCPBoxStatus",
+    "MCPBoxSummary",
+    "MCPBoxSummaryStatus",
+    "MCPBoxSummaryTypedDict",
     "MCPBoxTypedDict",
     "Mode",
     "PauseAPIBoxBuildRequest",
@@ -972,6 +1003,9 @@ __all__ = [
     "WebBoxSnapshotStatus",
     "WebBoxSnapshotTypedDict",
     "WebBoxStatus",
+    "WebBoxSummary",
+    "WebBoxSummaryStatus",
+    "WebBoxSummaryTypedDict",
     "WebBoxTypedDict",
 ]
 
@@ -992,6 +1026,9 @@ _dynamic_imports: dict[str, str] = {
     "APIBoxSnapshotSpecKind": ".apiboxsnapshot",
     "APIBoxSnapshotStatus": ".apiboxsnapshot",
     "APIBoxSnapshotTypedDict": ".apiboxsnapshot",
+    "APIBoxSummary": ".apiboxsummary",
+    "APIBoxSummaryStatus": ".apiboxsummary",
+    "APIBoxSummaryTypedDict": ".apiboxsummary",
     "BoxBuild": ".boxbuild",
     "BoxBuildStatus": ".boxbuild",
     "BoxBuildTypedDict": ".boxbuild",
@@ -1051,6 +1088,10 @@ _dynamic_imports: dict[str, str] = {
     "CloudBoxSnapshotStatus": ".cloudboxsnapshot",
     "CloudBoxSnapshotType": ".cloudboxsnapshot",
     "CloudBoxSnapshotTypedDict": ".cloudboxsnapshot",
+    "CloudBoxSummary": ".cloudboxsummary",
+    "CloudBoxSummaryStatus": ".cloudboxsummary",
+    "CloudBoxSummaryType": ".cloudboxsummary",
+    "CloudBoxSummaryTypedDict": ".cloudboxsummary",
     "CreateAPIBoxBuildDocument": ".create_api_box_buildop",
     "CreateAPIBoxBuildDocumentTypedDict": ".create_api_box_buildop",
     "CreateAPIBoxBuildRequest": ".create_api_box_buildop",
@@ -1290,6 +1331,9 @@ _dynamic_imports: dict[str, str] = {
     "MCPBoxSnapshotSpecKind": ".mcpboxsnapshot",
     "MCPBoxSnapshotStatus": ".mcpboxsnapshot",
     "MCPBoxSnapshotTypedDict": ".mcpboxsnapshot",
+    "MCPBoxSummary": ".mcpboxsummary",
+    "MCPBoxSummaryStatus": ".mcpboxsummary",
+    "MCPBoxSummaryTypedDict": ".mcpboxsummary",
     "PauseAPIBoxBuildRequest": ".pause_api_box_buildop",
     "PauseAPIBoxBuildRequestTypedDict": ".pause_api_box_buildop",
     "PauseMcpBoxBuildRequest": ".pause_mcp_box_buildop",
@@ -1390,6 +1434,9 @@ _dynamic_imports: dict[str, str] = {
     "WebBoxSnapshotSpecKind": ".webboxsnapshot",
     "WebBoxSnapshotStatus": ".webboxsnapshot",
     "WebBoxSnapshotTypedDict": ".webboxsnapshot",
+    "WebBoxSummary": ".webboxsummary",
+    "WebBoxSummaryStatus": ".webboxsummary",
+    "WebBoxSummaryTypedDict": ".webboxsummary",
 }
 
 

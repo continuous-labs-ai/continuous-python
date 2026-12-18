@@ -31,8 +31,8 @@ class CloudBoxSnapshotTypedDict(TypedDict):
     r"""Snapshot creation time."""
     id: str
     r"""Cloud Box Snapshot ID."""
-    metadata: Nullable[Dict[str, str]]
-    r"""Customer metadata, or null."""
+    metadata: Dict[str, str]
+    r"""Customer metadata, empty when none."""
     name: str
     r"""Snapshot name, for example aws for the catalog's empty Snapshot. The ID is its identity, and names need not be unique."""
     source: CloudBoxSnapshotSource
@@ -52,8 +52,8 @@ class CloudBoxSnapshot(BaseModel):
     id: str
     r"""Cloud Box Snapshot ID."""
 
-    metadata: Nullable[Dict[str, str]]
-    r"""Customer metadata, or null."""
+    metadata: Dict[str, str]
+    r"""Customer metadata, empty when none."""
 
     name: str
     r"""Snapshot name, for example aws for the catalog's empty Snapshot. The ID is its identity, and names need not be unique."""
