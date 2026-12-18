@@ -1,4 +1,5 @@
 from .api_key_fallback import APIKeyFallbackHook
+from .default_timeout import DefaultTimeoutHook
 from .types import Hooks
 
 
@@ -12,3 +13,4 @@ def init_hooks(hooks: Hooks):
     with an instance of a hook that implements that specific Hook interface
     Hooks are registered per SDK instance, and are valid for the lifetime of the SDK instance"""
     hooks.register_before_request_hook(APIKeyFallbackHook())
+    hooks.register_sdk_init_hook(DefaultTimeoutHook())
