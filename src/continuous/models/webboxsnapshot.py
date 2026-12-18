@@ -66,12 +66,12 @@ class WebBoxSnapshotTypedDict(TypedDict):
     r"""Limitations the Snapshot records beyond those listed in limitations."""
     id: str
     r"""Web Box Snapshot ID."""
-    instructions: str
-    r"""The instructions its build followed, or empty when none were given."""
+    instructions: Nullable[str]
+    r"""The instructions its build followed. Null or empty when none were given."""
     limitations: List[LimitationTypedDict]
     r"""Behavior the Snapshot does not serve like the real system, most important first. Empty when none."""
-    metadata: Nullable[Dict[str, str]]
-    r"""Customer metadata, or null."""
+    metadata: Dict[str, str]
+    r"""Customer metadata, empty when none."""
     name: str
     r"""Snapshot name. The ID is its identity, and names need not be unique."""
     parent_snapshot_id: Nullable[str]
@@ -117,14 +117,14 @@ class WebBoxSnapshot(BaseModel):
     id: str
     r"""Web Box Snapshot ID."""
 
-    instructions: str
-    r"""The instructions its build followed, or empty when none were given."""
+    instructions: Nullable[str]
+    r"""The instructions its build followed. Null or empty when none were given."""
 
     limitations: List[Limitation]
     r"""Behavior the Snapshot does not serve like the real system, most important first. Empty when none."""
 
-    metadata: Nullable[Dict[str, str]]
-    r"""Customer metadata, or null."""
+    metadata: Dict[str, str]
+    r"""Customer metadata, empty when none."""
 
     name: str
     r"""Snapshot name. The ID is its identity, and names need not be unique."""

@@ -27,7 +27,7 @@ class WebBoxTypedDict(TypedDict):
     api_box_id: Nullable[str]
     r"""The API Box it fronts, which owns its state and runtime and serves the same data over the API. Null for a Web Box with a runtime of its own, and for a deleted Web Box. While that API Box is stopped, the Web Box's URL answers 409."""
     connection: Nullable[WebBoxConnectionTypedDict]
-    r"""How to reach the Web Box. Null on each Web Box of a list, and where the API serves no Web Box hosts; get the Web Box to read it."""
+    r"""How to reach the Web Box, or null where the API serves no Web Box hosts."""
     created_at: datetime
     r"""Web Box creation time."""
     deleted_at: Nullable[datetime]
@@ -39,8 +39,8 @@ class WebBoxTypedDict(TypedDict):
     r"""Whether the Web Box started with the Snapshot's sample data."""
     last_active_at: datetime
     r"""Time of the Web Box's last data-plane activity."""
-    metadata: Nullable[Dict[str, str]]
-    r"""Customer metadata, or null."""
+    metadata: Dict[str, str]
+    r"""Customer metadata, empty when none."""
     name: str
     r"""Web Box name. The ID is its identity, and names need not be unique."""
     snapshot_id: Nullable[str]
@@ -56,7 +56,7 @@ class WebBox(BaseModel):
     r"""The API Box it fronts, which owns its state and runtime and serves the same data over the API. Null for a Web Box with a runtime of its own, and for a deleted Web Box. While that API Box is stopped, the Web Box's URL answers 409."""
 
     connection: Nullable[WebBoxConnection]
-    r"""How to reach the Web Box. Null on each Web Box of a list, and where the API serves no Web Box hosts; get the Web Box to read it."""
+    r"""How to reach the Web Box, or null where the API serves no Web Box hosts."""
 
     created_at: datetime
     r"""Web Box creation time."""
@@ -75,8 +75,8 @@ class WebBox(BaseModel):
     last_active_at: datetime
     r"""Time of the Web Box's last data-plane activity."""
 
-    metadata: Nullable[Dict[str, str]]
-    r"""Customer metadata, or null."""
+    metadata: Dict[str, str]
+    r"""Customer metadata, empty when none."""
 
     name: str
     r"""Web Box name. The ID is its identity, and names need not be unique."""

@@ -29,7 +29,7 @@ r"""Cloud Box type: the cloud it emulates."""
 
 class CloudBoxTypedDict(TypedDict):
     connection: Nullable[CloudBoxConnectionTypedDict]
-    r"""How to reach the Cloud Box. Null on each Cloud Box of a list, and while the Cloud Box has no credential; get the Cloud Box to read it."""
+    r"""How to reach the Cloud Box, or null while it has no credential."""
     created_at: datetime
     r"""Cloud Box creation time."""
     deleted_at: Nullable[datetime]
@@ -39,8 +39,8 @@ class CloudBoxTypedDict(TypedDict):
     r"""Cloud Box ID."""
     last_active_at: datetime
     r"""Time of the Cloud Box's last data-plane activity."""
-    metadata: Nullable[Dict[str, str]]
-    r"""Customer metadata, or null."""
+    metadata: Dict[str, str]
+    r"""Customer metadata, empty when none."""
     name: str
     r"""Cloud Box name. The ID is its identity, and names need not be unique."""
     snapshot_id: Nullable[str]
@@ -55,7 +55,7 @@ class CloudBoxTypedDict(TypedDict):
 
 class CloudBox(BaseModel):
     connection: Nullable[CloudBoxConnection]
-    r"""How to reach the Cloud Box. Null on each Cloud Box of a list, and while the Cloud Box has no credential; get the Cloud Box to read it."""
+    r"""How to reach the Cloud Box, or null while it has no credential."""
 
     created_at: datetime
     r"""Cloud Box creation time."""
@@ -71,8 +71,8 @@ class CloudBox(BaseModel):
     last_active_at: datetime
     r"""Time of the Cloud Box's last data-plane activity."""
 
-    metadata: Nullable[Dict[str, str]]
-    r"""Customer metadata, or null."""
+    metadata: Dict[str, str]
+    r"""Customer metadata, empty when none."""
 
     name: str
     r"""Cloud Box name. The ID is its identity, and names need not be unique."""
