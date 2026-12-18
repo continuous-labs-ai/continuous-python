@@ -14,8 +14,8 @@ class CredentialTypedDict(TypedDict):
     r"""The https URL of the real system, or null for a login credential or one created without a URL. An API build can use only a credential with a base URL."""
     created_at: datetime
     r"""Credential creation time."""
-    header: str
-    r"""The HTTP header that carries the value, or empty for a login credential."""
+    header: Nullable[str]
+    r"""The HTTP header that carries the value, or null for a login credential."""
     id: str
     r"""Credential ID."""
     login: Nullable[CredentialLoginTypedDict]
@@ -31,8 +31,8 @@ class Credential(BaseModel):
     created_at: datetime
     r"""Credential creation time."""
 
-    header: str
-    r"""The HTTP header that carries the value, or empty for a login credential."""
+    header: Nullable[str]
+    r"""The HTTP header that carries the value, or null for a login credential."""
 
     id: str
     r"""Credential ID."""

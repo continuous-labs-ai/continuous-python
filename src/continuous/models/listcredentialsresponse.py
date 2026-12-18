@@ -9,14 +9,14 @@ from typing_extensions import TypedDict
 
 
 class ListCredentialsResponseTypedDict(TypedDict):
-    credentials: List[CredentialTypedDict]
+    data: List[CredentialTypedDict]
     r"""Credential metadata in this page, newest first."""
     next_cursor: Nullable[str]
     r"""Cursor for the next page, or null."""
 
 
 class ListCredentialsResponse(BaseModel):
-    credentials: List[Credential]
+    data: List[Credential]
     r"""Credential metadata in this page, newest first."""
 
     next_cursor: Nullable[str]
