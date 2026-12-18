@@ -5,15 +5,15 @@ management:
   docVersion: v1
   speakeasyVersion: 1.796.4
   generationVersion: 2.935.1
-  releaseVersion: 0.14.0
-  configChecksum: 25b0602101504adf84db48767e31e760
+  releaseVersion: 0.14.1
+  configChecksum: ea82cec04442f71b6254f298aa2e8671
   repoURL: https://github.com/continuous-labs-ai/continuous-python.git
   installationURL: https://github.com/continuous-labs-ai/continuous-python.git
   published: true
 persistentEdits:
-  generation_id: 0a853e94-e3d1-4d05-a9e8-71e7dbb5819e
-  pristine_commit_hash: 3371c6ccafc12038e2e8a57e90defb5003064db9
-  pristine_tree_hash: 76872c95fa2b390f333f64db0fc83a022b58d99b
+  generation_id: 8c53b867-ec1a-4d01-b9f2-4c464e8045ff
+  pristine_commit_hash: 61f404ca9b70c0179ffb4b981cb428d245ff0e31
+  pristine_tree_hash: c7add5746bcd5d5b442054781f6976e5853b462d
 features:
   python:
     additionalDependencies: 1.1.0
@@ -1043,8 +1043,8 @@ trackedFiles:
     pristine_git_object: c00200cfd072e9febac5d6be783da1925d11dac0
   pyproject.toml:
     id: 5d07e7d72637
-    last_write_checksum: sha1:712bc6b0c04a24a7d18ae1aedfc4d2146dfb5388
-    pristine_git_object: 148fcad000d0b5aeba43111c2cab06a52a4691e8
+    last_write_checksum: sha1:d34fc5b8536f5292b2d8c7c9f3e111889203d9ac
+    pristine_git_object: eea3830c5f1450a0ae3d7b443c0a63cbc85b259d
   scripts/prepare_readme.py:
     id: e0c5957a6035
     last_write_checksum: sha1:9340406eac785ac94864007bd24fce0a7e1bc32c
@@ -1071,8 +1071,8 @@ trackedFiles:
     pristine_git_object: b69410a276bda6430c0077b7c065cceda3278699
   src/continuous/_version.py:
     id: 17542278a0df
-    last_write_checksum: sha1:1ab769608d47c9083d32f0033972599dcd3e2018
-    pristine_git_object: 0792de804eeeb6391bd440c4c7cedd37a6d36142
+    last_write_checksum: sha1:72ef90e304c8068255fb951b7f66ff8b4fbda4f7
+    pristine_git_object: 6dbb3368f326004cf949473f4586ede70d1d366b
   src/continuous/api_box_builds.py:
     id: 2ba78e2c538a
     last_write_checksum: sha1:4d22a998f96bccf268f2e9f5f6fdac444a93fa68
@@ -5369,4 +5369,3 @@ examples:
         "500":
           application/problem+json: {"code": "<value>", "detail": "<value>"}
 examplesVersion: 1.0.2
-releaseNotes: "## Python SDK Changes:\n* `continuous.credentials.list()`: \n  *  `response` **Changed** (Breaking ⚠️)\n  *  `error.status[422]` **Removed** (Breaking ⚠️)\n* `continuous.credentials.create()`: \n  *  `response.header` **Changed** (Breaking ⚠️)\n  *  `error.status[422]` **Removed** (Breaking ⚠️)\n* `continuous.credentials.get()`:  `response.header` **Changed** (Breaking ⚠️)\n* `continuous.credentials.update()`: \n  *  `response.header` **Changed** (Breaking ⚠️)\n  *  `error.status[422]` **Removed** (Breaking ⚠️)\n"

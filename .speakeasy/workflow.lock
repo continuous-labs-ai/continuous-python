@@ -13,7 +13,7 @@ targets:
         sourceRevisionDigest: sha256:6a2095a3f5588fdb5c0b605b5fe183aa508e0dc24ad6234fb8dff231e7ff720d
         sourceBlobDigest: sha256:b139f4f169bb127441deb06afee7e649a6355473d581e276d87534dc8f59b212
         codeSamplesNamespace: continuous-python-code-samples
-        codeSamplesRevisionDigest: sha256:ae47e66e6464ad8ff5550a28ba9bb3662c0519b48814304e4950d822ee7e94a1
+        codeSamplesRevisionDigest: sha256:77b8beb166ccae6fcf3017a21373aeef74bad90745b791b176b5f380308dd8d2
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: 1.796.4
