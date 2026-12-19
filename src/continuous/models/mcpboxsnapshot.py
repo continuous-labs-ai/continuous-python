@@ -55,7 +55,7 @@ class MCPBoxSnapshotTypedDict(TypedDict):
     id: str
     r"""MCP Box Snapshot ID."""
     instructions: Nullable[str]
-    r"""The instructions its build followed. Null or empty when none were given."""
+    r"""The instructions its build followed. Null when none were given."""
     limitations: List[LimitationTypedDict]
     r"""Behavior the Snapshot does not serve like the real system, most important first. Empty when none."""
     metadata: Dict[str, str]
@@ -71,7 +71,7 @@ class MCPBoxSnapshotTypedDict(TypedDict):
     source_snapshot_id: Nullable[str]
     r"""The Snapshot the Box it was saved from started from, or null for a Snapshot not saved from a Box, or once that Snapshot is deleted."""
     source_url: Nullable[str]
-    r"""The source MCP server whose tools it serves. Null or empty when its build called no live source."""
+    r"""The source MCP server whose tools it serves. Null when its build called no live source."""
     spec_kind: Nullable[MCPBoxSnapshotSpecKind]
     r"""The specification of the API Box Snapshot it was built against, or null when it records none."""
     status: MCPBoxSnapshotStatus
@@ -106,7 +106,7 @@ class MCPBoxSnapshot(BaseModel):
     r"""MCP Box Snapshot ID."""
 
     instructions: Nullable[str]
-    r"""The instructions its build followed. Null or empty when none were given."""
+    r"""The instructions its build followed. Null when none were given."""
 
     limitations: List[Limitation]
     r"""Behavior the Snapshot does not serve like the real system, most important first. Empty when none."""
@@ -130,7 +130,7 @@ class MCPBoxSnapshot(BaseModel):
     r"""The Snapshot the Box it was saved from started from, or null for a Snapshot not saved from a Box, or once that Snapshot is deleted."""
 
     source_url: Nullable[str]
-    r"""The source MCP server whose tools it serves. Null or empty when its build called no live source."""
+    r"""The source MCP server whose tools it serves. Null when its build called no live source."""
 
     spec_kind: Nullable[MCPBoxSnapshotSpecKind]
     r"""The specification of the API Box Snapshot it was built against, or null when it records none."""

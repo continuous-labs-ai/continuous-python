@@ -30,7 +30,7 @@ class SpecificationIssueTypedDict(TypedDict):
     message: str
     r"""What needs attention at this location."""
     operation: Nullable[str]
-    r"""Affected operation ID or method and path, when available. Null or empty for document-level issues."""
+    r"""Affected operation ID or method and path, when available. Null for document-level issues."""
     suggestion: str
     r"""How to correct or address the problem."""
 
@@ -49,7 +49,7 @@ class SpecificationIssue(BaseModel):
     r"""What needs attention at this location."""
 
     operation: Nullable[str]
-    r"""Affected operation ID or method and path, when available. Null or empty for document-level issues."""
+    r"""Affected operation ID or method and path, when available. Null for document-level issues."""
 
     suggestion: str
     r"""How to correct or address the problem."""

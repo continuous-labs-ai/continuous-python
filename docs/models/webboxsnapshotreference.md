@@ -1,14 +1,14 @@
-# Reference
+# WebBoxSnapshotReference
 
 What the Snapshot was built from: live_app, the vendor's live web app through a login, or screenshots, those in its documents.
 
 ## Example Usage
 
 ```python
-from continuous.models import Reference
+from continuous.models import WebBoxSnapshotReference
 
 # Open enum: unrecognized values are captured as UnrecognizedStr
-value: Reference = "live_app"
+value: WebBoxSnapshotReference = "live_app"
 ```
 
 

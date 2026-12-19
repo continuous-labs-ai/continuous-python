@@ -11,6 +11,7 @@ Web Box Snapshots are what Web Boxes start from: the catalog's, a build's, or a 
 * [get](#get) - Get Web Box Snapshot
 * [update](#update) - Update Web Box Snapshot
 * [clone](#clone) - Clone Web Box Snapshot
+* [get_model](#get_model) - Get Web Box Snapshot model
 
 ## list
 
@@ -227,3 +228,46 @@ with Continuous(
 | errors.APIError                        | 400, 401, 403, 404, 408, 409, 413, 415 | application/problem+json               |
 | errors.APIError                        | 500, 503                               | application/problem+json               |
 | errors.ContinuousDefaultError          | 4XX, 5XX                               | \*/\*                                  |
+
+## get_model
+
+Returns the schema of the data a ready Snapshot's Web Boxes hold: its entities, each with its fields and key, and the relations between them. No Web Box needs to run. A Snapshot built before the data model returns 409 box_rebuild_required. The response carries an ETag; a request whose If-None-Match names it returns 304 with no body.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="get-web-box-snapshot-model" method="get" path="/v1/web-box-snapshots/{id}/model" -->
+```python
+from continuous import Continuous
+import os
+
+
+with Continuous(
+    api_key=os.getenv("CONTINUOUS_API_KEY", ""),
+) as c_client:
+
+    res = c_client.web_box_snapshots.get_model(id="<id>")
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                                             | Type                                                                                  | Required                                                                              | Description                                                                           |
+| ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| `id`                                                                                  | *str*                                                                                 | :heavy_check_mark:                                                                    | Snapshot ID.                                                                          |
+| `if_none_match`                                                                       | *Optional[str]*                                                                       | :heavy_minus_sign:                                                                    | ETags of copies the client holds. When one matches, the response is 304 with no body. |
+| `retries`                                                                             | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                      | :heavy_minus_sign:                                                                    | Configuration to override the default retry behavior of the client.                   |
+
+### Response
+
+**[models.GetWebBoxSnapshotModelResponse](../../models/getwebboxsnapshotmodelresponse.md)**
+
+### Errors
+
+| Error Type                    | Status Code                   | Content Type                  |
+| ----------------------------- | ----------------------------- | ----------------------------- |
+| errors.APIError               | 401, 404, 409                 | application/problem+json      |
+| errors.APIError               | 500, 503                      | application/problem+json      |
+| errors.ContinuousDefaultError | 4XX, 5XX                      | \*/\*                         |
