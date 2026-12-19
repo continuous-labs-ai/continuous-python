@@ -57,7 +57,7 @@ class APIBoxSnapshotTypedDict(TypedDict):
     id: str
     r"""API Box Snapshot ID."""
     instructions: Nullable[str]
-    r"""The instructions its build followed. Null or empty when none were given."""
+    r"""The instructions its build followed. Null when none were given."""
     limitations: List[LimitationTypedDict]
     r"""Behavior the Snapshot does not serve like the real system, most important first. Empty when none."""
     metadata: Dict[str, str]
@@ -106,7 +106,7 @@ class APIBoxSnapshot(BaseModel):
     r"""API Box Snapshot ID."""
 
     instructions: Nullable[str]
-    r"""The instructions its build followed. Null or empty when none were given."""
+    r"""The instructions its build followed. Null when none were given."""
 
     limitations: List[Limitation]
     r"""Behavior the Snapshot does not serve like the real system, most important first. Empty when none."""

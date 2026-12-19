@@ -8,6 +8,19 @@ from typing import List, Literal, Optional, Union
 from typing_extensions import Annotated, NotRequired, TypedDict
 
 
+APIBoxBuildRequestModel = Union[
+    Literal[
+        "gpt-6.2-astra",
+        "gpt-6.2-sol",
+        "claude-opus-5-5",
+        "claude-fable-5-2",
+        "combined",
+    ],
+    UnrecognizedStr,
+]
+r"""Model that builds and reviews the Snapshot. Omission means combined without parent_snapshot_id and the parent's model with it."""
+
+
 APIBoxBuildRequestSpecKind = Union[
     Literal[
         "openapi",
@@ -26,6 +39,8 @@ class APIBoxBuildRequestTypedDict(TypedDict):
     r"""Regular expressions (RE2 syntax) that select the operations to implement. Each is matched against the OpenAPI operationId, the WSDL operation ID (the operation name, or <port>.<operation> when two bindings declare the name), or the GraphQL Query or Mutation field name; an operation is kept when any expression matches. An OpenAPI operation without an operationId is given one from its method and path in lower camel case, with each path parameter as By<Name> and a numeric suffix when the ID is taken: GET /v2/accounts/{accountId} becomes getV2AccountsByAccountId. At most 64 expressions of at most 1,024 characters each. Omit or send an empty list to keep every operation of the spec. On a parent, omission or an empty list keeps the parent's selection: a spec part is filtered as the parent's was; send [\".*\"] to keep every operation of it."""
     instructions: NotRequired[str]
     r"""Instructions for the builder. At most 16,384 characters and 65,536 UTF-8 bytes; must not be blank or contain U+0000."""
+    model: NotRequired[APIBoxBuildRequestModel]
+    r"""Model that builds and reviews the Snapshot. Omission means combined without parent_snapshot_id and the parent's model with it."""
     name: NotRequired[str]
     r"""Name for the Snapshot the build makes. Omission generates a name. Names must not contain U+0000. The ID stays its identity, and names need not be unique."""
     parent_snapshot_id: NotRequired[str]
@@ -46,6 +61,9 @@ class APIBoxBuildRequest(BaseModel):
     instructions: Optional[str] = None
     r"""Instructions for the builder. At most 16,384 characters and 65,536 UTF-8 bytes; must not be blank or contain U+0000."""
 
+    model: Optional[APIBoxBuildRequestModel] = None
+    r"""Model that builds and reviews the Snapshot. Omission means combined without parent_snapshot_id and the parent's model with it."""
+
     name: Optional[str] = None
     r"""Name for the Snapshot the build makes. Omission generates a name. Names must not contain U+0000. The ID stays its identity, and names need not be unique."""
 
@@ -59,12 +77,13 @@ class APIBoxBuildRequest(BaseModel):
     r"""Time limit for generation and validation in seconds, from 1 to 172800. Defaults to 43200 (twelve hours). Excludes queue wait, finalization, and any wait for the requester. Retries share the same deadline."""
 
     @model_serializer(mode="wrap")
-    def serialize_model(self, handler):
+    def _serialize_model(self, handler):
         optional_fields = set(
             [
                 "credential_ids",
                 "filter",
                 "instructions",
+                "model",
                 "name",
                 "parent_snapshot_id",
                 "spec_kind",

@@ -12,7 +12,7 @@ from typing import Dict, List, Literal, Union
 from typing_extensions import TypedDict
 
 
-Reference = Union[
+WebBoxSnapshotReference = Union[
     Literal[
         "live_app",
         "screenshots",
@@ -67,7 +67,7 @@ class WebBoxSnapshotTypedDict(TypedDict):
     id: str
     r"""Web Box Snapshot ID."""
     instructions: Nullable[str]
-    r"""The instructions its build followed. Null or empty when none were given."""
+    r"""The instructions its build followed. Null when none were given."""
     limitations: List[LimitationTypedDict]
     r"""Behavior the Snapshot does not serve like the real system, most important first. Empty when none."""
     metadata: Dict[str, str]
@@ -76,7 +76,7 @@ class WebBoxSnapshotTypedDict(TypedDict):
     r"""Snapshot name. The ID is its identity, and names need not be unique."""
     parent_snapshot_id: Nullable[str]
     r"""The Snapshot its build started from, or null for any other Snapshot or once that Snapshot is deleted."""
-    reference: Reference
+    reference: WebBoxSnapshotReference
     r"""What the Snapshot was built from: live_app, the vendor's live web app through a login, or screenshots, those in its documents."""
     source: WebBoxSnapshotSource
     r"""catalog for a Snapshot Continuous publishes, build for one a build made in the workspace, box for one saved from a Box. A clone keeps the source of the Snapshot it copies."""
@@ -118,7 +118,7 @@ class WebBoxSnapshot(BaseModel):
     r"""Web Box Snapshot ID."""
 
     instructions: Nullable[str]
-    r"""The instructions its build followed. Null or empty when none were given."""
+    r"""The instructions its build followed. Null when none were given."""
 
     limitations: List[Limitation]
     r"""Behavior the Snapshot does not serve like the real system, most important first. Empty when none."""
@@ -132,7 +132,7 @@ class WebBoxSnapshot(BaseModel):
     parent_snapshot_id: Nullable[str]
     r"""The Snapshot its build started from, or null for any other Snapshot or once that Snapshot is deleted."""
 
-    reference: Reference
+    reference: WebBoxSnapshotReference
     r"""What the Snapshot was built from: live_app, the vendor's live web app through a login, or screenshots, those in its documents."""
 
     source: WebBoxSnapshotSource

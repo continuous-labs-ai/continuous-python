@@ -511,7 +511,7 @@ class CloudBoxSnapshots(BaseSDK):
     ) -> models.CloudBoxSnapshot:
         r"""Get Cloud Box Snapshot
 
-        Returns a Snapshot.
+        Returns a Snapshot, including a replaced catalog revision that Cloud Boxes started from it still name in snapshot_id.
 
         :param id: Snapshot ID.
         :param retries: Override the default retry configuration for this method
@@ -612,7 +612,7 @@ class CloudBoxSnapshots(BaseSDK):
     ) -> models.CloudBoxSnapshot:
         r"""Get Cloud Box Snapshot
 
-        Returns a Snapshot.
+        Returns a Snapshot, including a replaced catalog revision that Cloud Boxes started from it still name in snapshot_id.
 
         :param id: Snapshot ID.
         :param retries: Override the default retry configuration for this method

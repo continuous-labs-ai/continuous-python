@@ -200,6 +200,7 @@ with Continuous(
 
 * [list](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxbuilds/README.md#list) - List API Box builds
 * [create](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxbuilds/README.md#create) - Create API Box build
+* [delete](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxbuilds/README.md#delete) - Delete API Box build
 * [get](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxbuilds/README.md#get) - Get API Box build
 * [cancel](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxbuilds/README.md#cancel) - Cancel API Box build
 * [pause](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxbuilds/README.md#pause) - Pause API Box build
@@ -212,6 +213,7 @@ with Continuous(
 * [get](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxsnapshots/README.md#get) - Get API Box Snapshot
 * [update](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxsnapshots/README.md#update) - Update API Box Snapshot
 * [clone](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxsnapshots/README.md#clone) - Clone API Box Snapshot
+* [get_model](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxsnapshots/README.md#get_model) - Get API Box Snapshot model
 
 ### [ApiBoxes](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/apiboxes/README.md)
 
@@ -260,6 +262,7 @@ with Continuous(
 
 * [list](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/mcpboxbuilds/README.md#list) - List MCP Box builds
 * [create](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/mcpboxbuilds/README.md#create) - Create MCP Box build
+* [delete](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/mcpboxbuilds/README.md#delete) - Delete MCP Box build
 * [get](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/mcpboxbuilds/README.md#get) - Get MCP Box build
 * [cancel](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/mcpboxbuilds/README.md#cancel) - Cancel MCP Box build
 * [pause](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/mcpboxbuilds/README.md#pause) - Pause MCP Box build
@@ -288,6 +291,7 @@ with Continuous(
 
 * [list](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/webboxbuilds/README.md#list) - List Web Box builds
 * [create](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/webboxbuilds/README.md#create) - Create Web Box build
+* [delete](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/webboxbuilds/README.md#delete) - Delete Web Box build
 * [get](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/webboxbuilds/README.md#get) - Get Web Box build
 * [cancel](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/webboxbuilds/README.md#cancel) - Cancel Web Box build
 * [pause](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/webboxbuilds/README.md#pause) - Pause Web Box build
@@ -300,6 +304,7 @@ with Continuous(
 * [get](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/webboxsnapshots/README.md#get) - Get Web Box Snapshot
 * [update](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/webboxsnapshots/README.md#update) - Update Web Box Snapshot
 * [clone](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/webboxsnapshots/README.md#clone) - Clone Web Box Snapshot
+* [get_model](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/webboxsnapshots/README.md#get_model) - Get Web Box Snapshot model
 
 ### [WebBoxes](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/webboxes/README.md)
 

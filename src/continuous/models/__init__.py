@@ -9,6 +9,7 @@ if TYPE_CHECKING:
     from .apibox import APIBox, APIBoxStatus, APIBoxTypedDict
     from .apiboxbuildrequest import (
         APIBoxBuildRequest,
+        APIBoxBuildRequestModel,
         APIBoxBuildRequestSpecKind,
         APIBoxBuildRequestTypedDict,
     )
@@ -29,7 +30,19 @@ if TYPE_CHECKING:
         APIBoxSummaryStatus,
         APIBoxSummaryTypedDict,
     )
-    from .boxbuild import BoxBuild, BoxBuildStatus, BoxBuildTypedDict, Phase
+    from .boxbuild import (
+        BoxBuild,
+        BoxBuildReference,
+        BoxBuildSpecKind,
+        BoxBuildStatus,
+        BoxBuildTypedDict,
+        Phase,
+    )
+    from .boxbuildprogress import (
+        BoxBuildProgress,
+        BoxBuildProgressModel,
+        BoxBuildProgressTypedDict,
+    )
     from .boxerror import BoxError, BoxErrorTypedDict
     from .boxfile import BoxFile, BoxFileTypedDict
     from .boxfilesimport import BoxFilesImport, BoxFilesImportTypedDict
@@ -37,6 +50,19 @@ if TYPE_CHECKING:
     from .boxrecordcountspage import BoxRecordCountsPage, BoxRecordCountsPageTypedDict
     from .boxrecordsimport import BoxRecordsImport, BoxRecordsImportTypedDict
     from .boxrecordspage import BoxRecordsPage, BoxRecordsPageTypedDict
+    from .boxsnapshotmodel import BoxSnapshotModel, BoxSnapshotModelTypedDict
+    from .boxsnapshotmodelentity import (
+        BoxSnapshotModelEntity,
+        BoxSnapshotModelEntityTypedDict,
+    )
+    from .boxsnapshotmodelfield import (
+        BoxSnapshotModelField,
+        BoxSnapshotModelFieldTypedDict,
+    )
+    from .boxsnapshotmodelrelation import (
+        BoxSnapshotModelRelation,
+        BoxSnapshotModelRelationTypedDict,
+    )
     from .boxstep import BoxStep, BoxStepTypedDict
     from .boxstepspage import BoxStepsPage, BoxStepsPageTypedDict
     from .builderror import BuildError, BuildErrorCode, BuildErrorTypedDict
@@ -174,6 +200,10 @@ if TYPE_CHECKING:
         CredentialOAuthRequest,
         CredentialOAuthRequestTypedDict,
     )
+    from .delete_api_box_buildop import (
+        DeleteAPIBoxBuildRequest,
+        DeleteAPIBoxBuildRequestTypedDict,
+    )
     from .delete_api_box_snapshotop import (
         DeleteAPIBoxSnapshotRequest,
         DeleteAPIBoxSnapshotRequestTypedDict,
@@ -191,11 +221,19 @@ if TYPE_CHECKING:
         DeleteCredentialRequest,
         DeleteCredentialRequestTypedDict,
     )
+    from .delete_mcp_box_buildop import (
+        DeleteMcpBoxBuildRequest,
+        DeleteMcpBoxBuildRequestTypedDict,
+    )
     from .delete_mcp_box_snapshotop import (
         DeleteMcpBoxSnapshotRequest,
         DeleteMcpBoxSnapshotRequestTypedDict,
     )
     from .delete_mcp_boxop import DeleteMcpBoxRequest, DeleteMcpBoxRequestTypedDict
+    from .delete_web_box_buildop import (
+        DeleteWebBoxBuildRequest,
+        DeleteWebBoxBuildRequestTypedDict,
+    )
     from .delete_web_box_snapshotop import (
         DeleteWebBoxSnapshotRequest,
         DeleteWebBoxSnapshotRequestTypedDict,
@@ -204,6 +242,12 @@ if TYPE_CHECKING:
     from .get_api_box_buildop import (
         GetAPIBoxBuildRequest,
         GetAPIBoxBuildRequestTypedDict,
+    )
+    from .get_api_box_snapshot_modelop import (
+        GetAPIBoxSnapshotModelRequest,
+        GetAPIBoxSnapshotModelRequestTypedDict,
+        GetAPIBoxSnapshotModelResponse,
+        GetAPIBoxSnapshotModelResponseTypedDict,
     )
     from .get_api_box_snapshotop import (
         GetAPIBoxSnapshotRequest,
@@ -228,6 +272,12 @@ if TYPE_CHECKING:
     from .get_web_box_buildop import (
         GetWebBoxBuildRequest,
         GetWebBoxBuildRequestTypedDict,
+    )
+    from .get_web_box_snapshot_modelop import (
+        GetWebBoxSnapshotModelRequest,
+        GetWebBoxSnapshotModelRequestTypedDict,
+        GetWebBoxSnapshotModelResponse,
+        GetWebBoxSnapshotModelResponseTypedDict,
     )
     from .get_web_box_snapshotop import (
         GetWebBoxSnapshotRequest,
@@ -433,7 +483,11 @@ if TYPE_CHECKING:
         ListWebBoxSnapshotsResponseTypedDict,
     )
     from .mcpbox import MCPBox, MCPBoxStatus, MCPBoxTypedDict
-    from .mcpboxbuildrequest import MCPBoxBuildRequest, MCPBoxBuildRequestTypedDict
+    from .mcpboxbuildrequest import (
+        MCPBoxBuildRequest,
+        MCPBoxBuildRequestModel,
+        MCPBoxBuildRequestTypedDict,
+    )
     from .mcpboxconnection import (
         MCPBoxConnection,
         MCPBoxConnectionType,
@@ -559,15 +613,19 @@ if TYPE_CHECKING:
     from .updatemcpboxrequest import UpdateMCPBoxRequest, UpdateMCPBoxRequestTypedDict
     from .updatewebboxrequest import UpdateWebBoxRequest, UpdateWebBoxRequestTypedDict
     from .webbox import WebBox, WebBoxStatus, WebBoxTypedDict
-    from .webboxbuildrequest import WebBoxBuildRequest, WebBoxBuildRequestTypedDict
+    from .webboxbuildrequest import (
+        WebBoxBuildRequest,
+        WebBoxBuildRequestModel,
+        WebBoxBuildRequestTypedDict,
+    )
     from .webboxconnection import (
         WebBoxConnection,
         WebBoxConnectionType,
         WebBoxConnectionTypedDict,
     )
     from .webboxsnapshot import (
-        Reference,
         WebBoxSnapshot,
+        WebBoxSnapshotReference,
         WebBoxSnapshotSource,
         WebBoxSnapshotSpecKind,
         WebBoxSnapshotStatus,
@@ -582,6 +640,7 @@ if TYPE_CHECKING:
 __all__ = [
     "APIBox",
     "APIBoxBuildRequest",
+    "APIBoxBuildRequestModel",
     "APIBoxBuildRequestSpecKind",
     "APIBoxBuildRequestTypedDict",
     "APIBoxConnection",
@@ -601,6 +660,11 @@ __all__ = [
     "ActorTypedDict",
     "AuthMethod",
     "BoxBuild",
+    "BoxBuildProgress",
+    "BoxBuildProgressModel",
+    "BoxBuildProgressTypedDict",
+    "BoxBuildReference",
+    "BoxBuildSpecKind",
     "BoxBuildStatus",
     "BoxBuildTypedDict",
     "BoxError",
@@ -617,6 +681,14 @@ __all__ = [
     "BoxRecordsImportTypedDict",
     "BoxRecordsPage",
     "BoxRecordsPageTypedDict",
+    "BoxSnapshotModel",
+    "BoxSnapshotModelEntity",
+    "BoxSnapshotModelEntityTypedDict",
+    "BoxSnapshotModelField",
+    "BoxSnapshotModelFieldTypedDict",
+    "BoxSnapshotModelRelation",
+    "BoxSnapshotModelRelationTypedDict",
+    "BoxSnapshotModelTypedDict",
     "BoxStep",
     "BoxStepTypedDict",
     "BoxStepsPage",
@@ -712,6 +784,8 @@ __all__ = [
     "CredentialOAuthRequestTypedDict",
     "CredentialOAuthTypedDict",
     "CredentialTypedDict",
+    "DeleteAPIBoxBuildRequest",
+    "DeleteAPIBoxBuildRequestTypedDict",
     "DeleteAPIBoxRequest",
     "DeleteAPIBoxRequestTypedDict",
     "DeleteAPIBoxSnapshotRequest",
@@ -722,10 +796,14 @@ __all__ = [
     "DeleteCloudBoxSnapshotRequestTypedDict",
     "DeleteCredentialRequest",
     "DeleteCredentialRequestTypedDict",
+    "DeleteMcpBoxBuildRequest",
+    "DeleteMcpBoxBuildRequestTypedDict",
     "DeleteMcpBoxRequest",
     "DeleteMcpBoxRequestTypedDict",
     "DeleteMcpBoxSnapshotRequest",
     "DeleteMcpBoxSnapshotRequestTypedDict",
+    "DeleteWebBoxBuildRequest",
+    "DeleteWebBoxBuildRequestTypedDict",
     "DeleteWebBoxRequest",
     "DeleteWebBoxRequestTypedDict",
     "DeleteWebBoxSnapshotRequest",
@@ -734,6 +812,10 @@ __all__ = [
     "GetAPIBoxBuildRequestTypedDict",
     "GetAPIBoxRequest",
     "GetAPIBoxRequestTypedDict",
+    "GetAPIBoxSnapshotModelRequest",
+    "GetAPIBoxSnapshotModelRequestTypedDict",
+    "GetAPIBoxSnapshotModelResponse",
+    "GetAPIBoxSnapshotModelResponseTypedDict",
     "GetAPIBoxSnapshotRequest",
     "GetAPIBoxSnapshotRequestTypedDict",
     "GetCloudBoxRequest",
@@ -752,6 +834,10 @@ __all__ = [
     "GetWebBoxBuildRequestTypedDict",
     "GetWebBoxRequest",
     "GetWebBoxRequestTypedDict",
+    "GetWebBoxSnapshotModelRequest",
+    "GetWebBoxSnapshotModelRequestTypedDict",
+    "GetWebBoxSnapshotModelResponse",
+    "GetWebBoxSnapshotModelResponseTypedDict",
     "GetWebBoxSnapshotRequest",
     "GetWebBoxSnapshotRequestTypedDict",
     "GrantType",
@@ -887,6 +973,7 @@ __all__ = [
     "ListWebBoxesStatus",
     "MCPBox",
     "MCPBoxBuildRequest",
+    "MCPBoxBuildRequestModel",
     "MCPBoxBuildRequestTypedDict",
     "MCPBoxConnection",
     "MCPBoxConnectionType",
@@ -913,7 +1000,6 @@ __all__ = [
     "RecordIssueTypedDict",
     "RecordsRefusal",
     "RecordsRefusalTypedDict",
-    "Reference",
     "ResumeAPIBoxBuildRequest",
     "ResumeAPIBoxBuildRequestTypedDict",
     "ResumeBuildRequest",
@@ -993,11 +1079,13 @@ __all__ = [
     "UpdateWebBoxSnapshotRequestTypedDict",
     "WebBox",
     "WebBoxBuildRequest",
+    "WebBoxBuildRequestModel",
     "WebBoxBuildRequestTypedDict",
     "WebBoxConnection",
     "WebBoxConnectionType",
     "WebBoxConnectionTypedDict",
     "WebBoxSnapshot",
+    "WebBoxSnapshotReference",
     "WebBoxSnapshotSource",
     "WebBoxSnapshotSpecKind",
     "WebBoxSnapshotStatus",
@@ -1016,6 +1104,7 @@ _dynamic_imports: dict[str, str] = {
     "APIBoxStatus": ".apibox",
     "APIBoxTypedDict": ".apibox",
     "APIBoxBuildRequest": ".apiboxbuildrequest",
+    "APIBoxBuildRequestModel": ".apiboxbuildrequest",
     "APIBoxBuildRequestSpecKind": ".apiboxbuildrequest",
     "APIBoxBuildRequestTypedDict": ".apiboxbuildrequest",
     "APIBoxConnection": ".apiboxconnection",
@@ -1030,9 +1119,14 @@ _dynamic_imports: dict[str, str] = {
     "APIBoxSummaryStatus": ".apiboxsummary",
     "APIBoxSummaryTypedDict": ".apiboxsummary",
     "BoxBuild": ".boxbuild",
+    "BoxBuildReference": ".boxbuild",
+    "BoxBuildSpecKind": ".boxbuild",
     "BoxBuildStatus": ".boxbuild",
     "BoxBuildTypedDict": ".boxbuild",
     "Phase": ".boxbuild",
+    "BoxBuildProgress": ".boxbuildprogress",
+    "BoxBuildProgressModel": ".boxbuildprogress",
+    "BoxBuildProgressTypedDict": ".boxbuildprogress",
     "BoxError": ".boxerror",
     "BoxErrorTypedDict": ".boxerror",
     "BoxFile": ".boxfile",
@@ -1047,6 +1141,14 @@ _dynamic_imports: dict[str, str] = {
     "BoxRecordsImportTypedDict": ".boxrecordsimport",
     "BoxRecordsPage": ".boxrecordspage",
     "BoxRecordsPageTypedDict": ".boxrecordspage",
+    "BoxSnapshotModel": ".boxsnapshotmodel",
+    "BoxSnapshotModelTypedDict": ".boxsnapshotmodel",
+    "BoxSnapshotModelEntity": ".boxsnapshotmodelentity",
+    "BoxSnapshotModelEntityTypedDict": ".boxsnapshotmodelentity",
+    "BoxSnapshotModelField": ".boxsnapshotmodelfield",
+    "BoxSnapshotModelFieldTypedDict": ".boxsnapshotmodelfield",
+    "BoxSnapshotModelRelation": ".boxsnapshotmodelrelation",
+    "BoxSnapshotModelRelationTypedDict": ".boxsnapshotmodelrelation",
     "BoxStep": ".boxstep",
     "BoxStepTypedDict": ".boxstep",
     "BoxStepsPage": ".boxstepspage",
@@ -1146,6 +1248,8 @@ _dynamic_imports: dict[str, str] = {
     "GrantType": ".credentialoauth",
     "CredentialOAuthRequest": ".credentialoauthrequest",
     "CredentialOAuthRequestTypedDict": ".credentialoauthrequest",
+    "DeleteAPIBoxBuildRequest": ".delete_api_box_buildop",
+    "DeleteAPIBoxBuildRequestTypedDict": ".delete_api_box_buildop",
     "DeleteAPIBoxSnapshotRequest": ".delete_api_box_snapshotop",
     "DeleteAPIBoxSnapshotRequestTypedDict": ".delete_api_box_snapshotop",
     "DeleteAPIBoxRequest": ".delete_api_boxop",
@@ -1156,16 +1260,24 @@ _dynamic_imports: dict[str, str] = {
     "DeleteCloudBoxRequestTypedDict": ".delete_cloud_boxop",
     "DeleteCredentialRequest": ".delete_credentialop",
     "DeleteCredentialRequestTypedDict": ".delete_credentialop",
+    "DeleteMcpBoxBuildRequest": ".delete_mcp_box_buildop",
+    "DeleteMcpBoxBuildRequestTypedDict": ".delete_mcp_box_buildop",
     "DeleteMcpBoxSnapshotRequest": ".delete_mcp_box_snapshotop",
     "DeleteMcpBoxSnapshotRequestTypedDict": ".delete_mcp_box_snapshotop",
     "DeleteMcpBoxRequest": ".delete_mcp_boxop",
     "DeleteMcpBoxRequestTypedDict": ".delete_mcp_boxop",
+    "DeleteWebBoxBuildRequest": ".delete_web_box_buildop",
+    "DeleteWebBoxBuildRequestTypedDict": ".delete_web_box_buildop",
     "DeleteWebBoxSnapshotRequest": ".delete_web_box_snapshotop",
     "DeleteWebBoxSnapshotRequestTypedDict": ".delete_web_box_snapshotop",
     "DeleteWebBoxRequest": ".delete_web_boxop",
     "DeleteWebBoxRequestTypedDict": ".delete_web_boxop",
     "GetAPIBoxBuildRequest": ".get_api_box_buildop",
     "GetAPIBoxBuildRequestTypedDict": ".get_api_box_buildop",
+    "GetAPIBoxSnapshotModelRequest": ".get_api_box_snapshot_modelop",
+    "GetAPIBoxSnapshotModelRequestTypedDict": ".get_api_box_snapshot_modelop",
+    "GetAPIBoxSnapshotModelResponse": ".get_api_box_snapshot_modelop",
+    "GetAPIBoxSnapshotModelResponseTypedDict": ".get_api_box_snapshot_modelop",
     "GetAPIBoxSnapshotRequest": ".get_api_box_snapshotop",
     "GetAPIBoxSnapshotRequestTypedDict": ".get_api_box_snapshotop",
     "GetAPIBoxRequest": ".get_api_boxop",
@@ -1184,6 +1296,10 @@ _dynamic_imports: dict[str, str] = {
     "GetMcpBoxRequestTypedDict": ".get_mcp_boxop",
     "GetWebBoxBuildRequest": ".get_web_box_buildop",
     "GetWebBoxBuildRequestTypedDict": ".get_web_box_buildop",
+    "GetWebBoxSnapshotModelRequest": ".get_web_box_snapshot_modelop",
+    "GetWebBoxSnapshotModelRequestTypedDict": ".get_web_box_snapshot_modelop",
+    "GetWebBoxSnapshotModelResponse": ".get_web_box_snapshot_modelop",
+    "GetWebBoxSnapshotModelResponseTypedDict": ".get_web_box_snapshot_modelop",
     "GetWebBoxSnapshotRequest": ".get_web_box_snapshotop",
     "GetWebBoxSnapshotRequestTypedDict": ".get_web_box_snapshotop",
     "GetWebBoxRequest": ".get_web_boxop",
@@ -1322,6 +1438,7 @@ _dynamic_imports: dict[str, str] = {
     "MCPBoxStatus": ".mcpbox",
     "MCPBoxTypedDict": ".mcpbox",
     "MCPBoxBuildRequest": ".mcpboxbuildrequest",
+    "MCPBoxBuildRequestModel": ".mcpboxbuildrequest",
     "MCPBoxBuildRequestTypedDict": ".mcpboxbuildrequest",
     "MCPBoxConnection": ".mcpboxconnection",
     "MCPBoxConnectionType": ".mcpboxconnection",
@@ -1424,12 +1541,13 @@ _dynamic_imports: dict[str, str] = {
     "WebBoxStatus": ".webbox",
     "WebBoxTypedDict": ".webbox",
     "WebBoxBuildRequest": ".webboxbuildrequest",
+    "WebBoxBuildRequestModel": ".webboxbuildrequest",
     "WebBoxBuildRequestTypedDict": ".webboxbuildrequest",
     "WebBoxConnection": ".webboxconnection",
     "WebBoxConnectionType": ".webboxconnection",
     "WebBoxConnectionTypedDict": ".webboxconnection",
-    "Reference": ".webboxsnapshot",
     "WebBoxSnapshot": ".webboxsnapshot",
+    "WebBoxSnapshotReference": ".webboxsnapshot",
     "WebBoxSnapshotSource": ".webboxsnapshot",
     "WebBoxSnapshotSpecKind": ".webboxsnapshot",
     "WebBoxSnapshotStatus": ".webboxsnapshot",

@@ -8,6 +8,7 @@ Build API Box Snapshots from an OpenAPI, WSDL or GraphQL document. Pause, resume
 
 * [list](#list) - List API Box builds
 * [create](#create) - Create API Box build
+* [delete](#delete) - Delete API Box build
 * [get](#get) - Get API Box build
 * [cancel](#cancel) - Cancel API Box build
 * [pause](#pause) - Pause API Box build
@@ -104,6 +105,43 @@ with Continuous(
 | errors.APIError                        | 400, 401, 404, 408, 409, 413, 415, 429 | application/problem+json               |
 | errors.APIError                        | 500, 503                               | application/problem+json               |
 | errors.ContinuousDefaultError          | 4XX, 5XX                               | \*/\*                                  |
+
+## delete
+
+Deletes a build that did not succeed. One that has not ended is canceled, then deleted. A build that succeeded returns 409 build_succeeded: delete its Snapshot instead.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="delete-api-box-build" method="delete" path="/v1/api-box-builds/{id}" -->
+```python
+from continuous import Continuous
+import os
+
+
+with Continuous(
+    api_key=os.getenv("CONTINUOUS_API_KEY", ""),
+) as c_client:
+
+    c_client.api_box_builds.delete(id="<id>")
+
+    # Use the SDK ...
+
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `id`                                                                | *str*                                                               | :heavy_check_mark:                                                  | Build ID.                                                           |
+| `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |
+
+### Errors
+
+| Error Type                    | Status Code                   | Content Type                  |
+| ----------------------------- | ----------------------------- | ----------------------------- |
+| errors.APIError               | 401, 404, 409                 | application/problem+json      |
+| errors.APIError               | 500, 503                      | application/problem+json      |
+| errors.ContinuousDefaultError | 4XX, 5XX                      | \*/\*                         |
 
 ## get
 

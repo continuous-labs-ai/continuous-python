@@ -18,8 +18,14 @@ CloudBoxSnapshotSource = Union[
 r"""catalog for a Snapshot Continuous publishes, box for one saved from a Cloud Box."""
 
 
-CloudBoxSnapshotStatus = Union[Literal["ready",], UnrecognizedStr]
-r"""Always ready: Cloud Boxes can start from every Snapshot these paths return."""
+CloudBoxSnapshotStatus = Union[
+    Literal[
+        "ready",
+        "unavailable",
+    ],
+    UnrecognizedStr,
+]
+r"""ready: Cloud Boxes can start from it. unavailable: a newer revision replaced this catalog Snapshot; Cloud Boxes started from it still name it in snapshot_id, but new ones cannot start from it. Lists return ready Snapshots only."""
 
 
 CloudBoxSnapshotType = Union[Literal["aws",], UnrecognizedStr]
@@ -40,7 +46,7 @@ class CloudBoxSnapshotTypedDict(TypedDict):
     source_box_id: Nullable[str]
     r"""The Cloud Box the Snapshot was saved from, which it keeps after that Cloud Box is deleted, or null for the catalog."""
     status: CloudBoxSnapshotStatus
-    r"""Always ready: Cloud Boxes can start from every Snapshot these paths return."""
+    r"""ready: Cloud Boxes can start from it. unavailable: a newer revision replaced this catalog Snapshot; Cloud Boxes started from it still name it in snapshot_id, but new ones cannot start from it. Lists return ready Snapshots only."""
     type: CloudBoxSnapshotType
     r"""The cloud the Snapshot emulates. Cloud Boxes take their Snapshot's type."""
 
@@ -65,7 +71,7 @@ class CloudBoxSnapshot(BaseModel):
     r"""The Cloud Box the Snapshot was saved from, which it keeps after that Cloud Box is deleted, or null for the catalog."""
 
     status: CloudBoxSnapshotStatus
-    r"""Always ready: Cloud Boxes can start from every Snapshot these paths return."""
+    r"""ready: Cloud Boxes can start from it. unavailable: a newer revision replaced this catalog Snapshot; Cloud Boxes started from it still name it in snapshot_id, but new ones cannot start from it. Lists return ready Snapshots only."""
 
     type: CloudBoxSnapshotType
     r"""The cloud the Snapshot emulates. Cloud Boxes take their Snapshot's type."""
