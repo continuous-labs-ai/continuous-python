@@ -614,9 +614,7 @@ class Credentials(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "204", "*"):
             return
-        if utils.match_response(
-            http_res, ["401", "403", "404"], "application/problem+json"
-        ):
+        if utils.match_response(http_res, ["401", "404"], "application/problem+json"):
             response_data = unmarshal_json_response(errors.APIErrorData, http_res)
             raise errors.APIError(response_data, http_res)
         if utils.match_response(http_res, ["500", "503"], "application/problem+json"):
@@ -713,9 +711,7 @@ class Credentials(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "204", "*"):
             return
-        if utils.match_response(
-            http_res, ["401", "403", "404"], "application/problem+json"
-        ):
+        if utils.match_response(http_res, ["401", "404"], "application/problem+json"):
             response_data = unmarshal_json_response(errors.APIErrorData, http_res)
             raise errors.APIError(response_data, http_res)
         if utils.match_response(http_res, ["500", "503"], "application/problem+json"):
@@ -816,9 +812,7 @@ class Credentials(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.Credential, http_res)
-        if utils.match_response(
-            http_res, ["401", "403", "404"], "application/problem+json"
-        ):
+        if utils.match_response(http_res, ["401", "404"], "application/problem+json"):
             response_data = unmarshal_json_response(errors.APIErrorData, http_res)
             raise errors.APIError(response_data, http_res)
         if utils.match_response(http_res, ["500", "503"], "application/problem+json"):
@@ -919,9 +913,7 @@ class Credentials(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.Credential, http_res)
-        if utils.match_response(
-            http_res, ["401", "403", "404"], "application/problem+json"
-        ):
+        if utils.match_response(http_res, ["401", "404"], "application/problem+json"):
             response_data = unmarshal_json_response(errors.APIErrorData, http_res)
             raise errors.APIError(response_data, http_res)
         if utils.match_response(http_res, ["500", "503"], "application/problem+json"):
@@ -1051,7 +1043,7 @@ class Credentials(BaseSDK):
             return unmarshal_json_response(models.Credential, http_res)
         if utils.match_response(
             http_res,
-            ["400", "401", "403", "404", "408", "413", "415"],
+            ["400", "401", "404", "408", "413", "415"],
             "application/problem+json",
         ):
             response_data = unmarshal_json_response(errors.APIErrorData, http_res)
@@ -1183,7 +1175,7 @@ class Credentials(BaseSDK):
             return unmarshal_json_response(models.Credential, http_res)
         if utils.match_response(
             http_res,
-            ["400", "401", "403", "404", "408", "413", "415"],
+            ["400", "401", "404", "408", "413", "415"],
             "application/problem+json",
         ):
             response_data = unmarshal_json_response(errors.APIErrorData, http_res)
