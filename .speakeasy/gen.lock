@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 6943685a-c58e-447d-864e-771144f9b720
 management:
-  docChecksum: dd3f3f3d51c373edd4649a7cc69bab60
+  docChecksum: fd650dccc0864779b8c86ec517a1a9f0
   docVersion: v1
   speakeasyVersion: 1.796.4
   generationVersion: 2.935.1
-  releaseVersion: 0.15.1
-  configChecksum: 97145bd4ad1e5fe52d4fbbcec0e3741d
+  releaseVersion: 0.15.2
+  configChecksum: ad1a366b1621ea904c1e8a8626aa47c5
   repoURL: https://github.com/continuous-labs-ai/continuous-python.git
   installationURL: https://github.com/continuous-labs-ai/continuous-python.git
   published: true
 persistentEdits:
-  generation_id: 848d5d11-ff72-4021-9200-df7816041a65
-  pristine_commit_hash: 18ec1171a0c6998745b39a94f5bfad25f13923b7
-  pristine_tree_hash: 01144d19d5a4bc224bccf6fc41a67553ba0c2579
+  generation_id: e54c503a-f153-4a2a-b5fd-d99f9b00f9ab
+  pristine_commit_hash: f23fc140a29e4d6cb8c8e8d47cb5b625d5a75211
+  pristine_tree_hash: fd4fb30c3a22c97de218460c0f3821039f0c2561
 features:
   python:
     additionalDependencies: 1.1.0
@@ -1115,8 +1115,8 @@ trackedFiles:
     pristine_git_object: cecea9f2476abe1be3327c3aefa72a1080ed4730
   docs/sdks/credentials/README.md:
     id: fb7e49751327
-    last_write_checksum: sha1:5d5a0fd7040b4c14948096fb3c27ed47e57cec6e
-    pristine_git_object: 1de03a97ef0d35d0559e38dcfda865b9f60a8e7a
+    last_write_checksum: sha1:d8db9b18484409e04fdc283540d2c940e45c8995
+    pristine_git_object: c36b0976d950ab78d4cb9b0639df0420588c846f
   docs/sdks/mcpboxbuilds/README.md:
     id: ed08371c9650
     last_write_checksum: sha1:910cbf65cbb92fe5ee29b4b79e35d1b20299df54
@@ -1151,8 +1151,8 @@ trackedFiles:
     pristine_git_object: 6c6940ebee1e3ec5623b2b904ce5be8e9a1f8aa1
   pyproject.toml:
     id: 5d07e7d72637
-    last_write_checksum: sha1:f5205a19930ffb05b2b9c810d3a863a42a2f80d7
-    pristine_git_object: 5ebe28e8259eaefc7346577606c7c3e4bfdb1808
+    last_write_checksum: sha1:8141530f5da556b1e8916752291e046971c32df1
+    pristine_git_object: 0fb67f992636ae3a9db96dd90e71e02add7bdbea
   scripts/prepare_readme.py:
     id: e0c5957a6035
     last_write_checksum: sha1:9340406eac785ac94864007bd24fce0a7e1bc32c
@@ -1179,8 +1179,8 @@ trackedFiles:
     pristine_git_object: b69410a276bda6430c0077b7c065cceda3278699
   src/continuous/_version.py:
     id: 17542278a0df
-    last_write_checksum: sha1:7859c1551d30eb7cbbac2bc3d086c243df2ae448
-    pristine_git_object: 0c781f4be6ee240d11d0d89406dd87439ee2bb14
+    last_write_checksum: sha1:92845b83aef849331cee3d32df93eee10aeef59d
+    pristine_git_object: 491dd4cd678df1d16ffd4d678c5070d52f967930
   src/continuous/api_box_builds.py:
     id: 2ba78e2c538a
     last_write_checksum: sha1:3bbabaab58b9cb6f4f7342b55e30443e8b597dd1
@@ -1207,8 +1207,8 @@ trackedFiles:
     pristine_git_object: c3ec04a8b21921e5d12b4c8e5589b0a6655e9b44
   src/continuous/credentials.py:
     id: 7dd4bfb79162
-    last_write_checksum: sha1:c57cc7978bfc4d5e9c646312a9175c7f1fb267ad
-    pristine_git_object: c637aefe13e84c5ce59b815249a8c9b61eb27739
+    last_write_checksum: sha1:a0ca196a5368d6002aa5f09098697b88a6326712
+    pristine_git_object: 939c04b4df5f267e3251989f7aa149a84f679e88
   src/continuous/errors/__init__.py:
     id: 521959dbf78a
     last_write_checksum: sha1:74c4058465eb126d8e3180e485d53a5a68754246
@@ -5587,4 +5587,8 @@ examples:
         "500":
           application/problem+json: {"code": "<value>", "detail": "<value>"}
 examplesVersion: 1.0.2
-releaseNotes: "## Python SDK Changes:\n* `continuous.api_box_builds.delete()`: **Added**\n* `continuous.api_box_snapshots.get_model()`: **Added**\n* `continuous.mcp_box_builds.delete()`: **Added**\n* `continuous.web_box_builds.delete()`: **Added**\n* `continuous.web_box_snapshots.get_model()`: **Added**\n* `continuous.api_box_builds.list()`:  `response.data[]` **Changed**\n* `continuous.api_box_builds.create()`: \n  *  `request` **Changed**\n  *  `response` **Changed**\n* `continuous.api_box_builds.get()`:  `response` **Changed**\n* `continuous.api_box_builds.cancel()`:  `response` **Changed**\n* `continuous.api_box_builds.pause()`:  `response` **Changed**\n* `continuous.api_box_builds.resume()`:  `response` **Changed**\n* `continuous.cloud_box_snapshots.list()`:  `response.data[].status.enum(unavailable)` **Added**\n* `continuous.cloud_box_snapshots.get()`:  `response.status.enum(unavailable)` **Added**\n* `continuous.cloud_box_snapshots.update()`:  `response.status.enum(unavailable)` **Added**\n* `continuous.cloud_boxes.save()`:  `response.status.enum(unavailable)` **Added**\n* `continuous.credentials.create()`:  `request.oauth` **Changed**\n* `continuous.credentials.update()`:  `request.oauth` **Changed**\n* `continuous.mcp_box_builds.list()`:  `response.data[]` **Changed**\n* `continuous.mcp_box_builds.create()`: \n  *  `request` **Changed**\n  *  `response` **Changed**\n* `continuous.mcp_box_builds.get()`:  `response` **Changed**\n* `continuous.mcp_box_builds.cancel()`:  `response` **Changed**\n* `continuous.mcp_box_builds.pause()`:  `response` **Changed**\n* `continuous.mcp_box_builds.resume()`:  `response` **Changed**\n* `continuous.web_box_builds.list()`:  `response.data[]` **Changed**\n* `continuous.web_box_builds.create()`: \n  *  `request` **Changed**\n  *  `response` **Changed**\n* `continuous.web_box_builds.get()`:  `response` **Changed**\n* `continuous.web_box_builds.cancel()`:  `response` **Changed**\n* `continuous.web_box_builds.pause()`:  `response` **Changed**\n* `continuous.web_box_builds.resume()`:  `response` **Changed**\n"
+releaseNotes: |
+  ## Python SDK Changes:
+  * `continuous.credentials.delete()`:  `error.status[403]` **Removed** (Breaking ⚠️)
+  * `continuous.credentials.get()`:  `error.status[403]` **Removed** (Breaking ⚠️)
+  * `continuous.credentials.update()`:  `error.status[403]` **Removed** (Breaking ⚠️)
