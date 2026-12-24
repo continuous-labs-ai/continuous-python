@@ -22,13 +22,21 @@ CloudBoxSnapshotStatus = Union[
     Literal[
         "ready",
         "unavailable",
+        "coming_soon",
     ],
     UnrecognizedStr,
 ]
-r"""ready: Cloud Boxes can start from it. unavailable: a newer revision replaced this catalog Snapshot; Cloud Boxes started from it still name it in snapshot_id, but new ones cannot start from it. Lists return ready Snapshots only."""
+r"""ready: Cloud Boxes can start from it. unavailable: a newer revision replaced this catalog Snapshot; Cloud Boxes started from it still name it in snapshot_id, but new ones cannot start from it. coming_soon: a catalog Snapshot of a cloud that is not available yet; no Cloud Box can start from it. Lists return ready Snapshots unless status asks for coming_soon."""
 
 
-CloudBoxSnapshotType = Union[Literal["aws",], UnrecognizedStr]
+CloudBoxSnapshotType = Union[
+    Literal[
+        "aws",
+        "gcp",
+        "azure",
+    ],
+    UnrecognizedStr,
+]
 r"""The cloud the Snapshot emulates. Cloud Boxes take their Snapshot's type."""
 
 
@@ -46,7 +54,7 @@ class CloudBoxSnapshotTypedDict(TypedDict):
     source_box_id: Nullable[str]
     r"""The Cloud Box the Snapshot was saved from, which it keeps after that Cloud Box is deleted, or null for the catalog."""
     status: CloudBoxSnapshotStatus
-    r"""ready: Cloud Boxes can start from it. unavailable: a newer revision replaced this catalog Snapshot; Cloud Boxes started from it still name it in snapshot_id, but new ones cannot start from it. Lists return ready Snapshots only."""
+    r"""ready: Cloud Boxes can start from it. unavailable: a newer revision replaced this catalog Snapshot; Cloud Boxes started from it still name it in snapshot_id, but new ones cannot start from it. coming_soon: a catalog Snapshot of a cloud that is not available yet; no Cloud Box can start from it. Lists return ready Snapshots unless status asks for coming_soon."""
     type: CloudBoxSnapshotType
     r"""The cloud the Snapshot emulates. Cloud Boxes take their Snapshot's type."""
 
@@ -71,7 +79,7 @@ class CloudBoxSnapshot(BaseModel):
     r"""The Cloud Box the Snapshot was saved from, which it keeps after that Cloud Box is deleted, or null for the catalog."""
 
     status: CloudBoxSnapshotStatus
-    r"""ready: Cloud Boxes can start from it. unavailable: a newer revision replaced this catalog Snapshot; Cloud Boxes started from it still name it in snapshot_id, but new ones cannot start from it. Lists return ready Snapshots only."""
+    r"""ready: Cloud Boxes can start from it. unavailable: a newer revision replaced this catalog Snapshot; Cloud Boxes started from it still name it in snapshot_id, but new ones cannot start from it. coming_soon: a catalog Snapshot of a cloud that is not available yet; no Cloud Box can start from it. Lists return ready Snapshots unless status asks for coming_soon."""
 
     type: CloudBoxSnapshotType
     r"""The cloud the Snapshot emulates. Cloud Boxes take their Snapshot's type."""
