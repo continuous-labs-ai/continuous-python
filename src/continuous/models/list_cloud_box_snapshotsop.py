@@ -33,6 +33,8 @@ class ListCloudBoxSnapshotsRequestTypedDict(TypedDict):
     r"""Page size. Values below 1 use 50. Values above 200 use 200."""
     cursor: NotRequired[str]
     r"""Opaque next_cursor value from a previous page."""
+    status: NotRequired[str]
+    r"""coming_soon lists the catalog's Snapshots of clouds that are not available yet. Without it, or with any other value, the list is of ready Snapshots."""
 
 
 class ListCloudBoxSnapshotsRequest(BaseModel):
@@ -66,10 +68,16 @@ class ListCloudBoxSnapshotsRequest(BaseModel):
     ] = None
     r"""Opaque next_cursor value from a previous page."""
 
+    status: Annotated[
+        Optional[str],
+        FieldMetadata(query=QueryParamMetadata(style="form", explode=False)),
+    ] = None
+    r"""coming_soon lists the catalog's Snapshots of clouds that are not available yet. Without it, or with any other value, the list is of ready Snapshots."""
+
     @model_serializer(mode="wrap")
     def serialize_model(self, handler):
         optional_fields = set(
-            ["source", "source_box_id", "metadata", "limit", "cursor"]
+            ["source", "source_box_id", "metadata", "limit", "cursor", "status"]
         )
         serialized = handler(self)
         m = {}

@@ -21,6 +21,7 @@ class CloudBoxSnapshots(BaseSDK):
         metadata: Optional[Mapping[str, str]] = None,
         limit: Optional[int] = 50,
         cursor: Optional[str] = None,
+        status: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -35,6 +36,7 @@ class CloudBoxSnapshots(BaseSDK):
         :param metadata: Only Snapshots whose metadata has each given key with the given value, for example metadata[team]=payments.
         :param limit: Page size. Values below 1 use 50. Values above 200 use 200.
         :param cursor: Opaque next_cursor value from a previous page.
+        :param status: coming_soon lists the catalog's Snapshots of clouds that are not available yet. Without it, or with any other value, the list is of ready Snapshots.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -56,6 +58,7 @@ class CloudBoxSnapshots(BaseSDK):
             metadata=utils.unmarshal(metadata, Optional[Dict[str, str]]),
             limit=limit,
             cursor=cursor,
+            status=status,
         )
 
         req = self._build_request(
@@ -122,6 +125,7 @@ class CloudBoxSnapshots(BaseSDK):
                 metadata=metadata,
                 limit=limit,
                 cursor=next_cursor,
+                status=status,
                 retries=retries,
                 server_url=server_url,
                 timeout_ms=timeout_ms,
@@ -163,6 +167,7 @@ class CloudBoxSnapshots(BaseSDK):
         metadata: Optional[Mapping[str, str]] = None,
         limit: Optional[int] = 50,
         cursor: Optional[str] = None,
+        status: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -177,6 +182,7 @@ class CloudBoxSnapshots(BaseSDK):
         :param metadata: Only Snapshots whose metadata has each given key with the given value, for example metadata[team]=payments.
         :param limit: Page size. Values below 1 use 50. Values above 200 use 200.
         :param cursor: Opaque next_cursor value from a previous page.
+        :param status: coming_soon lists the catalog's Snapshots of clouds that are not available yet. Without it, or with any other value, the list is of ready Snapshots.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -198,6 +204,7 @@ class CloudBoxSnapshots(BaseSDK):
             metadata=utils.unmarshal(metadata, Optional[Dict[str, str]]),
             limit=limit,
             cursor=cursor,
+            status=status,
         )
 
         req = self._build_request_async(
@@ -269,6 +276,7 @@ class CloudBoxSnapshots(BaseSDK):
                 metadata=metadata,
                 limit=limit,
                 cursor=next_cursor,
+                status=status,
                 retries=retries,
                 server_url=server_url,
                 timeout_ms=timeout_ms,

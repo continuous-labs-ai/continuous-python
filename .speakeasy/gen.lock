@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 6943685a-c58e-447d-864e-771144f9b720
 management:
-  docChecksum: 360d5e38ed6418981e30559c9302b84f
+  docChecksum: 94f83e669ad1a3f21f9fc8589bd68250
   docVersion: v1
   speakeasyVersion: 1.796.4
   generationVersion: 2.935.1
-  releaseVersion: 0.15.3
-  configChecksum: e8d09eddd9753ee39b555f6529738ecb
+  releaseVersion: 0.15.4
+  configChecksum: 58f91f1410033bedc7817f30d83d5a57
   repoURL: https://github.com/continuous-labs-ai/continuous-python.git
   installationURL: https://github.com/continuous-labs-ai/continuous-python.git
   published: true
 persistentEdits:
-  generation_id: 517cfb97-ddfd-4a26-9004-df78f72dfec1
-  pristine_commit_hash: 9dde84e1c5440f898f1c2a31154e6a09f59f8753
-  pristine_tree_hash: e455702f4b7516952df25565c89fe55fb79fbc8e
+  generation_id: a7b2f12f-5335-44ea-9ba2-38fe5f34e9b7
+  pristine_commit_hash: 5cbc3804ad733f6060db9b2f5f6391db270e9f24
+  pristine_tree_hash: 2d8c93606f558892dc25fabb6467d388a3a00ba7
 features:
   python:
     additionalDependencies: 1.1.0
@@ -271,20 +271,20 @@ trackedFiles:
     pristine_git_object: 1ab1e2d8ddfb70c0193f2d00834a5d0dbed5a44b
   docs/models/cloudboxsnapshot.md:
     id: 9bcafdcae5f8
-    last_write_checksum: sha1:15787d68da1f28c1d0a7d95a3137e8183edcd399
-    pristine_git_object: ee1bb6d9be23c637f885b9711de908e5d36b2e92
+    last_write_checksum: sha1:ac4e8be499c116769274b61f4a04d95fc82f8700
+    pristine_git_object: fa1c2c7cf062d16d6717c3f631d381ac271b4553
   docs/models/cloudboxsnapshotsource.md:
     id: 19375a0e2eaa
     last_write_checksum: sha1:517b5af24a5a62f500d502dd42e0f1de72fb5093
     pristine_git_object: 0da9cd47a28ce5163f482306d70c26b4d0404900
   docs/models/cloudboxsnapshotstatus.md:
     id: 37a1df5ca2de
-    last_write_checksum: sha1:4f755ea9c629486b16651674d122f188fcb11855
-    pristine_git_object: 158ec843287ae31c3bcd52e169b9a4375a6af749
+    last_write_checksum: sha1:fdc29ef3b8a2129c6232aafe326ea35c03196c26
+    pristine_git_object: 4a46086b931a0416bed73a65589af70422b4dfad
   docs/models/cloudboxsnapshottype.md:
     id: 3bd54874dd05
-    last_write_checksum: sha1:410e71a75069f908f88a00047d8028429be13ad0
-    pristine_git_object: b1a2e4c458ea6aac81b91060936e70b83c4e6114
+    last_write_checksum: sha1:77d696022cfc88a277e4ec680ff3909607076cfc
+    pristine_git_object: f6219786e41b35faa09cb84c7f434196eb98f22f
   docs/models/cloudboxstatus.md:
     id: ccd5113f2fdf
     last_write_checksum: sha1:6fdd09c3fab26f0d2277ffcf738b365f4e0983aa
@@ -667,8 +667,8 @@ trackedFiles:
     pristine_git_object: 4f3347008fd73bffaab5d689da963df85b7dbc35
   docs/models/listcloudboxsnapshotsrequest.md:
     id: a69580d6c61a
-    last_write_checksum: sha1:9bf8a877fc2378abb3a965be80712211e4c17080
-    pristine_git_object: 019610fa423789073da0acd7b681f46f5a2c823e
+    last_write_checksum: sha1:4c742ec5a777b54b24a7952577e5ba985080f9b9
+    pristine_git_object: c54adc4a6ea0a941c62f4b920aaebd850bbaddd6
   docs/models/listcloudboxsnapshotsresponse.md:
     id: d7a6b95c7db2
     last_write_checksum: sha1:ef0c8d5f48eecad45d44dbca6d6dc8ff8bbc9d91
@@ -1111,8 +1111,8 @@ trackedFiles:
     pristine_git_object: eea06102c264f7100ebfb9c3b776600c32b0e687
   docs/sdks/cloudboxsnapshots/README.md:
     id: a3a67987ed18
-    last_write_checksum: sha1:4e3e9010088cb449cb5d643824ff2b00763a5139
-    pristine_git_object: cecea9f2476abe1be3327c3aefa72a1080ed4730
+    last_write_checksum: sha1:0ccdb428e51382f03b66fbf08fbe49c927115fc9
+    pristine_git_object: ab51215b4c7a401b690d6046ae865489ba6f8a82
   docs/sdks/credentials/README.md:
     id: fb7e49751327
     last_write_checksum: sha1:d8db9b18484409e04fdc283540d2c940e45c8995
@@ -1151,8 +1151,8 @@ trackedFiles:
     pristine_git_object: 6c6940ebee1e3ec5623b2b904ce5be8e9a1f8aa1
   pyproject.toml:
     id: 5d07e7d72637
-    last_write_checksum: sha1:632c28ef36106343baff6120f577db45cf2d7ba2
-    pristine_git_object: 2175ac4c8fd0bbdcc2c4d73e2302da9049d30cf3
+    last_write_checksum: sha1:8e8d43685b24be3a2892135218c9e99524171518
+    pristine_git_object: 19a24569cbf747b2c00eed58422f6f3906dd7ba1
   scripts/prepare_readme.py:
     id: e0c5957a6035
     last_write_checksum: sha1:9340406eac785ac94864007bd24fce0a7e1bc32c
@@ -1179,8 +1179,8 @@ trackedFiles:
     pristine_git_object: b69410a276bda6430c0077b7c065cceda3278699
   src/continuous/_version.py:
     id: 17542278a0df
-    last_write_checksum: sha1:c855dd95646ba70e5edeba45bfdb4c4a9a6d2b34
-    pristine_git_object: a6d4a86c9f9593b625db5ef3206eae8eb9642fbb
+    last_write_checksum: sha1:3313b4eaddedba6e5c0d8b37fb173f7eacbe00f2
+    pristine_git_object: f0a73e23eeb567f618e578ad9755ac584010e414
   src/continuous/api_box_builds.py:
     id: 2ba78e2c538a
     last_write_checksum: sha1:3bbabaab58b9cb6f4f7342b55e30443e8b597dd1
@@ -1199,8 +1199,8 @@ trackedFiles:
     pristine_git_object: 0de1883ef4d6fd595fcfd9a606d67d6ad1996463
   src/continuous/cloud_box_snapshots.py:
     id: 3b24d877e4af
-    last_write_checksum: sha1:c82596532cc4a7d73f73c512bd05b216f855b694
-    pristine_git_object: ee1d40c0ffb68c6137865a8fe2d0cf84ea497325
+    last_write_checksum: sha1:09b5741629858d9c70b4b3371c29a6d2ab719716
+    pristine_git_object: 8741dbaa1b813a355ea764271b11c63075d47bf9
   src/continuous/cloud_boxes.py:
     id: b9dfbc5676fe
     last_write_checksum: sha1:29df21ca408a7850a7e01686b241e91cd0fcb1ae
@@ -1391,8 +1391,8 @@ trackedFiles:
     pristine_git_object: dc3371c46658588914ce05dd35a11838a243460c
   src/continuous/models/cloudboxsnapshot.py:
     id: 04adb3cc19c0
-    last_write_checksum: sha1:7b4f2ce629fadc1b5d2c1e3039011039274017c1
-    pristine_git_object: 2ece69314832f31ac0a4f1060bcf079e52fae119
+    last_write_checksum: sha1:c9eef0f072b1b544f3a1c39e9a3090cef32212d2
+    pristine_git_object: 31c6ce2634a87575b2216896bdedafb88e86d57d
   src/continuous/models/cloudboxsummary.py:
     id: b08527550497
     last_write_checksum: sha1:a6e6565fd420f1faddcb12a1f4de58d256692a3d
@@ -1647,8 +1647,8 @@ trackedFiles:
     pristine_git_object: a96e32f87f409ea672b637d12af11bb8678f431b
   src/continuous/models/list_cloud_box_snapshotsop.py:
     id: d0ec5138a60a
-    last_write_checksum: sha1:48857832ae4adfd7d4ef7387e07c7fbde3b48e20
-    pristine_git_object: db961c3cbc172d9cadeac558dd7dba83fafea2d4
+    last_write_checksum: sha1:581b9f82f647b800307e8cc95c8289853347a6cb
+    pristine_git_object: f6a5f16ab4e3011a77425b136147622d5a2315db
   src/continuous/models/list_cloud_boxesop.py:
     id: 723c2097a3bf
     last_write_checksum: sha1:7eb3626d3058ecd7b24e7d836c2ab0b25a310b19
@@ -5587,4 +5587,4 @@ examples:
         "500":
           application/problem+json: {"code": "<value>", "detail": "<value>"}
 examplesVersion: 1.0.2
-releaseNotes: "## Python SDK Changes:\n* `continuous.api_box_builds.list()`:  `response.data[].progress.model` **Changed** (Breaking ⚠️)\n* `continuous.api_box_builds.create()`: \n  *  `request` **Changed** (Breaking ⚠️)\n  *  `response.progress.model` **Changed** (Breaking ⚠️)\n* `continuous.api_box_builds.get()`:  `response.progress.model` **Changed** (Breaking ⚠️)\n* `continuous.api_box_builds.cancel()`:  `response.progress.model` **Changed** (Breaking ⚠️)\n* `continuous.api_box_builds.pause()`:  `response.progress.model` **Changed** (Breaking ⚠️)\n* `continuous.api_box_builds.resume()`:  `response.progress.model` **Changed** (Breaking ⚠️)\n* `continuous.mcp_box_builds.list()`:  `response.data[].progress.model` **Changed** (Breaking ⚠️)\n* `continuous.mcp_box_builds.create()`: \n  *  `request` **Changed** (Breaking ⚠️)\n  *  `response.progress.model` **Changed** (Breaking ⚠️)\n* `continuous.mcp_box_builds.get()`:  `response.progress.model` **Changed** (Breaking ⚠️)\n* `continuous.mcp_box_builds.cancel()`:  `response.progress.model` **Changed** (Breaking ⚠️)\n* `continuous.mcp_box_builds.pause()`:  `response.progress.model` **Changed** (Breaking ⚠️)\n* `continuous.mcp_box_builds.resume()`:  `response.progress.model` **Changed** (Breaking ⚠️)\n* `continuous.web_box_builds.list()`:  `response.data[].progress.model` **Changed** (Breaking ⚠️)\n* `continuous.web_box_builds.create()`: \n  *  `request` **Changed** (Breaking ⚠️)\n  *  `response.progress.model` **Changed** (Breaking ⚠️)\n* `continuous.web_box_builds.get()`:  `response.progress.model` **Changed** (Breaking ⚠️)\n* `continuous.web_box_builds.cancel()`:  `response.progress.model` **Changed** (Breaking ⚠️)\n* `continuous.web_box_builds.pause()`:  `response.progress.model` **Changed** (Breaking ⚠️)\n* `continuous.web_box_builds.resume()`:  `response.progress.model` **Changed** (Breaking ⚠️)\n"
+releaseNotes: "## Python SDK Changes:\n* `continuous.cloud_box_snapshots.list()`: \n  *  `request.status` **Added**\n  *  `response.data[]` **Changed**\n* `continuous.cloud_box_snapshots.get()`:  `response` **Changed**\n* `continuous.cloud_box_snapshots.update()`:  `response` **Changed**\n* `continuous.cloud_boxes.save()`:  `response` **Changed**\n"
