@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 6943685a-c58e-447d-864e-771144f9b720
 management:
-  docChecksum: 94f83e669ad1a3f21f9fc8589bd68250
+  docChecksum: 6f5a43eacf3605bdb5b42174bda59eeb
   docVersion: v1
   speakeasyVersion: 1.796.4
   generationVersion: 2.935.1
-  releaseVersion: 0.15.4
-  configChecksum: 58f91f1410033bedc7817f30d83d5a57
+  releaseVersion: 0.15.5
+  configChecksum: d37e93878ef21748f708c52fa3ec8ded
   repoURL: https://github.com/continuous-labs-ai/continuous-python.git
   installationURL: https://github.com/continuous-labs-ai/continuous-python.git
   published: true
 persistentEdits:
-  generation_id: a7b2f12f-5335-44ea-9ba2-38fe5f34e9b7
-  pristine_commit_hash: 5cbc3804ad733f6060db9b2f5f6391db270e9f24
-  pristine_tree_hash: 2d8c93606f558892dc25fabb6467d388a3a00ba7
+  generation_id: 1ea12cfd-599d-4c10-9d68-63e4eb02a6c6
+  pristine_commit_hash: 3e3307ad35cc80f70238b3cbc3c9bc8d9c4cf08a
+  pristine_tree_hash: f55d886cb67f9763093560c74040eb96fe9b77d3
 features:
   python:
     additionalDependencies: 1.1.0
@@ -1107,8 +1107,8 @@ trackedFiles:
     pristine_git_object: 8bad6fd1939895e54ae609480aa5b9474cc14c86
   docs/sdks/cloudboxes/README.md:
     id: e0ad34446e8d
-    last_write_checksum: sha1:0cc74fcd605aeb7df6d4c8590a937c15d3901a49
-    pristine_git_object: eea06102c264f7100ebfb9c3b776600c32b0e687
+    last_write_checksum: sha1:a0cc3810f49c4f11752eea14a862204af2ad5006
+    pristine_git_object: 9bf2fec79dcecc15574dc68961c87ba29752620b
   docs/sdks/cloudboxsnapshots/README.md:
     id: a3a67987ed18
     last_write_checksum: sha1:0ccdb428e51382f03b66fbf08fbe49c927115fc9
@@ -1151,8 +1151,8 @@ trackedFiles:
     pristine_git_object: 6c6940ebee1e3ec5623b2b904ce5be8e9a1f8aa1
   pyproject.toml:
     id: 5d07e7d72637
-    last_write_checksum: sha1:8e8d43685b24be3a2892135218c9e99524171518
-    pristine_git_object: 19a24569cbf747b2c00eed58422f6f3906dd7ba1
+    last_write_checksum: sha1:56446413b1f14931620b196d39e48a60d861a2fb
+    pristine_git_object: dcf8b0922bf385772e9c31d5536ae0cc7dc6b400
   scripts/prepare_readme.py:
     id: e0c5957a6035
     last_write_checksum: sha1:9340406eac785ac94864007bd24fce0a7e1bc32c
@@ -1179,8 +1179,8 @@ trackedFiles:
     pristine_git_object: b69410a276bda6430c0077b7c065cceda3278699
   src/continuous/_version.py:
     id: 17542278a0df
-    last_write_checksum: sha1:3313b4eaddedba6e5c0d8b37fb173f7eacbe00f2
-    pristine_git_object: f0a73e23eeb567f618e578ad9755ac584010e414
+    last_write_checksum: sha1:978f466e783512b5748c524aa5325bae01ec9cf2
+    pristine_git_object: 30634fd7ba5fb975b54356fd0c48d40b4a076c2d
   src/continuous/api_box_builds.py:
     id: 2ba78e2c538a
     last_write_checksum: sha1:3bbabaab58b9cb6f4f7342b55e30443e8b597dd1
@@ -1203,8 +1203,8 @@ trackedFiles:
     pristine_git_object: 8741dbaa1b813a355ea764271b11c63075d47bf9
   src/continuous/cloud_boxes.py:
     id: b9dfbc5676fe
-    last_write_checksum: sha1:29df21ca408a7850a7e01686b241e91cd0fcb1ae
-    pristine_git_object: c3ec04a8b21921e5d12b4c8e5589b0a6655e9b44
+    last_write_checksum: sha1:799c75c940b00142b97cb54360437b1f8599be0f
+    pristine_git_object: bf30543654c92fed5bdf852f97da441c06db787e
   src/continuous/credentials.py:
     id: 7dd4bfb79162
     last_write_checksum: sha1:a0ca196a5368d6002aa5f09098697b88a6326712
@@ -5587,4 +5587,8 @@ examples:
         "500":
           application/problem+json: {"code": "<value>", "detail": "<value>"}
 examplesVersion: 1.0.2
-releaseNotes: "## Python SDK Changes:\n* `continuous.cloud_box_snapshots.list()`: \n  *  `request.status` **Added**\n  *  `response.data[]` **Changed**\n* `continuous.cloud_box_snapshots.get()`:  `response` **Changed**\n* `continuous.cloud_box_snapshots.update()`:  `response` **Changed**\n* `continuous.cloud_boxes.save()`:  `response` **Changed**\n"
+releaseNotes: |
+  ## Python SDK Changes:
+  * `continuous.cloud_boxes.create()`:  `error.status[402]` **Added**
+  * `continuous.cloud_boxes.save()`:  `error.status[429]` **Added**
+  * `continuous.cloud_boxes.start()`:  `error.status[402]` **Added**
