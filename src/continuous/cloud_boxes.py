@@ -398,7 +398,7 @@ class CloudBoxes(BaseSDK):
             return unmarshal_json_response(models.CloudBox, http_res)
         if utils.match_response(
             http_res,
-            ["400", "401", "404", "408", "409", "413", "415", "429"],
+            ["400", "401", "402", "404", "408", "409", "413", "415", "429"],
             "application/problem+json",
         ):
             response_data = unmarshal_json_response(errors.APIErrorData, http_res)
@@ -513,7 +513,7 @@ class CloudBoxes(BaseSDK):
             return unmarshal_json_response(models.CloudBox, http_res)
         if utils.match_response(
             http_res,
-            ["400", "401", "404", "408", "409", "413", "415", "429"],
+            ["400", "401", "402", "404", "408", "409", "413", "415", "429"],
             "application/problem+json",
         ):
             response_data = unmarshal_json_response(errors.APIErrorData, http_res)
@@ -1529,7 +1529,7 @@ class CloudBoxes(BaseSDK):
             return unmarshal_json_response(models.CloudBoxSnapshot, http_res)
         if utils.match_response(
             http_res,
-            ["400", "401", "404", "408", "409", "413", "415"],
+            ["400", "401", "404", "408", "409", "413", "415", "429"],
             "application/problem+json",
         ):
             response_data = unmarshal_json_response(errors.APIErrorData, http_res)
@@ -1648,7 +1648,7 @@ class CloudBoxes(BaseSDK):
             return unmarshal_json_response(models.CloudBoxSnapshot, http_res)
         if utils.match_response(
             http_res,
-            ["400", "401", "404", "408", "409", "413", "415"],
+            ["400", "401", "404", "408", "409", "413", "415", "429"],
             "application/problem+json",
         ):
             response_data = unmarshal_json_response(errors.APIErrorData, http_res)
@@ -1748,7 +1748,7 @@ class CloudBoxes(BaseSDK):
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.CloudBox, http_res)
         if utils.match_response(
-            http_res, ["401", "404", "409", "429"], "application/problem+json"
+            http_res, ["401", "402", "404", "409", "429"], "application/problem+json"
         ):
             response_data = unmarshal_json_response(errors.APIErrorData, http_res)
             raise errors.APIError(response_data, http_res)
@@ -1847,7 +1847,7 @@ class CloudBoxes(BaseSDK):
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.CloudBox, http_res)
         if utils.match_response(
-            http_res, ["401", "404", "409", "429"], "application/problem+json"
+            http_res, ["401", "402", "404", "409", "429"], "application/problem+json"
         ):
             response_data = unmarshal_json_response(errors.APIErrorData, http_res)
             raise errors.APIError(response_data, http_res)
