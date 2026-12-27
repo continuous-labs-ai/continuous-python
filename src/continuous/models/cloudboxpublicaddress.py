@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 from continuous.types import BaseModel
+from typing import List
 from typing_extensions import TypedDict
 
 
@@ -10,8 +11,10 @@ class CloudBoxPublicAddressTypedDict(TypedDict):
     r"""Name of the internet-facing resource, such as a load balancer's, as the address's host carries it."""
     route: str
     r"""Name inside the Cloud Box the address reaches."""
+    sources: List[str]
+    r"""IPv4 CIDR blocks of the callers the address answers. 0.0.0.0/0 is anyone."""
     url: str
-    r"""Address anyone can call, as an internet-facing load balancer's."""
+    r"""Address the callers in sources can call, as an internet-facing load balancer's."""
 
 
 class CloudBoxPublicAddress(BaseModel):
@@ -21,5 +24,8 @@ class CloudBoxPublicAddress(BaseModel):
     route: str
     r"""Name inside the Cloud Box the address reaches."""
 
+    sources: List[str]
+    r"""IPv4 CIDR blocks of the callers the address answers. 0.0.0.0/0 is anyone."""
+
     url: str
-    r"""Address anyone can call, as an internet-facing load balancer's."""
+    r"""Address the callers in sources can call, as an internet-facing load balancer's."""
