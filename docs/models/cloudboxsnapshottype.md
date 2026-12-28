@@ -1,6 +1,6 @@
 # CloudBoxSnapshotType
 
-The cloud the Snapshot emulates. Cloud Boxes take their Snapshot's type.
+The cloud the Snapshot provides. Cloud Boxes take their Snapshot's type.
 
 ## Example Usage
 

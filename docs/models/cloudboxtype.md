@@ -1,6 +1,6 @@
 # CloudBoxType
 
-Cloud Box type: the cloud it emulates.
+Cloud Box type: the cloud it provides.
 
 ## Example Usage
 

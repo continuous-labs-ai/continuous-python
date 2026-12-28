@@ -20,6 +20,7 @@ if TYPE_CHECKING:
     from continuous.api_boxes import APIBoxes
     from continuous.cloud_box_snapshots import CloudBoxSnapshots
     from continuous.cloud_boxes import CloudBoxes
+    from continuous.connect import Connect
     from continuous.credentials import Credentials
     from continuous.mcp_box_builds import McpBoxBuilds
     from continuous.mcp_box_snapshots import McpBoxSnapshots
@@ -30,7 +31,7 @@ if TYPE_CHECKING:
 
 
 class Continuous(BaseSDK):
-    r"""Continuous API: Start API Boxes, Web Boxes, MCP Boxes and Cloud Boxes from Snapshots. Authenticate every request with an API key sent as a Bearer token."""
+    r"""Continuous API: Start API Boxes, Web Boxes, MCP Boxes and Cloud Boxes from Snapshots. Authenticate with an API key sent as a Bearer token; only the operations that connect an agent need none."""
 
     api_box_builds: "APIBoxBuilds"
     r"""Build API Box Snapshots from an OpenAPI, WSDL or GraphQL document. Pause, resume and cancel builds."""
@@ -41,7 +42,9 @@ class Continuous(BaseSDK):
     cloud_box_snapshots: "CloudBoxSnapshots"
     r"""Save a Cloud Box's state as a Cloud Box Snapshot, or use the catalog's. Cloud Boxes start from a ready Snapshot."""
     cloud_boxes: "CloudBoxes"
-    r"""Create Cloud Boxes from Cloud Box Snapshots. Each Cloud Box is an AWS-compatible environment with its own state, reached with standard AWS tools. Stop, start and delete them."""
+    r"""Create Cloud Boxes from Cloud Box Snapshots. Each Cloud Box is a cloud with its own state, reached with standard AWS tools. Stop, start and delete them."""
+    connect: "Connect"
+    r"""Let an agent get its own API key: it starts a request, a person allows it in the Continuous app, and the agent gets the key. These operations need no API key."""
     credentials: "Credentials"
     r"""Store connections to real systems: a base URL, the header that carries the credential, and its value. The API never returns a value."""
     mcp_box_builds: "McpBoxBuilds"
@@ -62,6 +65,7 @@ class Continuous(BaseSDK):
         "api_boxes": ("continuous.api_boxes", "APIBoxes"),
         "cloud_box_snapshots": ("continuous.cloud_box_snapshots", "CloudBoxSnapshots"),
         "cloud_boxes": ("continuous.cloud_boxes", "CloudBoxes"),
+        "connect": ("continuous.connect", "Connect"),
         "credentials": ("continuous.credentials", "Credentials"),
         "mcp_box_builds": ("continuous.mcp_box_builds", "McpBoxBuilds"),
         "mcp_box_snapshots": ("continuous.mcp_box_snapshots", "McpBoxSnapshots"),

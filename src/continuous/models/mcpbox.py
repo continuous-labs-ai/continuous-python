@@ -25,7 +25,7 @@ r"""starting while its runtime boots; running while it serves MCP; stopping whil
 
 class MCPBoxTypedDict(TypedDict):
     api_box_id: Nullable[str]
-    r"""The API Box it fronts, whose state its tools read and change, or null for a deleted MCP Box."""
+    r"""The API Box it is in front of, whose state its tools read and change, or null for a deleted MCP Box."""
     connection: Nullable[MCPBoxConnectionTypedDict]
     r"""How to reach the MCP Box."""
     created_at: datetime
@@ -36,7 +36,7 @@ class MCPBoxTypedDict(TypedDict):
     id: str
     r"""MCP Box ID."""
     last_active_at: datetime
-    r"""Time of the MCP Box's last data-plane activity."""
+    r"""When the MCP Box was last used or started."""
     metadata: Dict[str, str]
     r"""Customer metadata, empty when none."""
     name: str
@@ -51,7 +51,7 @@ class MCPBoxTypedDict(TypedDict):
 
 class MCPBox(BaseModel):
     api_box_id: Nullable[str]
-    r"""The API Box it fronts, whose state its tools read and change, or null for a deleted MCP Box."""
+    r"""The API Box it is in front of, whose state its tools read and change, or null for a deleted MCP Box."""
 
     connection: Nullable[MCPBoxConnection]
     r"""How to reach the MCP Box."""
@@ -68,7 +68,7 @@ class MCPBox(BaseModel):
     r"""MCP Box ID."""
 
     last_active_at: datetime
-    r"""Time of the MCP Box's last data-plane activity."""
+    r"""When the MCP Box was last used or started."""
 
     metadata: Dict[str, str]
     r"""Customer metadata, empty when none."""

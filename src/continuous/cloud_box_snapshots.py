@@ -31,6 +31,8 @@ class CloudBoxSnapshots(BaseSDK):
 
         Returns the Snapshots a Cloud Box can start from, the catalog's and the workspace's, newest first. A Snapshot appears once its save has finished.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param source: Only Snapshots with this source.
         :param source_box_id: Only the Snapshots saved from this Cloud Box.
         :param metadata: Only Snapshots whose metadata has each given key with the given value, for example metadata[team]=payments.
@@ -75,6 +77,7 @@ class CloudBoxSnapshots(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -177,6 +180,8 @@ class CloudBoxSnapshots(BaseSDK):
 
         Returns the Snapshots a Cloud Box can start from, the catalog's and the workspace's, newest first. A Snapshot appears once its save has finished.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param source: Only Snapshots with this source.
         :param source_box_id: Only the Snapshots saved from this Cloud Box.
         :param metadata: Only Snapshots whose metadata has each given key with the given value, for example metadata[team]=payments.
@@ -221,6 +226,7 @@ class CloudBoxSnapshots(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -323,6 +329,8 @@ class CloudBoxSnapshots(BaseSDK):
 
         Deletes a saved Snapshot. While a Cloud Box started from it exists, in any status, the response is 409 snapshot_in_use; delete those Cloud Boxes first. A catalog Snapshot cannot be deleted and returns 403 auth_forbidden.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param id: Snapshot ID.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -357,6 +365,7 @@ class CloudBoxSnapshots(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -422,6 +431,8 @@ class CloudBoxSnapshots(BaseSDK):
 
         Deletes a saved Snapshot. While a Cloud Box started from it exists, in any status, the response is 409 snapshot_in_use; delete those Cloud Boxes first. A catalog Snapshot cannot be deleted and returns 403 auth_forbidden.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param id: Snapshot ID.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -456,6 +467,7 @@ class CloudBoxSnapshots(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -521,6 +533,8 @@ class CloudBoxSnapshots(BaseSDK):
 
         Returns a Snapshot, including a replaced catalog revision that Cloud Boxes started from it still name in snapshot_id.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param id: Snapshot ID.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -555,6 +569,7 @@ class CloudBoxSnapshots(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -622,6 +637,8 @@ class CloudBoxSnapshots(BaseSDK):
 
         Returns a Snapshot, including a replaced catalog revision that Cloud Boxes started from it still name in snapshot_id.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param id: Snapshot ID.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -656,6 +673,7 @@ class CloudBoxSnapshots(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -725,6 +743,8 @@ class CloudBoxSnapshots(BaseSDK):
 
         Renames a saved Snapshot or replaces its metadata. Omitted fields keep their current values. A catalog Snapshot cannot be updated and returns 403 auth_forbidden.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param id: Snapshot ID.
         :param metadata: Replacement customer metadata, or null to clear it. A string to string map: up to 50 keys, keys up to 40 characters, values up to 500 characters, and 16 KiB in all.
         :param name: New name.
@@ -768,6 +788,7 @@ class CloudBoxSnapshots(BaseSDK):
                 request.body, False, False, "json", models.UpdateBoxSnapshotRequest
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -837,6 +858,8 @@ class CloudBoxSnapshots(BaseSDK):
 
         Renames a saved Snapshot or replaces its metadata. Omitted fields keep their current values. A catalog Snapshot cannot be updated and returns 403 auth_forbidden.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param id: Snapshot ID.
         :param metadata: Replacement customer metadata, or null to clear it. A string to string map: up to 50 keys, keys up to 40 characters, values up to 500 characters, and 16 KiB in all.
         :param name: New name.
@@ -880,6 +903,7 @@ class CloudBoxSnapshots(BaseSDK):
                 request.body, False, False, "json", models.UpdateBoxSnapshotRequest
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 

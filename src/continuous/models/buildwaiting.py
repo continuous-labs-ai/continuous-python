@@ -26,7 +26,7 @@ class BuildWaitingTypedDict(TypedDict):
     deadline: datetime
     r"""When the build fails unless it is resumed or canceled first."""
     detail: str
-    r"""Safe human-readable detail on the wait and what to do."""
+    r"""Human-readable detail on the wait and what to do."""
     type: BuildWaitingType
     r"""paused after a pause; live_credentials until the credentials credential_ids names are refreshed; live_rate_limit until the live system's rate limit resets; unavailable until a service the build could not reach is back; time_limit until a resume adds time with add_seconds."""
 
@@ -39,7 +39,7 @@ class BuildWaiting(BaseModel):
     r"""When the build fails unless it is resumed or canceled first."""
 
     detail: str
-    r"""Safe human-readable detail on the wait and what to do."""
+    r"""Human-readable detail on the wait and what to do."""
 
     type: BuildWaitingType
     r"""paused after a pause; live_credentials until the credentials credential_ids names are refreshed; live_rate_limit until the live system's rate limit resets; unavailable until a service the build could not reach is back; time_limit until a resume adds time with add_seconds."""

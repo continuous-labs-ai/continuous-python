@@ -31,6 +31,8 @@ class McpBoxes(BaseSDK):
 
         Returns the workspace's MCP Boxes, newest first, without their connections. Results can be filtered by status, Snapshot and metadata. With deleted=true, it returns the MCP Boxes deleted in the last 14 days instead, each with the status deleted.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param status: Only MCP Boxes with this status.
         :param snapshot_id: Only MCP Boxes that serve this Snapshot.
         :param metadata: Only MCP Boxes whose metadata has each given key with the given value, for example metadata[team]=payments.
@@ -75,6 +77,7 @@ class McpBoxes(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -175,6 +178,8 @@ class McpBoxes(BaseSDK):
 
         Returns the workspace's MCP Boxes, newest first, without their connections. Results can be filtered by status, Snapshot and metadata. With deleted=true, it returns the MCP Boxes deleted in the last 14 days instead, each with the status deleted.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param status: Only MCP Boxes with this status.
         :param snapshot_id: Only MCP Boxes that serve this Snapshot.
         :param metadata: Only MCP Boxes whose metadata has each given key with the given value, for example metadata[team]=payments.
@@ -219,6 +224,7 @@ class McpBoxes(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -321,6 +327,8 @@ class McpBoxes(BaseSDK):
 
         Creates an MCP Box that serves an MCP Box Snapshot's tools over MCP in front of an API Box, and returns it running, with its connection. The API Box must be in the workspace and started from the API Box Snapshot the MCP Box Snapshot was built against. Send MCP requests to the connection's endpoint followed by /mcp, with its token in X-Continuous-Token. The MCP Box keeps no state: its tools read and change the API Box, and a tool call while the API Box is stopped returns the API Box's refusal as a tool error. An MCP Box that fails to start returns 500 box_start_failed and is deleted. One that is still starting after about 60 seconds returns 409 box_starting and keeps starting; send the request again with the same Idempotency-Key to wait for it.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param api_box_id: An API Box of the workspace, started from the API Box Snapshot the MCP Box Snapshot was built against.
         :param snapshot_id: A ready MCP Box Snapshot of the workspace or the catalog.
         :param idempotency_key: Optional key for retrying this create safely. A retry with the same key and request returns the same MCP Box. The same key with a different request returns 409 idempotency_conflict.
@@ -368,6 +376,7 @@ class McpBoxes(BaseSDK):
                 request.body, False, False, "json", models.CreateMCPBoxRequest
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -439,6 +448,8 @@ class McpBoxes(BaseSDK):
 
         Creates an MCP Box that serves an MCP Box Snapshot's tools over MCP in front of an API Box, and returns it running, with its connection. The API Box must be in the workspace and started from the API Box Snapshot the MCP Box Snapshot was built against. Send MCP requests to the connection's endpoint followed by /mcp, with its token in X-Continuous-Token. The MCP Box keeps no state: its tools read and change the API Box, and a tool call while the API Box is stopped returns the API Box's refusal as a tool error. An MCP Box that fails to start returns 500 box_start_failed and is deleted. One that is still starting after about 60 seconds returns 409 box_starting and keeps starting; send the request again with the same Idempotency-Key to wait for it.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param api_box_id: An API Box of the workspace, started from the API Box Snapshot the MCP Box Snapshot was built against.
         :param snapshot_id: A ready MCP Box Snapshot of the workspace or the catalog.
         :param idempotency_key: Optional key for retrying this create safely. A retry with the same key and request returns the same MCP Box. The same key with a different request returns 409 idempotency_conflict.
@@ -486,6 +497,7 @@ class McpBoxes(BaseSDK):
                 request.body, False, False, "json", models.CreateMCPBoxRequest
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -553,6 +565,8 @@ class McpBoxes(BaseSDK):
 
         Deletes an MCP Box, running or stopped. Its API Box stays. Its runtime is released after the response.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param id: MCP Box ID.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -587,6 +601,7 @@ class McpBoxes(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -650,6 +665,8 @@ class McpBoxes(BaseSDK):
 
         Deletes an MCP Box, running or stopped. Its API Box stays. Its runtime is released after the response.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param id: MCP Box ID.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -684,6 +701,7 @@ class McpBoxes(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -747,6 +765,8 @@ class McpBoxes(BaseSDK):
 
         Returns an MCP Box with its connection, whether it is running or stopped. Requests reach it only while it is running.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param id: MCP Box ID.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -781,6 +801,7 @@ class McpBoxes(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -848,6 +869,8 @@ class McpBoxes(BaseSDK):
 
         Returns an MCP Box with its connection, whether it is running or stopped. Requests reach it only while it is running.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param id: MCP Box ID.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -882,6 +905,7 @@ class McpBoxes(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -951,6 +975,8 @@ class McpBoxes(BaseSDK):
 
         Renames an MCP Box or replaces its metadata, and returns it with its connection. Omitted fields keep their current values.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param id: MCP Box ID.
         :param metadata: Replacement customer metadata, or null to clear it. A string to string map: up to 50 keys, keys up to 40 characters, values up to 500 characters, and 16 KiB in all.
         :param name: New name.
@@ -994,6 +1020,7 @@ class McpBoxes(BaseSDK):
                 request.body, False, False, "json", models.UpdateMCPBoxRequest
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -1063,6 +1090,8 @@ class McpBoxes(BaseSDK):
 
         Renames an MCP Box or replaces its metadata, and returns it with its connection. Omitted fields keep their current values.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param id: MCP Box ID.
         :param metadata: Replacement customer metadata, or null to clear it. A string to string map: up to 50 keys, keys up to 40 characters, values up to 500 characters, and 16 KiB in all.
         :param name: New name.
@@ -1106,6 +1135,7 @@ class McpBoxes(BaseSDK):
                 request.body, False, False, "json", models.UpdateMCPBoxRequest
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -1174,7 +1204,9 @@ class McpBoxes(BaseSDK):
     ) -> models.MCPBoxSnapshot:
         r"""Save MCP Box as Snapshot
 
-        Saves a running MCP Box, and its state when the save starts, as an MCP Box Snapshot, and returns the Snapshot once it is ready. The MCP Box keeps running and serving while its state freezes, and a paused one is woken. It saves the API Box it fronts too, both ready or neither: the Snapshot's api_box_snapshot_id names the API Box Snapshot of the API Box's state, and that API Box must be running. A save that fails returns 500 save_failed, and one whose state is over the 1 GiB state limit 413 state_too_large; to save again, send a new Idempotency-Key, because the same key keeps returning that failure. A starting MCP Box returns 409 box_starting, and a stopping or stopped one 409 box_stopped. While another save freezes its state, it returns 409 save_in_progress. A save still running after about 60 seconds returns 409 save_in_progress and keeps running; send the request again with the same Idempotency-Key to wait for it.
+        Saves a running MCP Box, and its state when the save starts, as an MCP Box Snapshot, and returns the Snapshot once it is ready. The MCP Box keeps running and serving while its state freezes, and a paused one is woken. It saves the API Box it is in front of too, both ready or neither: the Snapshot's api_box_snapshot_id names the API Box Snapshot of the API Box's state, and that API Box must be running. A save that fails returns 500 save_failed, and one whose state is over the 1 GiB state limit 413 state_too_large; to save again, send a new Idempotency-Key, because the same key keeps returning that failure. A starting MCP Box returns 409 box_starting, and a stopping or stopped one 409 box_stopped. While another save freezes its state, it returns 409 save_in_progress. A save still running after about 60 seconds returns 409 save_in_progress and keeps running; send the request again with the same Idempotency-Key to wait for it.
+
+        If set, this operation will use `api_key` from the global security.
 
         :param id: ID of the Box to save.
         :param idempotency_key: Optional key for retrying this save safely. A retry with the same key and request waits for and returns the Snapshot the first save made. The same key with a different request returns 409 idempotency_conflict.
@@ -1225,6 +1257,7 @@ class McpBoxes(BaseSDK):
                 Optional[models.SaveBoxRequest],
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -1293,7 +1326,9 @@ class McpBoxes(BaseSDK):
     ) -> models.MCPBoxSnapshot:
         r"""Save MCP Box as Snapshot
 
-        Saves a running MCP Box, and its state when the save starts, as an MCP Box Snapshot, and returns the Snapshot once it is ready. The MCP Box keeps running and serving while its state freezes, and a paused one is woken. It saves the API Box it fronts too, both ready or neither: the Snapshot's api_box_snapshot_id names the API Box Snapshot of the API Box's state, and that API Box must be running. A save that fails returns 500 save_failed, and one whose state is over the 1 GiB state limit 413 state_too_large; to save again, send a new Idempotency-Key, because the same key keeps returning that failure. A starting MCP Box returns 409 box_starting, and a stopping or stopped one 409 box_stopped. While another save freezes its state, it returns 409 save_in_progress. A save still running after about 60 seconds returns 409 save_in_progress and keeps running; send the request again with the same Idempotency-Key to wait for it.
+        Saves a running MCP Box, and its state when the save starts, as an MCP Box Snapshot, and returns the Snapshot once it is ready. The MCP Box keeps running and serving while its state freezes, and a paused one is woken. It saves the API Box it is in front of too, both ready or neither: the Snapshot's api_box_snapshot_id names the API Box Snapshot of the API Box's state, and that API Box must be running. A save that fails returns 500 save_failed, and one whose state is over the 1 GiB state limit 413 state_too_large; to save again, send a new Idempotency-Key, because the same key keeps returning that failure. A starting MCP Box returns 409 box_starting, and a stopping or stopped one 409 box_stopped. While another save freezes its state, it returns 409 save_in_progress. A save still running after about 60 seconds returns 409 save_in_progress and keeps running; send the request again with the same Idempotency-Key to wait for it.
+
+        If set, this operation will use `api_key` from the global security.
 
         :param id: ID of the Box to save.
         :param idempotency_key: Optional key for retrying this save safely. A retry with the same key and request waits for and returns the Snapshot the first save made. The same key with a different request returns 409 idempotency_conflict.
@@ -1344,6 +1379,7 @@ class McpBoxes(BaseSDK):
                 Optional[models.SaveBoxRequest],
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -1411,6 +1447,8 @@ class McpBoxes(BaseSDK):
 
         Starts a stopped MCP Box in front of its API Box, and returns it running, with its connection. Its token stays the same. A stopped API Box starts too, and the response waits until both run. A running or starting MCP Box is returned once it runs and its API Box is not starting; one whose API Box is stopped after it failed to start returns 500 box_start_failed. A stopping MCP Box, or one whose API Box is stopping, returns 409 box_stopping, and one whose API Box was deleted 409 api_box_gone. An MCP Box, or an API Box it started, that fails to start returns 500 box_start_failed and is stopped again. One that is still starting after about 60 seconds, or whose API Box is, returns 409 box_starting; send the request again to wait for it.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param id: MCP Box ID.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -1445,6 +1483,7 @@ class McpBoxes(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -1510,6 +1549,8 @@ class McpBoxes(BaseSDK):
 
         Starts a stopped MCP Box in front of its API Box, and returns it running, with its connection. Its token stays the same. A stopped API Box starts too, and the response waits until both run. A running or starting MCP Box is returned once it runs and its API Box is not starting; one whose API Box is stopped after it failed to start returns 500 box_start_failed. A stopping MCP Box, or one whose API Box is stopping, returns 409 box_stopping, and one whose API Box was deleted 409 api_box_gone. An MCP Box, or an API Box it started, that fails to start returns 500 box_start_failed and is stopped again. One that is still starting after about 60 seconds, or whose API Box is, returns 409 box_starting; send the request again to wait for it.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param id: MCP Box ID.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -1544,6 +1585,7 @@ class McpBoxes(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -1609,6 +1651,8 @@ class McpBoxes(BaseSDK):
 
         Stops a running MCP Box and returns it stopped, with its connection: its runtime is released, and its token stays for the next start. A stopped or stopping MCP Box is returned once it is stopped. Its API Box stops too, which saves its state, unless another Web Box or MCP Box in front of it is starting or running; the response then waits until the API Box is stopped. A starting MCP Box returns 409 box_starting. One that is still stopping after about 60 seconds, or whose API Box is, returns 409 box_stopping; send the request again to wait for it.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param id: MCP Box ID.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -1643,6 +1687,7 @@ class McpBoxes(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -1708,6 +1753,8 @@ class McpBoxes(BaseSDK):
 
         Stops a running MCP Box and returns it stopped, with its connection: its runtime is released, and its token stays for the next start. A stopped or stopping MCP Box is returned once it is stopped. Its API Box stops too, which saves its state, unless another Web Box or MCP Box in front of it is starting or running; the response then waits until the API Box is stopped. A starting MCP Box returns 409 box_starting. One that is still stopping after about 60 seconds, or whose API Box is, returns 409 box_stopping; send the request again to wait for it.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param id: MCP Box ID.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -1742,6 +1789,7 @@ class McpBoxes(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 

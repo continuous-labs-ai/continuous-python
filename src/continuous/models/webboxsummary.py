@@ -24,7 +24,7 @@ r"""starting while its runtime boots; running while it serves its app; stopping 
 
 class WebBoxSummaryTypedDict(TypedDict):
     api_box_id: Nullable[str]
-    r"""The API Box it fronts, which owns its state and runtime and serves the same data over the API. Null for a Web Box with a runtime of its own, and for a deleted Web Box. While that API Box is stopped, the Web Box's URL answers 409."""
+    r"""The API Box it is in front of, which owns its state and runtime and serves the same data over the API. Null for a Web Box with a runtime of its own, and for a deleted Web Box. While that API Box is stopped, the Web Box's URL answers 409."""
     created_at: datetime
     r"""Web Box creation time."""
     deleted_at: Nullable[datetime]
@@ -35,7 +35,7 @@ class WebBoxSummaryTypedDict(TypedDict):
     include_sample_data: bool
     r"""Whether the Web Box started with the Snapshot's sample data."""
     last_active_at: datetime
-    r"""Time of the Web Box's last data-plane activity."""
+    r"""When the Web Box was last used or started."""
     metadata: Dict[str, str]
     r"""Customer metadata, empty when none."""
     name: str
@@ -50,7 +50,7 @@ class WebBoxSummaryTypedDict(TypedDict):
 
 class WebBoxSummary(BaseModel):
     api_box_id: Nullable[str]
-    r"""The API Box it fronts, which owns its state and runtime and serves the same data over the API. Null for a Web Box with a runtime of its own, and for a deleted Web Box. While that API Box is stopped, the Web Box's URL answers 409."""
+    r"""The API Box it is in front of, which owns its state and runtime and serves the same data over the API. Null for a Web Box with a runtime of its own, and for a deleted Web Box. While that API Box is stopped, the Web Box's URL answers 409."""
 
     created_at: datetime
     r"""Web Box creation time."""
@@ -67,7 +67,7 @@ class WebBoxSummary(BaseModel):
     r"""Whether the Web Box started with the Snapshot's sample data."""
 
     last_active_at: datetime
-    r"""Time of the Web Box's last data-plane activity."""
+    r"""When the Web Box was last used or started."""
 
     metadata: Dict[str, str]
     r"""Customer metadata, empty when none."""

@@ -30,6 +30,8 @@ class APIBoxSnapshots(BaseSDK):
 
         Returns the workspace's API Box Snapshots and the catalog's, newest first. Results can be filtered by source, by the Box a Snapshot was saved from, and by metadata.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param source: Only Snapshots with this source.
         :param source_box_id: Only the Snapshots saved from this Box.
         :param metadata: Only Snapshots whose metadata has each given key with the given value, for example metadata[team]=payments.
@@ -72,6 +74,7 @@ class APIBoxSnapshots(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -172,6 +175,8 @@ class APIBoxSnapshots(BaseSDK):
 
         Returns the workspace's API Box Snapshots and the catalog's, newest first. Results can be filtered by source, by the Box a Snapshot was saved from, and by metadata.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param source: Only Snapshots with this source.
         :param source_box_id: Only the Snapshots saved from this Box.
         :param metadata: Only Snapshots whose metadata has each given key with the given value, for example metadata[team]=payments.
@@ -214,6 +219,7 @@ class APIBoxSnapshots(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -315,6 +321,8 @@ class APIBoxSnapshots(BaseSDK):
 
         Deletes an API Box Snapshot. One that API Boxes started from returns 409 snapshot_in_use; delete those API Boxes first. One that Web Box or MCP Box Snapshots are built on returns 409 snapshot_has_children; delete those Snapshots first. Builds on it that failed or were canceled are deleted with it. While a build that starts from it runs, it returns 409 snapshot_build_running; retry after the build ends. Catalog Snapshots cannot be deleted.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param id: Snapshot ID.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -349,6 +357,7 @@ class APIBoxSnapshots(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -414,6 +423,8 @@ class APIBoxSnapshots(BaseSDK):
 
         Deletes an API Box Snapshot. One that API Boxes started from returns 409 snapshot_in_use; delete those API Boxes first. One that Web Box or MCP Box Snapshots are built on returns 409 snapshot_has_children; delete those Snapshots first. Builds on it that failed or were canceled are deleted with it. While a build that starts from it runs, it returns 409 snapshot_build_running; retry after the build ends. Catalog Snapshots cannot be deleted.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param id: Snapshot ID.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -448,6 +459,7 @@ class APIBoxSnapshots(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -513,6 +525,8 @@ class APIBoxSnapshots(BaseSDK):
 
         Returns an API Box Snapshot of the workspace or the catalog.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param id: Snapshot ID.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -547,6 +561,7 @@ class APIBoxSnapshots(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -614,6 +629,8 @@ class APIBoxSnapshots(BaseSDK):
 
         Returns an API Box Snapshot of the workspace or the catalog.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param id: Snapshot ID.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -648,6 +665,7 @@ class APIBoxSnapshots(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -717,6 +735,8 @@ class APIBoxSnapshots(BaseSDK):
 
         Renames an API Box Snapshot or replaces its metadata. Omitted fields keep their current values. What the Snapshot serves does not change. Catalog Snapshots cannot be updated.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param id: Snapshot ID.
         :param metadata: Replacement customer metadata, or null to clear it. A string to string map: up to 50 keys, keys up to 40 characters, values up to 500 characters, and 16 KiB in all.
         :param name: New name.
@@ -760,6 +780,7 @@ class APIBoxSnapshots(BaseSDK):
                 request.body, False, False, "json", models.UpdateBoxSnapshotRequest
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -829,6 +850,8 @@ class APIBoxSnapshots(BaseSDK):
 
         Renames an API Box Snapshot or replaces its metadata. Omitted fields keep their current values. What the Snapshot serves does not change. Catalog Snapshots cannot be updated.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param id: Snapshot ID.
         :param metadata: Replacement customer metadata, or null to clear it. A string to string map: up to 50 keys, keys up to 40 characters, values up to 500 characters, and 16 KiB in all.
         :param name: New name.
@@ -872,6 +895,7 @@ class APIBoxSnapshots(BaseSDK):
                 request.body, False, False, "json", models.UpdateBoxSnapshotRequest
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -942,6 +966,8 @@ class APIBoxSnapshots(BaseSDK):
 
         Copies an API Box Snapshot of the caller's workspace into another workspace of its organization, and returns the copy, which is ready. The copy has a new ID and serves what the source serves, with its documents and saved state; the source does not change. The copy records no credentials, because they belong to the source workspace, and no parent Snapshot or build. An API key may clone into any other workspace of its organization, and a signed-in user into another workspace where they are an admin, as they must be in the source workspace; another workspace returns 403 auth_forbidden, and a target workspace that does not exist 404 workspace_not_found.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param id: ID of the Snapshot to clone.
         :param target_workspace_id: Workspace that receives the clone. It must differ from the source workspace.
         :param idempotency_key: Optional key for retrying this clone safely. A retry with the same key and request returns the first clone. The same key with a different request returns 409 idempotency_conflict. Keys are scoped to the target workspace.
@@ -987,6 +1013,7 @@ class APIBoxSnapshots(BaseSDK):
                 request.body, False, False, "json", models.CloneBoxSnapshotRequest
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -1057,6 +1084,8 @@ class APIBoxSnapshots(BaseSDK):
 
         Copies an API Box Snapshot of the caller's workspace into another workspace of its organization, and returns the copy, which is ready. The copy has a new ID and serves what the source serves, with its documents and saved state; the source does not change. The copy records no credentials, because they belong to the source workspace, and no parent Snapshot or build. An API key may clone into any other workspace of its organization, and a signed-in user into another workspace where they are an admin, as they must be in the source workspace; another workspace returns 403 auth_forbidden, and a target workspace that does not exist 404 workspace_not_found.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param id: ID of the Snapshot to clone.
         :param target_workspace_id: Workspace that receives the clone. It must differ from the source workspace.
         :param idempotency_key: Optional key for retrying this clone safely. A retry with the same key and request returns the first clone. The same key with a different request returns 409 idempotency_conflict. Keys are scoped to the target workspace.
@@ -1102,6 +1131,7 @@ class APIBoxSnapshots(BaseSDK):
                 request.body, False, False, "json", models.CloneBoxSnapshotRequest
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -1170,6 +1200,8 @@ class APIBoxSnapshots(BaseSDK):
 
         Returns the schema of the data a ready Snapshot's API Boxes hold: its entities, each with its fields and key, and the relations between them. No API Box needs to run. A Snapshot built before the data model returns 409 box_rebuild_required. The response carries an ETag; a request whose If-None-Match names it returns 304 with no body.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param id: Snapshot ID.
         :param if_none_match: ETags of copies the client holds. When one matches, the response is 304 with no body.
         :param retries: Override the default retry configuration for this method
@@ -1206,6 +1238,7 @@ class APIBoxSnapshots(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -1281,6 +1314,8 @@ class APIBoxSnapshots(BaseSDK):
 
         Returns the schema of the data a ready Snapshot's API Boxes hold: its entities, each with its fields and key, and the relations between them. No API Box needs to run. A Snapshot built before the data model returns 409 box_rebuild_required. The response carries an ETag; a request whose If-None-Match names it returns 304 with no body.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param id: Snapshot ID.
         :param if_none_match: ETags of copies the client holds. When one matches, the response is 304 with no body.
         :param retries: Override the default retry configuration for this method
@@ -1317,6 +1352,7 @@ class APIBoxSnapshots(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 

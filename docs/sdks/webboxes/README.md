@@ -71,7 +71,7 @@ with Continuous(
 
 ## create
 
-Creates a Web Box from a ready Web Box Snapshot of the workspace or the catalog, and returns it running, with its connection. Open the connection's url in a browser: the app is served at a host of its own, open to anyone with the URL. From a Snapshot built on an API Box Snapshot, it also creates a new API Box, named in api_box_id, and the Web Box fronts it: the API Box owns the state and the runtime, and the web app and the API read and write the same data. Each of the two Boxes counts toward the Box quota. A Web Box that fails to start returns 500 box_start_failed and is deleted, with the API Box the create made. One that is still starting after about 60 seconds returns 409 box_starting and keeps starting; send the request again with the same Idempotency-Key to wait for it.
+Creates a Web Box from a ready Web Box Snapshot of the workspace or the catalog, and returns it running, with its connection. Open the connection's url in a browser: the app is served at a host of its own, open to anyone with the URL. From a Snapshot built on an API Box Snapshot, it also creates a new API Box, named in api_box_id, and the Web Box is in front of it: the API Box owns the state and the runtime, and the web app and the API read and write the same data. Each of the two Boxes counts toward the Box quota. A Web Box that fails to start returns 500 box_start_failed and is deleted, with the API Box the create made. One that is still starting after about 60 seconds returns 409 box_starting and keeps starting; send the request again with the same Idempotency-Key to wait for it.
 
 ### Example Usage
 
@@ -117,7 +117,7 @@ with Continuous(
 
 ## delete
 
-Deletes a Web Box, running or stopped, with its state. Its runtime is released after the response. A Web Box that fronts an API Box its create made is deleted with that API Box and its state. While an MCP Box fronts the API Box, the delete removes the Web Box and returns 409 box_in_use: delete the MCP Box, then send the delete again.
+Deletes a Web Box, running or stopped, with its state. Its runtime is released after the response. A Web Box in front of an API Box its create made is deleted with that API Box and its state. While an MCP Box is in front of the API Box, the delete removes the Web Box and returns 409 box_in_use: delete the MCP Box, then send the delete again.
 
 ### Example Usage
 
@@ -336,7 +336,7 @@ with Continuous(
 
 ## import_records
 
-Imports records into a running Web Box's model, as one step labelled Import records. Every record is checked against its Snapshot's model first: its fields and their types and allowed values, its key, and each relation, which names a record of the import or of the Web Box. A refused record writes nothing and returns 400 validation with each problem by JSON pointer in records.issues. An entity whose model marks it injectable false cannot be imported. With actor, the Web Box acts as that record from this step on, and an actor that names no record, or one no actor can be, is refused at /actor. It returns 409 box_stopped or box_starting while the Web Box is not running, 409 box_rebuild_required when its Snapshot was built before the data model or its runtime cannot import or cannot take actor, 409 box_customer_hosted when it is served at an edge that cannot import yet, such as one in its workspace's own cloud, 409 clock_conflict while its clock is advancing, and 413 payload_too_large for an import over 16 MiB while the Web Box is served at its environment's edge.
+Imports records into a running Web Box's model, as one step labeled Import records. Every record is checked against its Snapshot's model first: its fields and their types and allowed values, its key, and each relation, which names a record of the import or of the Web Box. A refused record writes nothing and returns 400 validation with each problem by JSON pointer in records.issues. An entity whose model marks it injectable false cannot be imported. With actor, the Web Box acts as that record from this step on, and an actor that names no record, or one no actor can be, is refused at /actor. It returns 409 box_stopped or box_starting while the Web Box is not running, 409 box_rebuild_required when its Snapshot was built before the data model or its runtime cannot import or cannot take actor, 409 box_customer_hosted when it is served at an edge that cannot import yet, such as one in its workspace's own cloud, 409 clock_conflict while its clock is advancing, and 413 payload_too_large for an import over 16 MiB while the Web Box is served at its environment's edge.
 
 ### Example Usage
 
@@ -456,7 +456,7 @@ with Continuous(
 
 ## save
 
-Saves a running Web Box, and its state when the save starts, as a Web Box Snapshot, and returns the Snapshot once it is ready. The Web Box keeps running and serving while its state freezes, and a paused one is woken. A Web Box that fronts an API Box saves both, both ready or neither: the Snapshot's api_box_snapshot_id names the API Box Snapshot of the API Box's state, and that API Box must be running. A save that fails returns 500 save_failed, and one whose state is over the 1 GiB state limit 413 state_too_large; to save again, send a new Idempotency-Key, because the same key keeps returning that failure. A starting Web Box returns 409 box_starting, and a stopping or stopped one 409 box_stopped. While another save freezes its state, it returns 409 save_in_progress. A save still running after about 60 seconds returns 409 save_in_progress and keeps running; send the request again with the same Idempotency-Key to wait for it.
+Saves a running Web Box, and its state when the save starts, as a Web Box Snapshot, and returns the Snapshot once it is ready. The Web Box keeps running and serving while its state freezes, and a paused one is woken. A Web Box in front of an API Box saves both, both ready or neither: the Snapshot's api_box_snapshot_id names the API Box Snapshot of the API Box's state, and that API Box must be running. A save that fails returns 500 save_failed, and one whose state is over the 1 GiB state limit 413 state_too_large; to save again, send a new Idempotency-Key, because the same key keeps returning that failure. A starting Web Box returns 409 box_starting, and a stopping or stopped one 409 box_stopped. While another save freezes its state, it returns 409 save_in_progress. A save still running after about 60 seconds returns 409 save_in_progress and keeps running; send the request again with the same Idempotency-Key to wait for it.
 
 ### Example Usage
 
@@ -501,7 +501,7 @@ with Continuous(
 
 ## start
 
-Starts a stopped Web Box from the state its stop saved, and returns it running, with its connection. A running or starting Web Box is returned once it runs and its API Box is not starting. A Web Box that fronts an API Box also starts that API Box when it is stopped, and the response waits until both run; one whose API Box is stopped after it failed to start returns 500 box_start_failed. A stopping Web Box, or one whose API Box is stopping, returns 409 box_stopping. A Web Box, or an API Box it started, that fails to start returns 500 box_start_failed and is stopped again. One that is still starting after about 60 seconds, or whose API Box is, returns 409 box_starting; send the request again to wait for it.
+Starts a stopped Web Box from the state its stop saved, and returns it running, with its connection. A running or starting Web Box is returned once it runs and its API Box is not starting. A Web Box in front of an API Box also starts that API Box when it is stopped, and the response waits until both run; one whose API Box is stopped after it failed to start returns 500 box_start_failed. A stopping Web Box, or one whose API Box is stopping, returns 409 box_stopping. A Web Box, or an API Box it started, that fails to start returns 500 box_start_failed and is stopped again. One that is still starting after about 60 seconds, or whose API Box is, returns 409 box_starting; send the request again to wait for it.
 
 ### Example Usage
 
@@ -589,7 +589,7 @@ with Continuous(
 
 ## stop
 
-Stops a running Web Box and returns it stopped, with its connection: its state is saved and its runtime released. A stopped or stopping Web Box is returned once it is stopped. A Web Box that fronts an API Box also stops that API Box, which saves the state, unless another Web Box or MCP Box in front of it is starting or running; the response then waits until the API Box is stopped. A starting Web Box returns 409 box_starting. One that is still stopping after about 60 seconds, or whose API Box is, returns 409 box_stopping; send the request again to wait for it.
+Stops a running Web Box and returns it stopped, with its connection: its state is saved and its runtime released. A stopped or stopping Web Box is returned once it is stopped. A Web Box in front of an API Box also stops that API Box, which saves the state, unless another Web Box or MCP Box in front of it is starting or running; the response then waits until the API Box is stopped. A starting Web Box returns 409 box_starting. One that is still stopping after about 60 seconds, or whose API Box is, returns 409 box_stopping; send the request again to wait for it.
 
 ### Example Usage
 

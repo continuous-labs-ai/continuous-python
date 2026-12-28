@@ -27,6 +27,8 @@ class Credentials(BaseSDK):
 
         Returns the workspace's credentials, newest first. Credential values are never returned.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param limit: Page size. Values below 1 use 50. Values above 200 use 200.
         :param cursor: Opaque next_cursor value from a previous page.
         :param retries: Override the default retry configuration for this method
@@ -63,6 +65,7 @@ class Credentials(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -157,6 +160,8 @@ class Credentials(BaseSDK):
 
         Returns the workspace's credentials, newest first. Credential values are never returned.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param limit: Page size. Values below 1 use 50. Values above 200 use 200.
         :param cursor: Opaque next_cursor value from a previous page.
         :param retries: Override the default retry configuration for this method
@@ -193,6 +198,7 @@ class Credentials(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -297,7 +303,9 @@ class Credentials(BaseSDK):
     ) -> models.Credential:
         r"""Create credential
 
-        Stores a connection to a real system: an API base URL and the header that carries the credential, with either the header value or an OAuth 2.0 client whose access token the API gets and renews; or a Web App login with its sign-in URL, which a person then signs in to by hand in the console. Returns the credential without its value.
+        Stores a connection to a real system: an API base URL and the header that carries the credential, with either the header value or an OAuth 2.0 client whose access token the API gets and renews; or a web app login with its sign-in URL, which a person then signs in to by hand in the Continuous app. Returns the credential without its value.
+
+        If set, this operation will use `api_key` from the global security.
 
         :param name: Credential name.
         :param idempotency_key: Optional key for retrying this create safely. A retry with the same key and request returns the original result with its status, even with other secrets; the same key with a different request returns 409 idempotency_conflict. Without a key, each request creates a new resource.
@@ -354,6 +362,7 @@ class Credentials(BaseSDK):
                 request.body, False, False, "json", models.CreateCredentialRequest
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -427,7 +436,9 @@ class Credentials(BaseSDK):
     ) -> models.Credential:
         r"""Create credential
 
-        Stores a connection to a real system: an API base URL and the header that carries the credential, with either the header value or an OAuth 2.0 client whose access token the API gets and renews; or a Web App login with its sign-in URL, which a person then signs in to by hand in the console. Returns the credential without its value.
+        Stores a connection to a real system: an API base URL and the header that carries the credential, with either the header value or an OAuth 2.0 client whose access token the API gets and renews; or a web app login with its sign-in URL, which a person then signs in to by hand in the Continuous app. Returns the credential without its value.
+
+        If set, this operation will use `api_key` from the global security.
 
         :param name: Credential name.
         :param idempotency_key: Optional key for retrying this create safely. A retry with the same key and request returns the original result with its status, even with other secrets; the same key with a different request returns 409 idempotency_conflict. Without a key, each request creates a new resource.
@@ -484,6 +495,7 @@ class Credentials(BaseSDK):
                 request.body, False, False, "json", models.CreateCredentialRequest
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -549,6 +561,8 @@ class Credentials(BaseSDK):
 
         Deletes a credential and its stored value.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param id: Credential ID.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -583,6 +597,7 @@ class Credentials(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -646,6 +661,8 @@ class Credentials(BaseSDK):
 
         Deletes a credential and its stored value.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param id: Credential ID.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -680,6 +697,7 @@ class Credentials(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -743,6 +761,8 @@ class Credentials(BaseSDK):
 
         Returns a credential without its value.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param id: Credential ID.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -777,6 +797,7 @@ class Credentials(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -844,6 +865,8 @@ class Credentials(BaseSDK):
 
         Returns a credential without its value.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param id: Credential ID.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -878,6 +901,7 @@ class Credentials(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -955,6 +979,8 @@ class Credentials(BaseSDK):
 
         Renames a credential, changes its base URL and header or its login, or replaces its value or its OAuth 2.0 client. An API credential can move between a value and an OAuth client; a login stays a login. Omitted fields keep their current values.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param id: Credential ID.
         :param base_url: New https URL of the real system.
         :param header: New HTTP header that carries the value.
@@ -1010,6 +1036,7 @@ class Credentials(BaseSDK):
                 request.body, False, False, "json", models.UpdateCredentialRequest
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -1087,6 +1114,8 @@ class Credentials(BaseSDK):
 
         Renames a credential, changes its base URL and header or its login, or replaces its value or its OAuth 2.0 client. An API credential can move between a value and an OAuth client; a login stays a login. Omitted fields keep their current values.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param id: Credential ID.
         :param base_url: New https URL of the real system.
         :param header: New HTTP header that carries the value.
@@ -1142,6 +1171,7 @@ class Credentials(BaseSDK):
                 request.body, False, False, "json", models.UpdateCredentialRequest
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 

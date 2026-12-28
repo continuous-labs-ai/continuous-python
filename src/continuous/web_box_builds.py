@@ -29,6 +29,8 @@ class WebBoxBuilds(BaseSDK):
 
         Returns the workspace's Web Box builds, newest first. Results can be filtered by status and by the Snapshot a build started from.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param status: Only builds with this status.
         :param parent_snapshot_id: Only builds that started from this Snapshot.
         :param limit: Page size. Values below 1 use 50. Values above 200 use 200.
@@ -69,6 +71,7 @@ class WebBoxBuilds(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -165,6 +168,8 @@ class WebBoxBuilds(BaseSDK):
 
         Returns the workspace's Web Box builds, newest first. Results can be filtered by status and by the Snapshot a build started from.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param status: Only builds with this status.
         :param parent_snapshot_id: Only builds that started from this Snapshot.
         :param limit: Page size. Values below 1 use 50. Values above 200 use 200.
@@ -205,6 +210,7 @@ class WebBoxBuilds(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -308,6 +314,8 @@ class WebBoxBuilds(BaseSDK):
 
         Starts a build and returns it; a request repeated with its Idempotency-Key returns the same build. Get the build until its status is succeeded, failed or canceled; snapshot_id then names the Snapshot a succeeded build made. The builder and QA use the vendor's live web app through its login credential. For a product with no website, send no login and upload screenshots of each screen as documents: the build copies the app from them, and QA tests the built app only. Send multipart/form-data with a JSON part named request and optional file parts named document with vendor documentation. To build on a Snapshot, set parent_snapshot_id. To build the app on an API Box Snapshot's API and state, set api_box_snapshot_id. Builds of every kind share one queue and the daily quota.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param request: The request object to send.
         :param idempotency_key: Optional key for retrying this create safely. A retry with the same key and request returns the original result with its status; the same key with a different request returns 409 idempotency_conflict. Without a key, each request creates a new resource. The key is recorded before the build starts, so a retry never starts a second build.
         :param document: Vendor documentation the builder and reviewer read before they start, as repeated file parts: UTF-8 text (.md, .txt, .html, .json, .yaml, .xml, .csv) or PDF (.pdf). Images (.png, .jpg, .jpeg, .webp) are accepted too: screenshots of the app, of which a build without a login needs at least one, counting its parent's. The documents share the request body limit.
@@ -357,6 +365,7 @@ class WebBoxBuilds(BaseSDK):
                 models.CreateWebBoxBuildRequestBody,
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -431,6 +440,8 @@ class WebBoxBuilds(BaseSDK):
 
         Starts a build and returns it; a request repeated with its Idempotency-Key returns the same build. Get the build until its status is succeeded, failed or canceled; snapshot_id then names the Snapshot a succeeded build made. The builder and QA use the vendor's live web app through its login credential. For a product with no website, send no login and upload screenshots of each screen as documents: the build copies the app from them, and QA tests the built app only. Send multipart/form-data with a JSON part named request and optional file parts named document with vendor documentation. To build on a Snapshot, set parent_snapshot_id. To build the app on an API Box Snapshot's API and state, set api_box_snapshot_id. Builds of every kind share one queue and the daily quota.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param request: The request object to send.
         :param idempotency_key: Optional key for retrying this create safely. A retry with the same key and request returns the original result with its status; the same key with a different request returns 409 idempotency_conflict. Without a key, each request creates a new resource. The key is recorded before the build starts, so a retry never starts a second build.
         :param document: Vendor documentation the builder and reviewer read before they start, as repeated file parts: UTF-8 text (.md, .txt, .html, .json, .yaml, .xml, .csv) or PDF (.pdf). Images (.png, .jpg, .jpeg, .webp) are accepted too: screenshots of the app, of which a build without a login needs at least one, counting its parent's. The documents share the request body limit.
@@ -480,6 +491,7 @@ class WebBoxBuilds(BaseSDK):
                 models.CreateWebBoxBuildRequestBody,
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -547,6 +559,8 @@ class WebBoxBuilds(BaseSDK):
 
         Deletes a build that did not succeed. One that has not ended is canceled, then deleted. A build that succeeded returns 409 build_succeeded: delete its Snapshot instead.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param id: Build ID.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -581,6 +595,7 @@ class WebBoxBuilds(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -646,6 +661,8 @@ class WebBoxBuilds(BaseSDK):
 
         Deletes a build that did not succeed. One that has not ended is canceled, then deleted. A build that succeeded returns 409 build_succeeded: delete its Snapshot instead.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param id: Build ID.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -680,6 +697,7 @@ class WebBoxBuilds(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -745,6 +763,8 @@ class WebBoxBuilds(BaseSDK):
 
         Returns a build. Poll it until its status is succeeded, failed or canceled; snapshot_id then names the Snapshot a succeeded build made.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param id: Build ID.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -779,6 +799,7 @@ class WebBoxBuilds(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -846,6 +867,8 @@ class WebBoxBuilds(BaseSDK):
 
         Returns a build. Poll it until its status is succeeded, failed or canceled; snapshot_id then names the Snapshot a succeeded build made.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param id: Build ID.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -880,6 +903,7 @@ class WebBoxBuilds(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -947,6 +971,8 @@ class WebBoxBuilds(BaseSDK):
 
         Cancels a build and returns it once it is canceled. A canceled build is returned unchanged. A build that succeeded or failed, including one that ended before the cancel took effect, returns 409 build_ended.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param id: Build ID.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -981,6 +1007,7 @@ class WebBoxBuilds(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -1046,6 +1073,8 @@ class WebBoxBuilds(BaseSDK):
 
         Cancels a build and returns it once it is canceled. A canceled build is returned unchanged. A build that succeeded or failed, including one that ended before the cancel took effect, returns 409 build_ended.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param id: Build ID.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -1080,6 +1109,7 @@ class WebBoxBuilds(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -1145,6 +1175,8 @@ class WebBoxBuilds(BaseSDK):
 
         Asks a build to pause and returns it at once. The build pauses once the tool it runs returns; poll it until its status is waiting, then resume it. A build that already waits is returned unchanged. A build that has ended returns 409 build_ended.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param id: Build ID.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -1179,6 +1211,7 @@ class WebBoxBuilds(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -1244,6 +1277,8 @@ class WebBoxBuilds(BaseSDK):
 
         Asks a build to pause and returns it at once. The build pauses once the tool it runs returns; poll it until its status is waiting, then resume it. A build that already waits is returned unchanged. A build that has ended returns 409 build_ended.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param id: Build ID.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -1278,6 +1313,7 @@ class WebBoxBuilds(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -1345,6 +1381,8 @@ class WebBoxBuilds(BaseSDK):
 
         Ends a build's wait, or a pause it has not yet taken, and returns the build once it runs again. A build that waits for more time needs add_seconds. A build that runs is returned unchanged. A build that has ended returns 409 build_ended.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param id: Build ID.
         :param add_seconds: Seconds to add to a build that waits for more time, from 1 to the largest timeout_seconds a build request accepts. Required for a build whose build.waiting.type is time_limit, and refused for any other wait. The build's time limit with every addition is at most 259200 seconds (72 hours).
         :param message: A message for the build, such as what changed while it waited. The agent of the stage that resumes, such as the builder, research, review or QA, reads it once, at its next turn. At most 16,384 characters and 65,536 UTF-8 bytes; must not be blank or contain U+0000.
@@ -1392,6 +1430,7 @@ class WebBoxBuilds(BaseSDK):
                 Optional[models.ResumeBuildRequest],
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -1461,6 +1500,8 @@ class WebBoxBuilds(BaseSDK):
 
         Ends a build's wait, or a pause it has not yet taken, and returns the build once it runs again. A build that waits for more time needs add_seconds. A build that runs is returned unchanged. A build that has ended returns 409 build_ended.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param id: Build ID.
         :param add_seconds: Seconds to add to a build that waits for more time, from 1 to the largest timeout_seconds a build request accepts. Required for a build whose build.waiting.type is time_limit, and refused for any other wait. The build's time limit with every addition is at most 259200 seconds (72 hours).
         :param message: A message for the build, such as what changed while it waited. The agent of the stage that resumes, such as the builder, research, review or QA, reads it once, at its next turn. At most 16,384 characters and 65,536 UTF-8 bytes; must not be blank or contain U+0000.
@@ -1508,6 +1549,7 @@ class WebBoxBuilds(BaseSDK):
                 Optional[models.ResumeBuildRequest],
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 

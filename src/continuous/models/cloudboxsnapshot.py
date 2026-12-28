@@ -4,7 +4,7 @@ from __future__ import annotations
 from continuous.types import BaseModel, Nullable, UNSET_SENTINEL, UnrecognizedStr
 from datetime import datetime
 from pydantic import model_serializer
-from typing import Dict, Literal, Union
+from typing import Dict, List, Literal, Union
 from typing_extensions import TypedDict
 
 
@@ -37,10 +37,12 @@ CloudBoxSnapshotType = Union[
     ],
     UnrecognizedStr,
 ]
-r"""The cloud the Snapshot emulates. Cloud Boxes take their Snapshot's type."""
+r"""The cloud the Snapshot provides. Cloud Boxes take their Snapshot's type."""
 
 
 class CloudBoxSnapshotTypedDict(TypedDict):
+    allowed_hosts: List[str]
+    r"""The only websites a Cloud Box started from the Snapshot may connect to, besides Continuous, unless its create says otherwise, or [\"*\"] for no limit."""
     created_at: datetime
     r"""Snapshot creation time."""
     id: str
@@ -56,10 +58,13 @@ class CloudBoxSnapshotTypedDict(TypedDict):
     status: CloudBoxSnapshotStatus
     r"""ready: Cloud Boxes can start from it. unavailable: a newer revision replaced this catalog Snapshot; Cloud Boxes started from it still name it in snapshot_id, but new ones cannot start from it. coming_soon: a catalog Snapshot of a cloud that is not available yet; no Cloud Box can start from it. Lists return ready Snapshots unless status asks for coming_soon."""
     type: CloudBoxSnapshotType
-    r"""The cloud the Snapshot emulates. Cloud Boxes take their Snapshot's type."""
+    r"""The cloud the Snapshot provides. Cloud Boxes take their Snapshot's type."""
 
 
 class CloudBoxSnapshot(BaseModel):
+    allowed_hosts: List[str]
+    r"""The only websites a Cloud Box started from the Snapshot may connect to, besides Continuous, unless its create says otherwise, or [\"*\"] for no limit."""
+
     created_at: datetime
     r"""Snapshot creation time."""
 
@@ -82,7 +87,7 @@ class CloudBoxSnapshot(BaseModel):
     r"""ready: Cloud Boxes can start from it. unavailable: a newer revision replaced this catalog Snapshot; Cloud Boxes started from it still name it in snapshot_id, but new ones cannot start from it. coming_soon: a catalog Snapshot of a cloud that is not available yet; no Cloud Box can start from it. Lists return ready Snapshots unless status asks for coming_soon."""
 
     type: CloudBoxSnapshotType
-    r"""The cloud the Snapshot emulates. Cloud Boxes take their Snapshot's type."""
+    r"""The cloud the Snapshot provides. Cloud Boxes take their Snapshot's type."""
 
     @model_serializer(mode="wrap")
     def serialize_model(self, handler):
