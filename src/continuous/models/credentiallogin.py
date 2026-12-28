@@ -9,14 +9,14 @@ from typing_extensions import TypedDict
 
 class CredentialLoginTypedDict(TypedDict):
     signed_in_at: Nullable[datetime]
-    r"""When a person last signed in by hand in the console, or null. A build cannot use a login before its first sign-in."""
+    r"""When a person last signed in by hand in the Continuous app, or null. A build cannot use a login before its first sign-in."""
     url: str
     r"""The https URL of the app's sign-in page."""
 
 
 class CredentialLogin(BaseModel):
     signed_in_at: Nullable[datetime]
-    r"""When a person last signed in by hand in the console, or null. A build cannot use a login before its first sign-in."""
+    r"""When a person last signed in by hand in the Continuous app, or null. A build cannot use a login before its first sign-in."""
 
     url: str
     r"""The https URL of the app's sign-in page."""

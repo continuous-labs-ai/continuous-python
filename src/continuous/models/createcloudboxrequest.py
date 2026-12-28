@@ -3,13 +3,15 @@
 from __future__ import annotations
 from continuous.types import BaseModel, UNSET_SENTINEL
 from pydantic import model_serializer
-from typing import Dict, Optional
+from typing import Dict, List, Optional
 from typing_extensions import NotRequired, TypedDict
 
 
 class CreateCloudBoxRequestTypedDict(TypedDict):
     snapshot_id: str
     r"""A ready Cloud Box Snapshot of the workspace or the catalog."""
+    allowed_hosts: NotRequired[List[str]]
+    r"""The only websites the Cloud Box may connect to, besides Continuous: hostnames such as api.example.com, or *.example.com for every name one label below it. An empty list allows none. Omission keeps the limit of the Cloud Box a saved Snapshot was saved from, and is no limit for a catalog Snapshot. [\"*\"] is any public website, also from a Snapshot with a limit. Fixed once the Cloud Box is created."""
     metadata: NotRequired[Dict[str, str]]
     r"""Customer metadata. A string to string map: up to 50 keys, keys up to 40 characters, values up to 500 characters, and 16 KiB in all."""
     name: NotRequired[str]
@@ -20,6 +22,9 @@ class CreateCloudBoxRequest(BaseModel):
     snapshot_id: str
     r"""A ready Cloud Box Snapshot of the workspace or the catalog."""
 
+    allowed_hosts: Optional[List[str]] = None
+    r"""The only websites the Cloud Box may connect to, besides Continuous: hostnames such as api.example.com, or *.example.com for every name one label below it. An empty list allows none. Omission keeps the limit of the Cloud Box a saved Snapshot was saved from, and is no limit for a catalog Snapshot. [\"*\"] is any public website, also from a Snapshot with a limit. Fixed once the Cloud Box is created."""
+
     metadata: Optional[Dict[str, str]] = None
     r"""Customer metadata. A string to string map: up to 50 keys, keys up to 40 characters, values up to 500 characters, and 16 KiB in all."""
 
@@ -28,7 +33,7 @@ class CreateCloudBoxRequest(BaseModel):
 
     @model_serializer(mode="wrap")
     def serialize_model(self, handler):
-        optional_fields = set(["metadata", "name"])
+        optional_fields = set(["allowed_hosts", "metadata", "name"])
         serialized = handler(self)
         m = {}
 

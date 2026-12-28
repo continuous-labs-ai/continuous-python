@@ -1,0 +1,12 @@
+# StartedConnect
+
+
+## Fields
+
+| Field                                                                            | Type                                                                             | Required                                                                         | Description                                                                      |
+| -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `device_code`                                                                    | *str*                                                                            | :heavy_check_mark:                                                               | The secret to poll with. Do not show it.                                         |
+| `expires_in`                                                                     | *int*                                                                            | :heavy_check_mark:                                                               | Seconds until the request ends.                                                  |
+| `interval`                                                                       | *int*                                                                            | :heavy_check_mark:                                                               | Seconds to wait between polls.                                                   |
+| `user_code`                                                                      | *str*                                                                            | :heavy_check_mark:                                                               | The code to show the person, who compares it with the one in the Continuous app. |
+| `verification_uri_complete`                                                      | *str*                                                                            | :heavy_check_mark:                                                               | The link where the person allows the request. It holds the user code.            |

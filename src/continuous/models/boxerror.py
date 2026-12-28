@@ -9,7 +9,7 @@ class BoxErrorTypedDict(TypedDict):
     code: str
     r"""Stable error code, such as box_start_failed when its runtime did not start and box_runtime_lost when its runtime was lost."""
     detail: str
-    r"""Safe human-readable error detail."""
+    r"""Human-readable error detail."""
 
 
 class BoxError(BaseModel):
@@ -17,4 +17,4 @@ class BoxError(BaseModel):
     r"""Stable error code, such as box_start_failed when its runtime did not start and box_runtime_lost when its runtime was lost."""
 
     detail: str
-    r"""Safe human-readable error detail."""
+    r"""Human-readable error detail."""

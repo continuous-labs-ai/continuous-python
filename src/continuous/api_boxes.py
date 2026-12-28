@@ -31,6 +31,8 @@ class APIBoxes(BaseSDK):
 
         Returns the workspace's API Boxes, newest first, without their connections. Results can be filtered by status, Snapshot and metadata. With deleted=true, it returns the API Boxes deleted in the last 14 days instead, each with the status deleted.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param status: Only API Boxes with this status.
         :param snapshot_id: Only API Boxes started from this Snapshot.
         :param metadata: Only API Boxes whose metadata has each given key with the given value, for example metadata[team]=payments.
@@ -75,6 +77,7 @@ class APIBoxes(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -175,6 +178,8 @@ class APIBoxes(BaseSDK):
 
         Returns the workspace's API Boxes, newest first, without their connections. Results can be filtered by status, Snapshot and metadata. With deleted=true, it returns the API Boxes deleted in the last 14 days instead, each with the status deleted.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param status: Only API Boxes with this status.
         :param snapshot_id: Only API Boxes started from this Snapshot.
         :param metadata: Only API Boxes whose metadata has each given key with the given value, for example metadata[team]=payments.
@@ -219,6 +224,7 @@ class APIBoxes(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -321,6 +327,8 @@ class APIBoxes(BaseSDK):
 
         Creates an API Box from a ready API Box Snapshot of the workspace or the catalog, and returns it running, with its connection. An API Box that fails to start returns 500 box_start_failed and is deleted. One that is still starting after about 60 seconds returns 409 box_starting and keeps starting; send the request again with the same Idempotency-Key to wait for it.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param snapshot_id: A ready API Box Snapshot of the workspace or the catalog.
         :param idempotency_key: Optional key for retrying this create safely. A retry with the same key and request returns the same API Box. The same key with a different request returns 409 idempotency_conflict.
         :param include_sample_data: Start with the Snapshot's sample data: a realistic account loaded on top of its seed before the first request. Defaults to false, a brand-new workspace. Requires a Snapshot that carries sample data; see its composition.
@@ -368,6 +376,7 @@ class APIBoxes(BaseSDK):
                 request.body, False, False, "json", models.CreateAPIBoxRequest
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -439,6 +448,8 @@ class APIBoxes(BaseSDK):
 
         Creates an API Box from a ready API Box Snapshot of the workspace or the catalog, and returns it running, with its connection. An API Box that fails to start returns 500 box_start_failed and is deleted. One that is still starting after about 60 seconds returns 409 box_starting and keeps starting; send the request again with the same Idempotency-Key to wait for it.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param snapshot_id: A ready API Box Snapshot of the workspace or the catalog.
         :param idempotency_key: Optional key for retrying this create safely. A retry with the same key and request returns the same API Box. The same key with a different request returns 409 idempotency_conflict.
         :param include_sample_data: Start with the Snapshot's sample data: a realistic account loaded on top of its seed before the first request. Defaults to false, a brand-new workspace. Requires a Snapshot that carries sample data; see its composition.
@@ -486,6 +497,7 @@ class APIBoxes(BaseSDK):
                 request.body, False, False, "json", models.CreateAPIBoxRequest
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -551,7 +563,9 @@ class APIBoxes(BaseSDK):
     ):
         r"""Delete API Box
 
-        Deletes an API Box, running or stopped, with its state. Its runtime is released after the response. An API Box that MCP Boxes or a Web Box front returns 409 box_in_use; delete them first.
+        Deletes an API Box, running or stopped, with its state. Its runtime is released after the response. An API Box that MCP Boxes or a Web Box are in front of returns 409 box_in_use; delete them first.
+
+        If set, this operation will use `api_key` from the global security.
 
         :param id: API Box ID.
         :param retries: Override the default retry configuration for this method
@@ -587,6 +601,7 @@ class APIBoxes(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -650,7 +665,9 @@ class APIBoxes(BaseSDK):
     ):
         r"""Delete API Box
 
-        Deletes an API Box, running or stopped, with its state. Its runtime is released after the response. An API Box that MCP Boxes or a Web Box front returns 409 box_in_use; delete them first.
+        Deletes an API Box, running or stopped, with its state. Its runtime is released after the response. An API Box that MCP Boxes or a Web Box are in front of returns 409 box_in_use; delete them first.
+
+        If set, this operation will use `api_key` from the global security.
 
         :param id: API Box ID.
         :param retries: Override the default retry configuration for this method
@@ -686,6 +703,7 @@ class APIBoxes(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -751,6 +769,8 @@ class APIBoxes(BaseSDK):
 
         Returns an API Box with its connection, whether it is running or stopped. Requests reach it only while it is running.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param id: API Box ID.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -785,6 +805,7 @@ class APIBoxes(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -852,6 +873,8 @@ class APIBoxes(BaseSDK):
 
         Returns an API Box with its connection, whether it is running or stopped. Requests reach it only while it is running.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param id: API Box ID.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -886,6 +909,7 @@ class APIBoxes(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -955,6 +979,8 @@ class APIBoxes(BaseSDK):
 
         Renames an API Box or replaces its metadata, and returns it with its connection. Omitted fields keep their current values.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param id: API Box ID.
         :param metadata: Replacement customer metadata, or null to clear it. A string to string map: up to 50 keys, keys up to 40 characters, values up to 500 characters, and 16 KiB in all.
         :param name: New name.
@@ -998,6 +1024,7 @@ class APIBoxes(BaseSDK):
                 request.body, False, False, "json", models.UpdateAPIBoxRequest
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -1067,6 +1094,8 @@ class APIBoxes(BaseSDK):
 
         Renames an API Box or replaces its metadata, and returns it with its connection. Omitted fields keep their current values.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param id: API Box ID.
         :param metadata: Replacement customer metadata, or null to clear it. A string to string map: up to 50 keys, keys up to 40 characters, values up to 500 characters, and 16 KiB in all.
         :param name: New name.
@@ -1110,6 +1139,7 @@ class APIBoxes(BaseSDK):
                 request.body, False, False, "json", models.UpdateAPIBoxRequest
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -1179,6 +1209,8 @@ class APIBoxes(BaseSDK):
 
         Stores files on a running API Box's disk, outside its records, all or none. Import the files first, then records whose file fields name them by ref; an import of records that names a file the API Box does not hold is refused at that record. A file whose content does not have its sha256 writes nothing and returns 400 validation with each problem by JSON pointer in records.issues. It returns 409 box_stopped or box_starting while the API Box is not running, 409 box_rebuild_required when its Snapshot was built before the data model or its runtime cannot import files, 409 box_customer_hosted when it is served at an edge that cannot import files yet, 409 files_unavailable when the API Box keeps no files, such as one started before its environment could keep them, 409 files_limit when the files are over the API Box's limits, 409 clock_conflict while its clock is advancing, and 413 payload_too_large for a request over 16 MiB.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param id: Box ID.
         :param files: The files to store, each with the SHA-256 of its bytes.
         :param idempotency_key: Optional key for retrying this import safely. A retry with the same key and request returns what the first import wrote without importing again, and waits for it while it runs. The same key with a different request returns 409 idempotency_conflict.
@@ -1222,6 +1254,7 @@ class APIBoxes(BaseSDK):
                 request.body, False, False, "json", models.ImportBoxFilesRequest
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -1291,6 +1324,8 @@ class APIBoxes(BaseSDK):
 
         Stores files on a running API Box's disk, outside its records, all or none. Import the files first, then records whose file fields name them by ref; an import of records that names a file the API Box does not hold is refused at that record. A file whose content does not have its sha256 writes nothing and returns 400 validation with each problem by JSON pointer in records.issues. It returns 409 box_stopped or box_starting while the API Box is not running, 409 box_rebuild_required when its Snapshot was built before the data model or its runtime cannot import files, 409 box_customer_hosted when it is served at an edge that cannot import files yet, 409 files_unavailable when the API Box keeps no files, such as one started before its environment could keep them, 409 files_limit when the files are over the API Box's limits, 409 clock_conflict while its clock is advancing, and 413 payload_too_large for a request over 16 MiB.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param id: Box ID.
         :param files: The files to store, each with the SHA-256 of its bytes.
         :param idempotency_key: Optional key for retrying this import safely. A retry with the same key and request returns what the first import wrote without importing again, and waits for it while it runs. The same key with a different request returns 409 idempotency_conflict.
@@ -1334,6 +1369,7 @@ class APIBoxes(BaseSDK):
                 request.body, False, False, "json", models.ImportBoxFilesRequest
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -1404,6 +1440,8 @@ class APIBoxes(BaseSDK):
 
         Lists the records of one entity of a running API Box's model, in key order. Each record has the entity's fields. It returns 409 box_stopped or box_starting while the API Box is not running, and 409 box_rebuild_required when its Snapshot was built before the data model.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param id: Box ID.
         :param entity: Name of an entity of the Box's model.
         :param cursor: Opaque next_cursor value from a previous page.
@@ -1444,6 +1482,7 @@ class APIBoxes(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -1542,6 +1581,8 @@ class APIBoxes(BaseSDK):
 
         Lists the records of one entity of a running API Box's model, in key order. Each record has the entity's fields. It returns 409 box_stopped or box_starting while the API Box is not running, and 409 box_rebuild_required when its Snapshot was built before the data model.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param id: Box ID.
         :param entity: Name of an entity of the Box's model.
         :param cursor: Opaque next_cursor value from a previous page.
@@ -1582,6 +1623,7 @@ class APIBoxes(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -1687,7 +1729,9 @@ class APIBoxes(BaseSDK):
     ) -> models.BoxRecordsImport:
         r"""Import API Box records
 
-        Imports records into a running API Box's model, as one step labelled Import records. Every record is checked against its Snapshot's model first: its fields and their types and allowed values, its key, and each relation, which names a record of the import or of the API Box. A refused record writes nothing and returns 400 validation with each problem by JSON pointer in records.issues. An entity whose model marks it injectable false cannot be imported. With actor, the API Box acts as that record from this step on, and an actor that names no record, or one no actor can be, is refused at /actor. It returns 409 box_stopped or box_starting while the API Box is not running, 409 box_rebuild_required when its Snapshot was built before the data model or its runtime cannot import or cannot take actor, 409 box_customer_hosted when it is served at an edge that cannot import yet, such as one in its workspace's own cloud, 409 clock_conflict while its clock is advancing, and 413 payload_too_large for an import over 16 MiB while the API Box is served at its environment's edge.
+        Imports records into a running API Box's model, as one step labeled Import records. Every record is checked against its Snapshot's model first: its fields and their types and allowed values, its key, and each relation, which names a record of the import or of the API Box. A refused record writes nothing and returns 400 validation with each problem by JSON pointer in records.issues. An entity whose model marks it injectable false cannot be imported. With actor, the API Box acts as that record from this step on, and an actor that names no record, or one no actor can be, is refused at /actor. It returns 409 box_stopped or box_starting while the API Box is not running, 409 box_rebuild_required when its Snapshot was built before the data model or its runtime cannot import or cannot take actor, 409 box_customer_hosted when it is served at an edge that cannot import yet, such as one in its workspace's own cloud, 409 clock_conflict while its clock is advancing, and 413 payload_too_large for an import over 16 MiB while the API Box is served at its environment's edge.
+
+        If set, this operation will use `api_key` from the global security.
 
         :param id: Box ID.
         :param entities: Each entity's records, by entity name, at most 1000 of each, in the form the entity's model gives and its records list.
@@ -1740,6 +1784,7 @@ class APIBoxes(BaseSDK):
                 request.body, False, False, "json", models.ImportBoxRecordsRequest
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -1814,7 +1859,9 @@ class APIBoxes(BaseSDK):
     ) -> models.BoxRecordsImport:
         r"""Import API Box records
 
-        Imports records into a running API Box's model, as one step labelled Import records. Every record is checked against its Snapshot's model first: its fields and their types and allowed values, its key, and each relation, which names a record of the import or of the API Box. A refused record writes nothing and returns 400 validation with each problem by JSON pointer in records.issues. An entity whose model marks it injectable false cannot be imported. With actor, the API Box acts as that record from this step on, and an actor that names no record, or one no actor can be, is refused at /actor. It returns 409 box_stopped or box_starting while the API Box is not running, 409 box_rebuild_required when its Snapshot was built before the data model or its runtime cannot import or cannot take actor, 409 box_customer_hosted when it is served at an edge that cannot import yet, such as one in its workspace's own cloud, 409 clock_conflict while its clock is advancing, and 413 payload_too_large for an import over 16 MiB while the API Box is served at its environment's edge.
+        Imports records into a running API Box's model, as one step labeled Import records. Every record is checked against its Snapshot's model first: its fields and their types and allowed values, its key, and each relation, which names a record of the import or of the API Box. A refused record writes nothing and returns 400 validation with each problem by JSON pointer in records.issues. An entity whose model marks it injectable false cannot be imported. With actor, the API Box acts as that record from this step on, and an actor that names no record, or one no actor can be, is refused at /actor. It returns 409 box_stopped or box_starting while the API Box is not running, 409 box_rebuild_required when its Snapshot was built before the data model or its runtime cannot import or cannot take actor, 409 box_customer_hosted when it is served at an edge that cannot import yet, such as one in its workspace's own cloud, 409 clock_conflict while its clock is advancing, and 413 payload_too_large for an import over 16 MiB while the API Box is served at its environment's edge.
+
+        If set, this operation will use `api_key` from the global security.
 
         :param id: Box ID.
         :param entities: Each entity's records, by entity name, at most 1000 of each, in the form the entity's model gives and its records list.
@@ -1867,6 +1914,7 @@ class APIBoxes(BaseSDK):
                 request.body, False, False, "json", models.ImportBoxRecordsRequest
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -1936,6 +1984,8 @@ class APIBoxes(BaseSDK):
 
         Lists how many records of each entity of its model a running API Box holds, in its model's order. Its Snapshot's model gives the entities' fields and relations. It returns 409 box_stopped or box_starting while the API Box is not running, and 409 box_rebuild_required when its Snapshot was built before the data model.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param id: Box ID.
         :param cursor: Opaque next_cursor value from a previous page.
         :param limit: Page size. Values below 1 use 50. Values above 200 use 200.
@@ -1974,6 +2024,7 @@ class APIBoxes(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -2070,6 +2121,8 @@ class APIBoxes(BaseSDK):
 
         Lists how many records of each entity of its model a running API Box holds, in its model's order. Its Snapshot's model gives the entities' fields and relations. It returns 409 box_stopped or box_starting while the API Box is not running, and 409 box_rebuild_required when its Snapshot was built before the data model.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param id: Box ID.
         :param cursor: Opaque next_cursor value from a previous page.
         :param limit: Page size. Values below 1 use 50. Values above 200 use 200.
@@ -2108,6 +2161,7 @@ class APIBoxes(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -2208,6 +2262,8 @@ class APIBoxes(BaseSDK):
 
         Saves a running API Box, and its state when the save starts, as an API Box Snapshot, and returns the Snapshot once it is ready. The API Box keeps running and serving while its state freezes, and a paused one is woken. API Boxes created from the Snapshot start with the saved state. A save that fails returns 500 save_failed, and one whose state is over the 1 GiB state limit 413 state_too_large; to save again, send a new Idempotency-Key, because the same key keeps returning that failure. A starting API Box returns 409 box_starting, and a stopping or stopped one 409 box_stopped. While another save freezes its state, it returns 409 save_in_progress. A save still running after about 60 seconds returns 409 save_in_progress and keeps running; send the request again with the same Idempotency-Key to wait for it.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param id: ID of the Box to save.
         :param idempotency_key: Optional key for retrying this save safely. A retry with the same key and request waits for and returns the Snapshot the first save made. The same key with a different request returns 409 idempotency_conflict.
         :param metadata: String keys and values for the Snapshot: up to 50 keys of up to 40 characters, each with a value of up to 500 characters, and 16 KiB in all.
@@ -2257,6 +2313,7 @@ class APIBoxes(BaseSDK):
                 Optional[models.SaveBoxRequest],
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -2327,6 +2384,8 @@ class APIBoxes(BaseSDK):
 
         Saves a running API Box, and its state when the save starts, as an API Box Snapshot, and returns the Snapshot once it is ready. The API Box keeps running and serving while its state freezes, and a paused one is woken. API Boxes created from the Snapshot start with the saved state. A save that fails returns 500 save_failed, and one whose state is over the 1 GiB state limit 413 state_too_large; to save again, send a new Idempotency-Key, because the same key keeps returning that failure. A starting API Box returns 409 box_starting, and a stopping or stopped one 409 box_stopped. While another save freezes its state, it returns 409 save_in_progress. A save still running after about 60 seconds returns 409 save_in_progress and keeps running; send the request again with the same Idempotency-Key to wait for it.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param id: ID of the Box to save.
         :param idempotency_key: Optional key for retrying this save safely. A retry with the same key and request waits for and returns the Snapshot the first save made. The same key with a different request returns 409 idempotency_conflict.
         :param metadata: String keys and values for the Snapshot: up to 50 keys of up to 40 characters, each with a value of up to 500 characters, and 16 KiB in all.
@@ -2376,6 +2435,7 @@ class APIBoxes(BaseSDK):
                 Optional[models.SaveBoxRequest],
             ),
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -2443,6 +2503,8 @@ class APIBoxes(BaseSDK):
 
         Starts a stopped API Box from the state its stop saved, and returns it running, with its connection. Its token stays the same. A running API Box is returned as it is, and a starting one once it runs. A stopping API Box returns 409 box_stopping. An API Box that fails to start returns 500 box_start_failed and is stopped again. One that is still starting after about 60 seconds returns 409 box_starting; send the request again to wait for it.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param id: API Box ID.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -2477,6 +2539,7 @@ class APIBoxes(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -2542,6 +2605,8 @@ class APIBoxes(BaseSDK):
 
         Starts a stopped API Box from the state its stop saved, and returns it running, with its connection. Its token stays the same. A running API Box is returned as it is, and a starting one once it runs. A stopping API Box returns 409 box_stopping. An API Box that fails to start returns 500 box_start_failed and is stopped again. One that is still starting after about 60 seconds returns 409 box_starting; send the request again to wait for it.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param id: API Box ID.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -2576,6 +2641,7 @@ class APIBoxes(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -2643,6 +2709,8 @@ class APIBoxes(BaseSDK):
 
         Lists the API Box's steps in order. Each request that changed state is one step; a request that only reads registers none. It returns 409 box_stopped or box_starting while the API Box is not running.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param id: Box ID.
         :param cursor: Opaque next_cursor value from a previous page.
         :param limit: Page size. Values below 1 use 50. Values above 200 use 200.
@@ -2681,6 +2749,7 @@ class APIBoxes(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -2777,6 +2846,8 @@ class APIBoxes(BaseSDK):
 
         Lists the API Box's steps in order. Each request that changed state is one step; a request that only reads registers none. It returns 409 box_stopped or box_starting while the API Box is not running.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param id: Box ID.
         :param cursor: Opaque next_cursor value from a previous page.
         :param limit: Page size. Values below 1 use 50. Values above 200 use 200.
@@ -2815,6 +2886,7 @@ class APIBoxes(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -2912,6 +2984,8 @@ class APIBoxes(BaseSDK):
 
         Stops a running API Box and returns it stopped, with its connection: its state is saved and its runtime released, and its token stays for the next start. A stopped API Box is returned as it is, and a stopping one once it is stopped. A starting API Box returns 409 box_starting. One that is still stopping after about 60 seconds returns 409 box_stopping; send the request again to wait for it.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param id: API Box ID.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -2946,6 +3020,7 @@ class APIBoxes(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 
@@ -3011,6 +3086,8 @@ class APIBoxes(BaseSDK):
 
         Stops a running API Box and returns it stopped, with its connection: its state is saved and its runtime released, and its token stays for the next start. A stopped API Box is returned as it is, and a stopping one once it is stopped. A starting API Box returns 409 box_starting. One that is still stopping after about 60 seconds returns 409 box_stopping; send the request again to wait for it.
 
+        If set, this operation will use `api_key` from the global security.
+
         :param id: API Box ID.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -3045,6 +3122,7 @@ class APIBoxes(BaseSDK):
             http_headers=http_headers,
             security=self.sdk_configuration.security,
             allow_empty_value=None,
+            allowed_fields=["api_key"],
             timeout_ms=timeout_ms,
         )
 

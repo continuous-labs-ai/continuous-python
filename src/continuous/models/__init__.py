@@ -123,6 +123,7 @@ if TYPE_CHECKING:
         CloudBoxSummaryType,
         CloudBoxSummaryTypedDict,
     )
+    from .connectedagent import ConnectedAgent, ConnectedAgentTypedDict
     from .create_api_box_buildop import (
         CreateAPIBoxBuildDocument,
         CreateAPIBoxBuildDocumentTypedDict,
@@ -173,6 +174,10 @@ if TYPE_CHECKING:
     from .createcloudboxrequest import (
         CreateCloudBoxRequest,
         CreateCloudBoxRequestTypedDict,
+    )
+    from .createconnecttokenrequest import (
+        CreateConnectTokenRequest,
+        CreateConnectTokenRequestTypedDict,
     )
     from .createcredentialrequest import (
         CreateCredentialRequest,
@@ -557,6 +562,8 @@ if TYPE_CHECKING:
     from .start_cloud_boxop import StartCloudBoxRequest, StartCloudBoxRequestTypedDict
     from .start_mcp_boxop import StartMcpBoxRequest, StartMcpBoxRequestTypedDict
     from .start_web_boxop import StartWebBoxRequest, StartWebBoxRequestTypedDict
+    from .startconnectrequest import StartConnectRequest, StartConnectRequestTypedDict
+    from .startedconnect import StartedConnect, StartedConnectTypedDict
     from .stop_api_boxop import StopAPIBoxRequest, StopAPIBoxRequestTypedDict
     from .stop_cloud_boxop import StopCloudBoxRequest, StopCloudBoxRequestTypedDict
     from .stop_mcp_boxop import StopMcpBoxRequest, StopMcpBoxRequestTypedDict
@@ -734,6 +741,8 @@ __all__ = [
     "CloudBoxSummaryTypedDict",
     "CloudBoxType",
     "CloudBoxTypedDict",
+    "ConnectedAgent",
+    "ConnectedAgentTypedDict",
     "CreateAPIBoxBuildDocument",
     "CreateAPIBoxBuildDocumentTypedDict",
     "CreateAPIBoxBuildRequest",
@@ -748,6 +757,8 @@ __all__ = [
     "CreateCloudBoxRequestRequest",
     "CreateCloudBoxRequestRequestTypedDict",
     "CreateCloudBoxRequestTypedDict",
+    "CreateConnectTokenRequest",
+    "CreateConnectTokenRequestTypedDict",
     "CreateCredentialRequest",
     "CreateCredentialRequestRequest",
     "CreateCredentialRequestRequestTypedDict",
@@ -1035,10 +1046,14 @@ __all__ = [
     "StartAPIBoxRequestTypedDict",
     "StartCloudBoxRequest",
     "StartCloudBoxRequestTypedDict",
+    "StartConnectRequest",
+    "StartConnectRequestTypedDict",
     "StartMcpBoxRequest",
     "StartMcpBoxRequestTypedDict",
     "StartWebBoxRequest",
     "StartWebBoxRequestTypedDict",
+    "StartedConnect",
+    "StartedConnectTypedDict",
     "StopAPIBoxRequest",
     "StopAPIBoxRequestTypedDict",
     "StopCloudBoxRequest",
@@ -1194,6 +1209,8 @@ _dynamic_imports: dict[str, str] = {
     "CloudBoxSummaryStatus": ".cloudboxsummary",
     "CloudBoxSummaryType": ".cloudboxsummary",
     "CloudBoxSummaryTypedDict": ".cloudboxsummary",
+    "ConnectedAgent": ".connectedagent",
+    "ConnectedAgentTypedDict": ".connectedagent",
     "CreateAPIBoxBuildDocument": ".create_api_box_buildop",
     "CreateAPIBoxBuildDocumentTypedDict": ".create_api_box_buildop",
     "CreateAPIBoxBuildRequest": ".create_api_box_buildop",
@@ -1228,6 +1245,8 @@ _dynamic_imports: dict[str, str] = {
     "CreateAPIBoxRequestTypedDict": ".createapiboxrequest",
     "CreateCloudBoxRequest": ".createcloudboxrequest",
     "CreateCloudBoxRequestTypedDict": ".createcloudboxrequest",
+    "CreateConnectTokenRequest": ".createconnecttokenrequest",
+    "CreateConnectTokenRequestTypedDict": ".createconnecttokenrequest",
     "CreateCredentialRequest": ".createcredentialrequest",
     "CreateCredentialRequestTypedDict": ".createcredentialrequest",
     "CreateMCPBoxRequest": ".createmcpboxrequest",
@@ -1499,6 +1518,10 @@ _dynamic_imports: dict[str, str] = {
     "StartMcpBoxRequestTypedDict": ".start_mcp_boxop",
     "StartWebBoxRequest": ".start_web_boxop",
     "StartWebBoxRequestTypedDict": ".start_web_boxop",
+    "StartConnectRequest": ".startconnectrequest",
+    "StartConnectRequestTypedDict": ".startconnectrequest",
+    "StartedConnect": ".startedconnect",
+    "StartedConnectTypedDict": ".startedconnect",
     "StopAPIBoxRequest": ".stop_api_boxop",
     "StopAPIBoxRequestTypedDict": ".stop_api_boxop",
     "StopCloudBoxRequest": ".stop_cloud_boxop",

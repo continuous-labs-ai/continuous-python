@@ -6,7 +6,7 @@ from .cloudboxconnection import CloudBoxConnection, CloudBoxConnectionTypedDict
 from continuous.types import BaseModel, Nullable, UNSET_SENTINEL, UnrecognizedStr
 from datetime import datetime
 from pydantic import model_serializer
-from typing import Dict, Literal, Union
+from typing import Dict, List, Literal, Union
 from typing_extensions import TypedDict
 
 
@@ -24,10 +24,12 @@ r"""starting while its runtime boots; running while it serves requests; stopping
 
 
 CloudBoxType = Union[Literal["aws",], UnrecognizedStr]
-r"""Cloud Box type: the cloud it emulates."""
+r"""Cloud Box type: the cloud it provides."""
 
 
 class CloudBoxTypedDict(TypedDict):
+    allowed_hosts: List[str]
+    r"""The only websites the Cloud Box may connect to, besides Continuous, or [\"*\"] when it was given no limit."""
     connection: Nullable[CloudBoxConnectionTypedDict]
     r"""How to reach the Cloud Box, or null while it has no credential."""
     created_at: datetime
@@ -38,11 +40,13 @@ class CloudBoxTypedDict(TypedDict):
     id: str
     r"""Cloud Box ID."""
     last_active_at: datetime
-    r"""Time of the Cloud Box's last data-plane activity."""
+    r"""When the Cloud Box was last used or started."""
     metadata: Dict[str, str]
     r"""Customer metadata, empty when none."""
     name: str
     r"""Cloud Box name. The ID is its identity, and names need not be unique."""
+    paused: bool
+    r"""Whether a running Cloud Box is paused because nothing uses it. The next request to it wakes it."""
     snapshot_id: Nullable[str]
     r"""The Cloud Box Snapshot it started from, or null once that Snapshot is deleted."""
     status: CloudBoxStatus
@@ -50,10 +54,13 @@ class CloudBoxTypedDict(TypedDict):
     status_changed_at: datetime
     r"""When the Cloud Box entered its current status."""
     type: CloudBoxType
-    r"""Cloud Box type: the cloud it emulates."""
+    r"""Cloud Box type: the cloud it provides."""
 
 
 class CloudBox(BaseModel):
+    allowed_hosts: List[str]
+    r"""The only websites the Cloud Box may connect to, besides Continuous, or [\"*\"] when it was given no limit."""
+
     connection: Nullable[CloudBoxConnection]
     r"""How to reach the Cloud Box, or null while it has no credential."""
 
@@ -69,13 +76,16 @@ class CloudBox(BaseModel):
     r"""Cloud Box ID."""
 
     last_active_at: datetime
-    r"""Time of the Cloud Box's last data-plane activity."""
+    r"""When the Cloud Box was last used or started."""
 
     metadata: Dict[str, str]
     r"""Customer metadata, empty when none."""
 
     name: str
     r"""Cloud Box name. The ID is its identity, and names need not be unique."""
+
+    paused: bool
+    r"""Whether a running Cloud Box is paused because nothing uses it. The next request to it wakes it."""
 
     snapshot_id: Nullable[str]
     r"""The Cloud Box Snapshot it started from, or null once that Snapshot is deleted."""
@@ -87,7 +97,7 @@ class CloudBox(BaseModel):
     r"""When the Cloud Box entered its current status."""
 
     type: CloudBoxType
-    r"""Cloud Box type: the cloud it emulates."""
+    r"""Cloud Box type: the cloud it provides."""
 
     @model_serializer(mode="wrap")
     def serialize_model(self, handler):

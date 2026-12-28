@@ -36,7 +36,7 @@ class APIBoxTypedDict(TypedDict):
     include_sample_data: bool
     r"""Whether the API Box started with the Snapshot's sample data."""
     last_active_at: datetime
-    r"""Time of the API Box's last data-plane activity."""
+    r"""When the API Box was last used or started."""
     metadata: Dict[str, str]
     r"""Customer metadata, empty when none."""
     name: str
@@ -68,7 +68,7 @@ class APIBox(BaseModel):
     r"""Whether the API Box started with the Snapshot's sample data."""
 
     last_active_at: datetime
-    r"""Time of the API Box's last data-plane activity."""
+    r"""When the API Box was last used or started."""
 
     metadata: Dict[str, str]
     r"""Customer metadata, empty when none."""

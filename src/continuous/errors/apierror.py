@@ -14,9 +14,9 @@ from typing import Optional
 
 class APIErrorData(BaseModel):
     code: str
-    r"""Stable machine-readable error code. It names the condition, not the Box family."""
+    r"""Stable machine-readable error code. It names the condition, not the kind of Box."""
     detail: str
-    r"""Safe human-readable error detail."""
+    r"""Human-readable error detail."""
     records: OptionalNullable[models_recordsrefusal.RecordsRefusal] = UNSET
     validation: OptionalNullable[
         models_specificationvalidation.SpecificationValidation

@@ -7,7 +7,7 @@ Speakeasy generates this SDK from the public Continuous API contract. The [API r
 <!-- Start Summary [summary] -->
 ## Summary
 
-Continuous API: Start API Boxes, Web Boxes, MCP Boxes and Cloud Boxes from Snapshots. Authenticate every request with an API key sent as a Bearer token.
+Continuous API: Start API Boxes, Web Boxes, MCP Boxes and Cloud Boxes from Snapshots. Authenticate with an API key sent as a Bearer token; only the operations that connect an agent need none.
 <!-- End Summary [summary] -->
 
 <!-- Start Table of Contents [toc] -->
@@ -249,6 +249,11 @@ with Continuous(
 * [save](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/cloudboxes/README.md#save) - Save Cloud Box as Snapshot
 * [start](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/cloudboxes/README.md#start) - Start Cloud Box
 * [stop](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/cloudboxes/README.md#stop) - Stop Cloud Box
+
+### [Connect](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/connect/README.md)
+
+* [start](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/connect/README.md#start) - Start connecting an agent
+* [create_token](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/connect/README.md#create_token) - Get the agent's API key
 
 ### [Credentials](https://github.com/continuous-labs-ai/continuous-python/blob/master/docs/sdks/credentials/README.md)
 

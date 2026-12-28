@@ -29,7 +29,7 @@ class BuildErrorTypedDict(TypedDict):
     code: BuildErrorCode
     r"""Stable failure code. live_credential_rejected and live_rate_limited are builds that waited for their live system and were not resumed within 7 days."""
     detail: str
-    r"""Safe human-readable error detail."""
+    r"""Human-readable error detail."""
     validation: Nullable[SpecificationValidationTypedDict]
 
 
@@ -38,7 +38,7 @@ class BuildError(BaseModel):
     r"""Stable failure code. live_credential_rejected and live_rate_limited are builds that waited for their live system and were not resumed within 7 days."""
 
     detail: str
-    r"""Safe human-readable error detail."""
+    r"""Human-readable error detail."""
 
     validation: Nullable[SpecificationValidation]
 
