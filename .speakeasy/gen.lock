@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 6943685a-c58e-447d-864e-771144f9b720
 management:
-  docChecksum: 3404c26ca1caf18d9b81c021549054d2
+  docChecksum: bb4f9c7fe02156c7625d3405a31a651d
   docVersion: v1
   speakeasyVersion: 1.796.4
   generationVersion: 2.935.1
-  releaseVersion: 0.15.7
-  configChecksum: d1a42ec259111103d8e881abdfc1aa9a
+  releaseVersion: 0.15.8
+  configChecksum: 46812d48387d6e56c40f41219f420d32
   repoURL: https://github.com/continuous-labs-ai/continuous-python.git
   installationURL: https://github.com/continuous-labs-ai/continuous-python.git
   published: true
 persistentEdits:
-  generation_id: a6ecef3c-e376-4022-b191-f77c93bc6d02
-  pristine_commit_hash: 1c84c1ac82066c39463dd634929fea1ab7a68b25
-  pristine_tree_hash: 1162aa42221e4230f60af05d72472d92fd54984d
+  generation_id: 78ee3e3b-df97-440c-bcca-eb26814a90d2
+  pristine_commit_hash: 562e2d54b3346509a65c9553611356ca82a4d688
+  pristine_tree_hash: c377e00ac75325111e36d66781f16374f5e554af
 features:
   python:
     additionalDependencies: 1.1.0
@@ -571,8 +571,8 @@ trackedFiles:
     pristine_git_object: acb1808a1ce3e7ae894621f3fbe044554bdb10ca
   docs/models/limitation.md:
     id: 9dc9889267c6
-    last_write_checksum: sha1:ef7a76fd48c2a770ac844b9c5ce112c9fa69358e
-    pristine_git_object: 53c7356c61b15a271d93e7f90b9ee4254890f8fa
+    last_write_checksum: sha1:391f7f13ff542a6f1231698ccdbc665cdbeda0e1
+    pristine_git_object: 3921016c191b6346180987c0000d70e467899ad0
   docs/models/listapiboxbuildsrequest.md:
     id: 2dccd3b1726e
     last_write_checksum: sha1:d14b698b01a0150ad306b933c5998df495ffb723
@@ -1171,8 +1171,8 @@ trackedFiles:
     pristine_git_object: 6c6940ebee1e3ec5623b2b904ce5be8e9a1f8aa1
   pyproject.toml:
     id: 5d07e7d72637
-    last_write_checksum: sha1:b8fd45ad5af6486917429ba616227c3930a21067
-    pristine_git_object: 7ab9d6b1484cad4c3eac812ed8ea18c7feaa3e05
+    last_write_checksum: sha1:af376d6b9d9b0596d91c6ba96f248d8aa37780d7
+    pristine_git_object: 101d8d290e595d033464ee2ae00a9ea86f56c135
   scripts/prepare_readme.py:
     id: e0c5957a6035
     last_write_checksum: sha1:9340406eac785ac94864007bd24fce0a7e1bc32c
@@ -1199,8 +1199,8 @@ trackedFiles:
     pristine_git_object: b69410a276bda6430c0077b7c065cceda3278699
   src/continuous/_version.py:
     id: 17542278a0df
-    last_write_checksum: sha1:706cc20974f0640ba5e5899dfc05f256d071ecdb
-    pristine_git_object: 7a340aa7685680f7ccdd2f29b6ea7fcbdba91451
+    last_write_checksum: sha1:a5c6cccea8048f5e659a1c0ee20b3c112ccad041
+    pristine_git_object: 9c9523ec26932b76b03f7ca46465230ed6e77c35
   src/continuous/api_box_builds.py:
     id: 2ba78e2c538a
     last_write_checksum: sha1:5bbd1412de5f30b35d2ec6836e7d603a295e9f4b
@@ -1647,8 +1647,8 @@ trackedFiles:
     pristine_git_object: def482f0d877e7755f2d4bf99e65c961aff15be1
   src/continuous/models/limitation.py:
     id: 4e108b9a9404
-    last_write_checksum: sha1:26e64371ec246f55c32f5926bf115f9c413f69c2
-    pristine_git_object: a870140794131cdb17c60f5a08b129b661ba111a
+    last_write_checksum: sha1:2dc390285a8d49187b6d0a382636fdc5242eb7ba
+    pristine_git_object: 357210d4cab64d7e106118e231d38a9305ef70d0
   src/continuous/models/list_api_box_buildsop.py:
     id: b1c67f461fc3
     last_write_checksum: sha1:49736eac4d1331675b632cca0bafc13a5ded3e6d
@@ -5649,4 +5649,3 @@ examples:
         "500":
           application/problem+json: {"code": "<value>", "detail": "<value>"}
 examplesVersion: 1.0.2
-releaseNotes: "## Python SDK Changes:\n* `continuous.connect.start()`: **Added**\n* `continuous.connect.create_token()`: **Added**\n* `continuous.cloud_box_snapshots.list()`:  `response.data[].allowed_hosts` **Added**\n* `continuous.cloud_box_snapshots.get()`:  `response.allowed_hosts` **Added**\n* `continuous.cloud_box_snapshots.update()`:  `response.allowed_hosts` **Added**\n* `continuous.cloud_boxes.list()`:  `response.data[]` **Changed**\n* `continuous.cloud_boxes.create()`: \n  *  `request.allowed_hosts` **Added**\n  *  `response` **Changed**\n* `continuous.cloud_boxes.get()`:  `response` **Changed**\n* `continuous.cloud_boxes.update()`:  `response` **Changed**\n* `continuous.cloud_boxes.save()`:  `response.allowed_hosts` **Added**\n* `continuous.cloud_boxes.start()`:  `response` **Changed**\n* `continuous.cloud_boxes.stop()`:  `response` **Changed**\n"
